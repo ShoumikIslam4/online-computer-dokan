@@ -4,37 +4,27 @@
 
 html { scroll-behavior: smooth; }
 body {
-  background: #fff8ec;
-  color: #21312b;
+  background: #f6f8fb;
+  color: #1e293b;
   font-family: var(--font-hind), "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
-::selection { background: #f3e3b3; }
+::selection { background: #bae6fd; }
 
 .input {
-  @apply w-full rounded-2xl border border-[#E4D8BE] bg-white px-4 py-3.5 text-base text-ink shadow-sm outline-none transition placeholder:text-gray-400 focus:border-emerald2 focus:ring-4 focus:ring-emerald2/10;
+  @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-base text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald2 focus:ring-4 focus:ring-cyan-100;
 }
 .label { @apply mb-1.5 block text-[15px] font-bold text-deep; }
 .btn-primary {
-  @apply w-full rounded-2xl bg-emerald2 px-5 py-4 text-base font-extrabold text-white shadow-soft transition hover:bg-deep active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply w-full rounded-2xl bg-emerald2 px-5 py-4 text-base font-extrabold text-white shadow-soft transition hover:bg-cyan-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
 }
 .btn-gold {
-  @apply rounded-2xl bg-gold px-5 py-4 text-base font-extrabold text-deep shadow-gold transition hover:brightness-105 active:scale-[0.99];
+  @apply rounded-2xl bg-gold px-5 py-4 text-base font-extrabold text-white shadow-gold transition hover:brightness-105 active:scale-[0.99];
 }
-.card { @apply rounded-3xl border border-[#EFE3C8] bg-white p-5 shadow-soft; }
+.card { @apply rounded-2xl border border-slate-100 bg-white p-5 shadow-soft; }
 .chip {
-  @apply shrink-0 rounded-full border border-[#E4D8BE] bg-white px-4 py-2.5 text-sm font-bold text-gray-600 shadow-sm transition active:scale-[0.98];
+  @apply shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 shadow-sm transition active:scale-[0.98];
 }
-.chip-active { @apply border-deep bg-deep text-cream; }
+.chip-active { @apply border-emerald2 bg-emerald2 text-white; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
-
-/* Subtle human, handcrafted feel: soft dotted pattern, solid colours only */
-.pattern-dots {
-  background-image: radial-gradient(rgba(243,227,179,0.16) 1.2px, transparent 1.3px);
-  background-size: 22px 22px;
-}
-.pattern-cream {
-  background-image: radial-gradient(rgba(11,107,79,0.07) 1.2px, transparent 1.3px);
-  background-size: 24px 24px;
-}

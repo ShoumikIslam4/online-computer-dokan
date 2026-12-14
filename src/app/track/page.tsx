@@ -131,7 +131,7 @@ export default function TrackPage() {
                       )}
                       <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-extrabold ${
                         doneStep ? "bg-emerald2 text-white"
-                        : current ? "bg-gold text-deep shadow-gold ring-4 ring-goldsoft/60"
+                        : current ? "bg-gold text-white shadow-gold ring-4 ring-goldsoft/60"
                         : "bg-sand text-gray-400"
                       }`}>
                         {doneStep ? <Check size={18} strokeWidth={3} /> : i + 1}

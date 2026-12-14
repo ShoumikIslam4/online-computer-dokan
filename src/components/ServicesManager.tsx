@@ -92,7 +92,7 @@ export default function ServicesManager({ initial, readOnly = false }: { initial
                   </div>
                   <input
                     type="number" min={0} inputMode="numeric"
-                    className="w-20 rounded-xl border border-[#E4D8BE] bg-cream px-2 py-2.5 text-right font-extrabold text-deep outline-none focus:border-emerald2"
+                    className="w-20 rounded-xl border border-[#E2E8F0] bg-cream px-2 py-2.5 text-right font-extrabold text-deep outline-none focus:border-emerald2"
                     value={prices[s.id] ?? ""} disabled={readOnly}
                     onChange={(e) => setPrices((p) => ({ ...p, [s.id]: e.target.value }))}
                   />
@@ -101,7 +101,7 @@ export default function ServicesManager({ initial, readOnly = false }: { initial
                   </button>
                   <button
                     onClick={() => patch(s.id, { active: !s.active }).catch(() => setMsg("হয়নি"))}
-                    className={`min-h-[46px] rounded-xl px-3.5 py-2.5 font-extrabold active:scale-95 disabled:opacity-50 ${s.active ? "bg-cream text-gray-600 ring-1 ring-[#E4D8BE]" : "bg-gold text-deep"}`} disabled={readOnly}
+                    className={`min-h-[46px] rounded-xl px-3.5 py-2.5 font-extrabold active:scale-95 disabled:opacity-50 ${s.active ? "bg-cream text-gray-600 ring-1 ring-[#E2E8F0]" : "bg-gold text-white"}`} disabled={readOnly}
                   >
                     {s.active ? "বন্ধ" : "চালু"}
                   </button>

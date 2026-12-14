@@ -168,7 +168,7 @@ export default function OrderForm({
             <label className="label mt-5">{service ? quantityLabel(service.unit) : "কয়টা?"}</label>
             <div className="flex items-center gap-3">
               <button type="button" aria-label="কমান" onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#E4D8BE] bg-cream text-deep active:scale-95">
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#E2E8F0] bg-cream text-deep active:scale-95">
                 <Minus size={22} />
               </button>
               <input
@@ -233,12 +233,12 @@ export default function OrderForm({
           <Section step="৩" title="কীভাবে নেবেন?">
             <div className="grid grid-cols-2 gap-3">
               <button type="button" onClick={() => setDeliveryType("pickup")}
-                className={`min-h-[76px] rounded-3xl border-2 px-3 py-3 font-extrabold transition active:scale-[0.98] ${deliveryType === "pickup" ? "border-emerald2 bg-emerald2/10 text-deep" : "border-[#E4D8BE] bg-white text-gray-500"}`}>
+                className={`min-h-[76px] rounded-3xl border-2 px-3 py-3 font-extrabold transition active:scale-[0.98] ${deliveryType === "pickup" ? "border-emerald2 bg-emerald2/10 text-deep" : "border-[#E2E8F0] bg-white text-gray-500"}`}>
                 <Store className="mx-auto mb-1" size={24} />
                 দোকান থেকে নেব
               </button>
               <button type="button" onClick={() => setDeliveryType("delivery")}
-                className={`min-h-[76px] rounded-3xl border-2 px-3 py-3 font-extrabold transition active:scale-[0.98] ${deliveryType === "delivery" ? "border-emerald2 bg-emerald2/10 text-deep" : "border-[#E4D8BE] bg-white text-gray-500"}`}>
+                className={`min-h-[76px] rounded-3xl border-2 px-3 py-3 font-extrabold transition active:scale-[0.98] ${deliveryType === "delivery" ? "border-emerald2 bg-emerald2/10 text-deep" : "border-[#E2E8F0] bg-white text-gray-500"}`}>
                 <Truck className="mx-auto mb-1" size={24} />
                 Delivery ({taka(settings.deliveryCharge)})
               </button>
@@ -255,7 +255,7 @@ export default function OrderForm({
             <div className="flex flex-wrap gap-2">
               {(["bkash", "nagad", "rocket", "bank", "cash"] as PayMethod[]).map((m) => (
                 <button key={m} type="button" onClick={() => setPaymentMethod(m)}
-                  className={`min-h-[52px] rounded-2xl border-2 px-5 py-3 font-extrabold transition active:scale-95 ${paymentMethod === m ? "border-deep bg-deep text-goldsoft" : "border-[#E4D8BE] bg-white text-gray-600"}`}>
+                  className={`min-h-[52px] rounded-2xl border-2 px-5 py-3 font-extrabold transition active:scale-95 ${paymentMethod === m ? "border-deep bg-deep text-goldsoft" : "border-[#E2E8F0] bg-white text-gray-600"}`}>
                   {PAYMENT_LABELS[m]}
                 </button>
               ))}
@@ -313,7 +313,7 @@ export default function OrderForm({
             )}
           </Section>
 
-          <div className="pattern-dots rounded-4xl bg-deep p-5 text-cream shadow-lift">
+          <div className="rounded-4xl bg-deep p-5 text-cream shadow-lift">
             <div className="flex items-center justify-between">
               <span className="text-lg font-bold text-cream/85">সর্বমোট</span>
               <span className="text-3xl font-extrabold text-goldsoft">{taka(total)}</span>

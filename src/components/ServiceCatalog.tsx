@@ -2,28 +2,11 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight, FileText, Globe, Image as ImageIcon, Printer, Search, Ticket, Wrench,
-} from "lucide-react";
+import { Printer, Search } from "lucide-react";
+import { CATEGORY_META } from "@/lib/category-meta";
 import { CATEGORIES, taka, unitLabel } from "@/lib/format";
 import type { CatalogService } from "@/lib/shop";
 
-const CATEGORY_ICONS: Record<string, typeof Printer> = {
-  Print: Printer,
-  "Photo & Design": ImageIcon,
-  "Typing & Office": FileText,
-  "Online Form": Globe,
-  "Ticket & Bill": Ticket,
-  "Computer Service": Wrench,
-};
-const CATEGORY_BN: Record<string, string> = {
-  Print: "Print ও Photocopy",
-  "Photo & Design": "ছবি ও Design",
-  "Typing & Office": "Typing ও Office",
-  "Online Form": "Online Form",
-  "Ticket & Bill": "Ticket ও Bill",
-  "Computer Service": "Computer Service",
-};
 
 export default function ServiceCatalog({ services }: { services: CatalogService[] }) {
   const [query, setQuery] = useState("");
@@ -59,7 +42,7 @@ export default function ServiceCatalog({ services }: { services: CatalogService[
             onClick={() => setCat(c)}
             className={`chip ${cat === c ? "chip-active" : ""}`}
           >
-            {c === "সব" ? "সব service" : CATEGORY_BN[c] || c}
+            {c === "সব" ? "সব service" : CATEGORY_META[c]?.bn || c}
           </button>
         ))}
       </div>
@@ -68,7 +51,7 @@ export default function ServiceCatalog({ services }: { services: CatalogService[
         <div className="card mt-5 text-center">
           <p className="text-4xl">🙂</p>
           <p className="mt-2 font-extrabold text-deep">এই নামে service পাওয়া যায়নি</p>
-          <p className="mt-1 text-gray-600">অন্য শব্দে খুঁজুন, অথবা “সব service” চাপুন।</p>
+          <p className="mt-1 text-slate-500">অন্য শব্দে খুঁজুন, অথবা “সব service” চাপুন।</p>
           <button type="button" className="btn-gold mt-4" onClick={() => { setQuery(""); setCat("সব"); }}>
             সব service দেখুন
           </button>
@@ -77,32 +60,53 @@ export default function ServiceCatalog({ services }: { services: CatalogService[
         CATEGORIES.map((category) => {
           const list = filtered.filter((s) => s.category === category);
           if (list.length === 0) return null;
-          const Icon = CATEGORY_ICONS[category] || Printer;
+          const meta = CATEGORY_META[category];
+          const Icon = meta?.icon || Printer;
           return (
-            <section key={category} className="mt-8">
+            <section key={category} id={`cat-${category}`} className="mt-8 scroll-mt-24">
               <h3 className="flex items-center gap-2.5 text-xl font-extrabold text-deep">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald2/10 text-emerald2">
+                <span className={`flex h-10 w-10 items-center justify-center rounded-2xl ${meta?.tile || "bg-cyan-50"} ${meta?.iconColor || "text-cyan-600"}`}>
                   <Icon size={21} />
                 </span>
-                {CATEGORY_BN[category] || category}
+                {meta?.bn || category}
+                <span className="text-sm font-bold text-slate-400">({list.length}টি)</span>
               </h3>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {list.map((s) => (
-                  <article key={s.id} className="card group flex flex-col !p-5 transition hover:-translate-y-0.5 hover:shadow-lift">
-                    <h4 className="text-[17px] font-extrabold leading-snug text-deep">{s.name}</h4>
-                    {s.description && <p className="mt-1 text-sm leading-relaxed text-gray-500">{s.description}</p>}
-                    <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-                      <p className="leading-tight">
-                        <span className="text-[22px] font-extrabold text-emerald2">{taka(s.price)}</span>
-                        {unitLabel(s.unit) && <span className="block text-xs font-semibold text-gray-500">{unitLabel(s.unit)}</span>}
+              <div className="mt-3 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft">
+                {list.map((s, i) => (
+                  <article
+                    key={s.id}
+                    className={`flex items-center gap-3.5 px-4 py-4 transition hover:bg-cyan-50/40 sm:gap-4 sm:px-5 ${
+                      i > 0 ? "border-t border-slate-100" : ""
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={meta?.photo || "/photos/hero.jpg"}
+                      alt=""
+                      loading="lazy"
+                      className="hidden h-16 w-16 shrink-0 rounded-2xl object-cover min-[420px]:block"
+                    />
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl min-[420px]:hidden ${meta?.tile || "bg-cyan-50"} ${meta?.iconColor || "text-cyan-600"}`}>
+                      <Icon size={23} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-[16px] font-extrabold leading-snug text-deep">{s.name}</h4>
+                      {s.description && (
+                        <p className="mt-0.5 truncate text-sm text-slate-500">{s.description}</p>
+                      )}
+                      <p className="mt-1 leading-tight">
+                        <span className="text-lg font-extrabold text-emerald2">{taka(s.price)}</span>
+                        {unitLabel(s.unit) && (
+                          <span className="ml-1.5 text-xs font-semibold text-slate-400">{unitLabel(s.unit)}</span>
+                        )}
                       </p>
-                      <Link
-                        href={`/order?service=${encodeURIComponent(s.id)}`}
-                        className="inline-flex min-h-[48px] items-center gap-1.5 rounded-2xl bg-deep px-4 py-3 font-extrabold text-cream shadow-soft transition group-hover:bg-emerald2 active:scale-95"
-                      >
-                        Order <ArrowRight size={18} />
-                      </Link>
                     </div>
+                    <Link
+                      href={`/order?service=${encodeURIComponent(s.id)}`}
+                      className="inline-flex min-h-[48px] shrink-0 items-center rounded-full bg-gold px-5 font-extrabold text-white shadow-gold transition hover:brightness-105 active:scale-95"
+                    >
+                      Order
+                    </Link>
                   </article>
                 ))}
               </div>

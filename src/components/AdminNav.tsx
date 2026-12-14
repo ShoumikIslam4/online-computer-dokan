@@ -26,7 +26,7 @@ export default function AdminNav() {
     <nav className="sticky top-0 z-40 bg-deep shadow-lift">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-1.5 overflow-x-auto px-3 py-2.5">
         <Link href="/admin" className="mr-1 flex shrink-0 items-center gap-2 pr-1">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold font-serif text-xl font-bold text-deep">E</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold font-serif text-xl font-bold text-white">E</span>
           <span className="hidden leading-tight sm:block">
             <span className="block font-extrabold text-cream">Easy Store</span>
             <span className="block text-xs font-bold text-goldsoft">Admin Panel</span>
@@ -36,7 +36,7 @@ export default function AdminNav() {
           const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
           return (
             <Link key={href} href={href}
-              className={`flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2.5 font-bold transition active:scale-95 ${active ? "bg-gold text-deep shadow-gold" : "text-cream/85 hover:bg-white/10"}`}>
+              className={`flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2.5 font-bold transition active:scale-95 ${active ? "bg-gold text-white shadow-gold" : "text-cream/85 hover:bg-white/10"}`}>
               <Icon size={18} /> {label}
             </Link>
           );
