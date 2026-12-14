@@ -6,7 +6,7 @@ export type { ShopSettings };
 export { CATEGORIES, STATUS_LABELS, quantityLabel, taka, unitLabel } from "./format";
 
 export const DEFAULT_SETTINGS: ShopSettings = {
-  shopName: "Easy Store",
+  shopName: "Print",
   phone: null,
   whatsapp: null,
   address: "Rangpur",

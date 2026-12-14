@@ -26,7 +26,7 @@ export async function PUT(req: NextRequest) {
   }
 
   const data = {
-    shopName: clean(body.shopName, 80) || "Easy Store",
+    shopName: clean(body.shopName, 80) || "Print",
     phone: cleanMobile(body.phone),
     whatsapp: cleanMobile(body.whatsapp),
     address: clean(body.address, 200),

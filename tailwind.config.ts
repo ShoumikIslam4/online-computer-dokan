@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Easy Store design system, editorial price list style.
+// Print design system, masthead and rounded card style.
 // Warm paper background, charcoal ink, one deep green accent used only
 // for order buttons, prices, active nav and important highlights.
 // No gradients, no glass, no per-category colours.
@@ -31,14 +31,14 @@ const config: Config = {
         pop: "pop .3s ease both",
         shimmer: "shimmer 1.4s linear infinite",
         splashbar: "splashbar 1s ease both",
-        drawer: "drawer .28s ease both",
+        drop: "drop .25s ease both",
       },
       keyframes: {
         rise: { from: { opacity: "0", transform: "translateY(10px)" }, to: { opacity: "1", transform: "none" } },
         pop: { from: { opacity: "0", transform: "scale(.98)" }, to: { opacity: "1", transform: "none" } },
         shimmer: { from: { backgroundPosition: "-400px 0" }, to: { backgroundPosition: "400px 0" } },
         splashbar: { from: { width: "4%" }, to: { width: "100%" } },
-        drawer: { from: { transform: "translateX(-100%)" }, to: { transform: "none" } },
+        drop: { from: { opacity: "0", transform: "translateY(-8px)" }, to: { opacity: "1", transform: "none" } },
       },
     },
   },

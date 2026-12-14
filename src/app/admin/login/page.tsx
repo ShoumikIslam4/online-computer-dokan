@@ -32,12 +32,12 @@ export default function AdminLoginPage() {
 
   return (
     <div className="animate-pop pt-10">
-      <form onSubmit={onSubmit} className="mx-auto max-w-md">
+      <form onSubmit={onSubmit} className="mx-auto max-w-md rounded-3xl border border-line bg-white p-7 md:p-9">
         <div className="text-center">
           <span className="flex justify-center">
             <LogoMark className="h-20 w-20" />
           </span>
-          <h1 className="mt-4 text-[26px] font-bold tracking-tight text-ink">Easy Store Admin</h1>
+          <h1 className="mt-4 text-[26px] font-bold tracking-tight text-ink">Print Admin</h1>
           <p className="mt-1 text-muted">আসসালামু আলাইকুম! Password দিয়ে ঢুকুন।</p>
         </div>
         <div className="mt-7">
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
           />
         </div>
         {error && (
-          <p className="mt-4 rounded-md bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
+          <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
         )}
         <button type="submit" disabled={loading} className="btn-primary mt-5 w-full py-4 text-[16px]">
           {loading ? "Login হচ্ছে…" : "Login করুন"}

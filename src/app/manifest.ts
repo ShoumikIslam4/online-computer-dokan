@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Easy Store, Online Computer Dokan, Rangpur",
-    short_name: "Easy Store",
+    name: "Print, Online Computer Dokan, Rangpur",
+    short_name: "Print",
     description:
       "Print, ছবি, ফর্ম, সব কাজ এক জায়গায়। বাসা থেকেই order করুন, দাম আগেই জানুন।",
     start_url: "/",

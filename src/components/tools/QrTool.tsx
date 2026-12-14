@@ -76,10 +76,10 @@ export default function QrTool() {
           <img
             src={dataUrl}
             alt="QR code"
-            className="animate-pop w-full rounded-md border border-line bg-white p-3"
+            className="animate-pop w-full rounded-2xl border border-line bg-white p-3"
           />
         ) : (
-          <div className="skeleton aspect-square w-full !rounded-md" aria-hidden />
+          <div className="skeleton aspect-square w-full !rounded-2xl" aria-hidden />
         )}
       </div>
     </div>

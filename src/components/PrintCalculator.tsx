@@ -29,7 +29,7 @@ function Stepper({
         <button
           type="button" aria-label={t("decrease")}
           onClick={() => setValue(clamp(value - 1))}
-          className="flex h-12 w-10 shrink-0 sm:w-12 items-center justify-center rounded-md border border-line bg-white text-ink transition hover:border-primary hover:text-primary active:scale-95"
+          className="flex h-12 w-10 shrink-0 sm:w-12 items-center justify-center rounded-full border border-line bg-white text-ink transition hover:border-primary hover:text-primary active:scale-95"
         >
           <Minus size={19} />
         </button>
@@ -43,7 +43,7 @@ function Stepper({
         <button
           type="button" aria-label={t("increase")}
           onClick={() => setValue(clamp(value + 1))}
-          className="flex h-12 w-10 shrink-0 sm:w-12 items-center justify-center rounded-md bg-primary text-white transition hover:bg-primary-dark active:scale-95"
+          className="flex h-12 w-10 shrink-0 sm:w-12 items-center justify-center rounded-full bg-primary text-white transition hover:bg-primary-dark active:scale-95"
         >
           <Plus size={19} />
         </button>
@@ -64,7 +64,7 @@ export default function PrintCalculator({ services }: { services: CatalogService
   const qty = Math.max(1, pages * copies);
 
   return (
-    <div className="border border-line bg-white p-5 md:p-7">
+    <div className="rounded-3xl border border-line bg-white p-5 md:p-7">
       <h3 className="font-serif text-xl font-bold text-ink">{t("calcTitle")}</h3>
       <p className="mt-0.5 text-sm text-muted">{t("calcText")}</p>
 
@@ -77,7 +77,7 @@ export default function PrintCalculator({ services }: { services: CatalogService
             <button
               key={k} type="button" aria-pressed={active}
               onClick={() => setKind(k)}
-              className={`min-h-[58px] rounded-md border px-2 py-2 text-sm font-bold leading-tight transition active:scale-95 ${
+              className={`min-h-[58px] rounded-2xl border px-2 py-2 text-sm font-bold leading-tight transition active:scale-95 ${
                 active
                   ? "border-primary bg-primary text-white"
                   : "border-line bg-white text-body hover:border-primary hover:text-primary"

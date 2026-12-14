@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useApp } from "./AppProvider";
 import LogoMark from "./Logo";
 
-const SPLASH_KEY = "easy-store-splash-seen";
+const SPLASH_KEY = "print-splash-seen";
 
 /**
  * Website-e dhokar somoy simple loading page, session-e ekbar.
@@ -51,14 +51,14 @@ export default function Splash() {
       <div className="splash-logo">
         <LogoMark className="h-28 w-28" />
       </div>
-      <p className="splash-name mt-6 font-serif text-[42px] font-bold leading-none text-ink">
-        Easy Store
+      <p className="splash-name mt-6 font-serif text-[52px] font-bold leading-none text-ink">
+        Print<span className="text-primary">.</span>
       </p>
       <p className="splash-tag mt-3 px-6 text-center text-[15px] font-medium text-muted">
         {t("splashTagline")}
       </p>
-      <div className="splash-tag mt-9 h-[3px] w-44 overflow-hidden bg-line">
-        <div className="animate-splashbar h-full bg-primary" style={{ animationDelay: "0.3s" }} />
+      <div className="splash-tag mt-9 h-[5px] w-44 overflow-hidden rounded-full bg-line">
+        <div className="animate-splashbar h-full rounded-full bg-primary" style={{ animationDelay: "0.3s" }} />
       </div>
     </div>
   );

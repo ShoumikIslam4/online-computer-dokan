@@ -69,9 +69,9 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 rounded-md border border-line bg-white p-5 md:p-7"
+      className="space-y-5 rounded-2xl border border-line bg-white p-5 md:p-7"
     >
-      <p className="rounded-md bg-surface px-4 py-3.5 leading-relaxed text-body">
+      <p className="rounded-2xl bg-surface px-4 py-3.5 leading-relaxed text-body">
         Payment নম্বর বসালে customer order-এর সময় সেই নম্বরে টাকা পাঠিয়ে
         Transaction ID দিতে পারবে। নম্বর না বসালে শুধু Cash order হবে।
       </p>
@@ -90,7 +90,7 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
       ))}
       {msg && (
         <p
-          className={`rounded-md px-4 py-3.5 font-semibold ${
+          className={`rounded-2xl px-4 py-3.5 font-semibold ${
             msg.includes("হয়েছে") ? "bg-primary-soft text-primary-dark" : "bg-red-50 text-red-600"
           }`}
         >

@@ -1,8 +1,8 @@
 /**
- * Easy Store logo mark.
- * A sheet of printer paper with a folded corner, and the letter E
- * formed by three stacked green bars inside it. Charcoal outline,
- * deep green accent, white paper. Reads clearly down to favicon size.
+ * Print logo mark.
+ * A sheet of printer paper with a folded corner, and the letter P
+ * drawn inside it in deep green. Charcoal outline, white paper.
+ * Reads clearly down to favicon size.
  */
 export default function LogoMark({
   className = "h-10 w-10",
@@ -35,13 +35,15 @@ export default function LogoMark({
         strokeWidth="3"
         strokeLinejoin="round"
       />
-      {/* the E, three stacked bars */}
-      <g fill="#1E5B3F">
-        <rect x="23" y="20" width="5.5" height="26" />
-        <rect x="23" y="20" width="19" height="5.5" />
-        <rect x="23" y="30.25" width="14.5" height="5.5" />
-        <rect x="23" y="40.5" width="19" height="5.5" />
-      </g>
+      {/* the P */}
+      <path
+        d="M27 47 V20 H36.5 a7.5 7.5 0 0 1 0 15 H27"
+        fill="none"
+        stroke="#1E5B3F"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

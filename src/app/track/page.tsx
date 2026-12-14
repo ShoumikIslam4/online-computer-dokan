@@ -59,15 +59,17 @@ export default function TrackPage() {
   return (
     <div className="animate-rise mx-auto w-full max-w-6xl px-5 pt-8 md:px-10 md:pt-14">
       <div className="mx-auto max-w-2xl">
-        <p className="flex items-center gap-3"><span className="h-[2px] w-10 bg-primary" aria-hidden /><span className="kicker">Easy Store · Rangpur</span></p>
-        <h1 className="mt-5 text-[36px] font-bold text-ink md:text-[44px]">
-          {t("trackTitle")}
-        </h1>
-        <p className="mt-1.5 text-muted">{t("trackSubtitle")}</p>
+        <div className="text-center">
+          <p><span className="kicker">Print · Rangpur</span></p>
+          <h1 className="mt-5 text-[36px] font-bold text-ink md:text-[44px]">
+            {t("trackTitle")}
+          </h1>
+          <p className="mt-1.5 text-muted">{t("trackSubtitle")}</p>
+        </div>
 
         <form
           onSubmit={onSubmit}
-          className="mt-7 space-y-5 rounded-md border border-line bg-white p-5 md:p-7"
+          className="mt-7 space-y-5 rounded-3xl border border-line bg-white p-5 md:p-7"
         >
           <div>
             <label className="label" htmlFor="code">{t("orderCode")}</label>
@@ -93,7 +95,7 @@ export default function TrackPage() {
             />
           </div>
           {error && (
-            <p className="rounded-md bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
+            <p className="rounded-2xl bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
           )}
           <button type="submit" disabled={loading} className="btn-primary w-full py-4 text-[16px]">
             {loading ? t("searching") : t("seeStatus")}
@@ -104,19 +106,19 @@ export default function TrackPage() {
         </form>
 
         {order && (
-          <div className="animate-pop mt-4 rounded-md border border-line bg-white p-5 md:p-7">
+          <div className="animate-pop mt-4 rounded-3xl border border-line bg-white p-5 md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xl font-bold tracking-wide text-ink">{order.code}</span>
               <StatusPill status={order.status} />
             </div>
 
             {order.status === "READY" && (
-              <p className="mt-5 rounded-md bg-primary px-4 py-3.5 text-center text-[16px] font-bold text-white">
+              <p className="mt-5 rounded-full bg-primary px-4 py-3.5 text-center text-[16px] font-bold text-white">
                 {t("readyMsg")}
               </p>
             )}
             {order.status === "CANCELLED" && (
-              <p className="mt-5 rounded-md bg-red-50 px-4 py-3.5 text-center font-semibold text-red-600">
+              <p className="mt-5 rounded-2xl bg-red-50 px-4 py-3.5 text-center font-semibold text-red-600">
                 {t("cancelledMsg")}
               </p>
             )}

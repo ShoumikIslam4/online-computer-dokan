@@ -58,7 +58,7 @@ export default async function AdminDashboard() {
       {!dbReady && <DbNotice />}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {cards.map(({ label, value, hint }) => (
-          <div key={label} className="rounded-md border border-line bg-white p-5">
+          <div key={label} className="rounded-2xl border border-line bg-white p-5">
             <p className="text-sm font-medium text-muted">{label}</p>
             <p className="mt-1 text-[26px] font-bold leading-tight tracking-tight text-ink">
               {value}

@@ -2,39 +2,21 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Clock, MapPin, Menu, X } from "lucide-react";
 import { useApp } from "./AppProvider";
-import { num } from "@/lib/i18n";
 import LogoMark from "./Logo";
 
 export { default as LogoMark } from "./Logo";
 
-
-function Wordmark() {
-  return (
-    <Link href="/" className="flex items-center gap-3" aria-label="Easy Store">
-      <LogoMark className="h-11 w-11" />
-      <span className="leading-tight">
-        <span className="block whitespace-nowrap font-serif text-[20px] font-bold text-ink">
-          Easy Store
-        </span>
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-          Rangpur
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-function LangToggle() {
+function LangToggle({ compact = false }: { compact?: boolean }) {
   const { lang, setLang } = useApp();
   const btn = (active: boolean) =>
-    `min-h-[38px] flex-1 px-3 text-sm font-bold transition ${
-      active ? "bg-ink text-paper" : "text-body hover:text-ink"
-    }`;
+    `rounded-full font-bold transition active:scale-95 ${
+      compact ? "min-h-[34px] px-2.5 text-[13px]" : "min-h-[36px] px-3.5 text-sm"
+    } ${active ? "bg-primary text-white" : "text-body hover:text-primary"}`;
   return (
     <div
-      className="flex overflow-hidden rounded-md border border-line bg-white"
+      className="flex items-center gap-0.5 rounded-full border border-line bg-white p-1"
       role="group"
       aria-label="Language"
     >
@@ -48,10 +30,10 @@ function LangToggle() {
   );
 }
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
+function useNavItems() {
   const pathname = usePathname();
-  const { lang, t } = useApp();
-  const items = [
+  const { t } = useApp();
+  return [
     { href: "/", label: t("home"), active: pathname === "/" },
     { href: "/#services", label: t("allServices"), active: false },
     { href: "/order", label: t("orderNow"), active: pathname.startsWith("/order") },
@@ -59,142 +41,124 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
     { href: "/track", label: t("tracking"), active: pathname.startsWith("/track") },
     { href: "/settings", label: t("settings"), active: pathname.startsWith("/settings") },
   ];
-  return (
-    <nav aria-label="Main">
-      <ul>
-        {items.map((item, i) => (
-          <li key={item.href} className="border-b border-line/70">
-            <Link
-              href={item.href}
-              onClick={onNavigate}
-              aria-current={item.active ? "page" : undefined}
-              className={`flex min-h-[52px] items-baseline gap-3 py-3 text-[16px] transition ${
-                item.active
-                  ? "font-bold text-primary"
-                  : "font-medium text-body hover:text-ink"
-              }`}
-            >
-              <span className={`text-[13px] font-bold ${item.active ? "text-primary" : "text-faint"}`}>
-                {lang === "bn" ? num(lang, i + 1).padStart(2, "০") : String(i + 1).padStart(2, "0")}
-              </span>
-              {item.label}
-              {item.active && <span className="ml-auto h-2 w-2 rounded-full bg-primary" aria-hidden />}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-function ShopInfo() {
-  const { t } = useApp();
-  return (
-    <div className="text-sm leading-relaxed text-muted">
-      <p className="font-semibold text-ink">Rangpur</p>
-      <p>{t("hours")}</p>
-      <p className="mt-1">bKash · Nagad · Rocket · Bank · Cash</p>
-    </div>
-  );
 }
 
 /**
- * Desktop: left vertical sidebar. Mobile: slim solid top bar with a
- * slide-in drawer. Admin pages have their own nav.
+ * Newspaper masthead: thin info strip on top, big centred Print
+ * wordmark, menu links in a row under it. Mobile keeps the centred
+ * wordmark with a menu button and a drop-down panel.
  */
 export default function SiteHeader() {
   const pathname = usePathname();
   const { t } = useApp();
-  const [drawer, setDrawer] = useState(false);
+  const items = useNavItems();
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    setDrawer(false);
+    setOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = drawer ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [drawer]);
 
   if (pathname.startsWith("/admin")) return null;
 
   return (
-    <>
-      {/* Desktop sidebar */}
-      <aside className="no-print sticky top-0 hidden h-screen w-[264px] shrink-0 flex-col border-r border-line bg-[#FDFBF8] px-7 py-8 lg:flex">
-        <Wordmark />
-        <div className="mt-10 flex-1 overflow-y-auto">
-          <NavList />
-        </div>
-        <div className="mt-8 border-t border-line pt-5">
-          <ShopInfo />
-          <div className="mt-4">
-            <LangToggle />
+    <header className="no-print">
+      {/* Thin top strip */}
+      <div className="border-b border-line bg-surface">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-1.5 text-[13px] font-medium text-muted md:px-10">
+          <p className="flex min-w-0 items-center gap-1.5">
+            <MapPin size={14} className="shrink-0 text-primary" />
+            <span className="truncate">Rangpur</span>
+            <span aria-hidden className="text-faint">·</span>
+            <Clock size={14} className="shrink-0 text-primary" />
+            <span className="truncate">{t("hours")}</span>
+          </p>
+          <div className="hidden shrink-0 sm:block">
+            <LangToggle compact />
           </div>
         </div>
-      </aside>
+      </div>
 
-      {/* Mobile top bar */}
-      <header className="no-print sticky top-0 z-40 border-b border-line bg-paper lg:hidden">
-        <div className="flex items-center gap-2 px-4 py-2.5">
+      {/* Masthead wordmark row */}
+      <div className="relative bg-paper">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-5 py-4 md:flex md:justify-center md:px-10 md:py-7">
           <button
             type="button"
-            onClick={() => setDrawer(true)}
+            onClick={() => setOpen((v) => !v)}
             aria-label={t("menu")}
-            className="flex h-11 w-11 items-center justify-center rounded-md text-ink transition hover:bg-surface active:scale-95"
+            aria-expanded={open}
+            className="flex h-11 w-11 shrink-0 items-center justify-center justify-self-start rounded-full border border-line bg-white text-ink transition hover:border-primary hover:text-primary active:scale-95 md:hidden"
           >
-            <Menu size={23} />
+            {open ? <X size={21} /> : <Menu size={21} />}
           </button>
-          <Wordmark />
-          <div className="ml-auto flex items-center gap-2">
-            <div className="w-[104px]">
-              <LangToggle />
-            </div>
-            <Link
-              href="/order"
-              className="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-md bg-primary px-3.5 text-sm font-bold text-white transition hover:bg-primary-dark active:scale-95"
-            >
-              {t("orderShort")}
-            </Link>
-          </div>
-        </div>
-      </header>
 
-      {/* Mobile drawer */}
-      {drawer && (
-        <div className="no-print fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("menu")}>
-          <button
-            type="button"
-            aria-label={t("close")}
-            onClick={() => setDrawer(false)}
-            className="absolute inset-0 h-full w-full bg-ink/45"
-          />
-          <div className="animate-drawer absolute inset-y-0 left-0 flex w-[82%] max-w-[320px] flex-col bg-paper px-6 py-6 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <Wordmark />
-              <button
-                type="button"
-                onClick={() => setDrawer(false)}
-                aria-label={t("close")}
-                className="flex h-11 w-11 items-center justify-center rounded-md text-ink transition hover:bg-surface active:scale-95"
-              >
-                <X size={23} />
-              </button>
-            </div>
-            <div className="mt-8 flex-1 overflow-y-auto">
-              <NavList onNavigate={() => setDrawer(false)} />
-            </div>
-            <div className="mt-8 border-t border-line pt-5">
-              <ShopInfo />
-              <div className="mt-4">
-                <LangToggle />
-              </div>
-            </div>
+          <Link href="/" aria-label="Print" className="mx-auto flex items-center gap-3 md:mx-0 md:gap-4">
+            <LogoMark className="h-12 w-12 md:h-[72px] md:w-[72px]" />
+            <span className="text-center leading-none">
+              <span className="block font-serif text-[40px] font-bold tracking-tight text-ink md:text-[64px]">
+                Print<span className="text-primary">.</span>
+              </span>
+              <span className="mt-1 hidden text-[12px] font-bold uppercase tracking-[0.28em] text-muted md:block">
+                Online Computer Dokan · Rangpur
+              </span>
+            </span>
+          </Link>
+
+          <div className="shrink-0 justify-self-end sm:hidden">
+            <LangToggle compact />
           </div>
+          <span className="hidden justify-self-end sm:block md:hidden" aria-hidden />
         </div>
+      </div>
+
+      {/* Menu row, desktop */}
+      <nav aria-label="Main" className="sticky top-0 z-40 hidden border-y border-line bg-paper md:block">
+        <ul className="mx-auto flex w-full max-w-6xl items-center justify-center gap-1 px-10">
+          {items.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={item.active ? "page" : undefined}
+                className={`relative flex min-h-[52px] items-center px-4 text-[16px] transition ${
+                  item.active
+                    ? "font-bold text-primary"
+                    : "font-medium text-body hover:text-primary"
+                }`}
+              >
+                {item.label}
+                {item.active && (
+                  <span className="absolute inset-x-4 bottom-0 h-[3px] rounded-full bg-primary" aria-hidden />
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Mobile drop-down menu panel */}
+      {open && (
+        <nav aria-label="Main" className="animate-drop border-b border-line bg-white md:hidden">
+          <ul className="px-5 py-3">
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={item.active ? "page" : undefined}
+                  className={`flex min-h-[52px] items-center justify-between rounded-2xl px-4 text-[17px] transition active:bg-surface ${
+                    item.active ? "bg-primary-soft font-bold text-primary-dark" : "font-medium text-ink"
+                  }`}
+                >
+                  {item.label}
+                  {item.active && <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="border-t border-line px-5 py-3.5 text-sm text-muted">
+            Rangpur · {t("hours")} · bKash · Nagad · Rocket · Bank · Cash
+          </p>
+        </nav>
       )}
-    </>
+    </header>
   );
 }

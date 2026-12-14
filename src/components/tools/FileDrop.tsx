@@ -40,11 +40,11 @@ export default function FileDrop({
         const f = e.dataTransfer.files?.[0];
         if (f) onFile(f);
       }}
-      className={`flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed px-5 py-10 text-center transition ${
+      className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-5 py-10 text-center transition ${
         dragOver ? "border-primary bg-primary-soft" : "border-primary/30 bg-surface hover:border-primary/60"
       }`}
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-md bg-primary text-white">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
         <ImageUp size={22} />
       </span>
       <span className="mt-3 text-[16px] font-bold text-ink">{shownLabel}</span>

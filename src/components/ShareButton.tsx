@@ -6,7 +6,7 @@ import { useApp } from "./AppProvider";
 
 /** Web Share API, na thakle link copy. */
 export default function ShareButton({
-  title = "Easy Store, Rangpur",
+  title = "Print, Rangpur",
   text,
   url,
   className = "",

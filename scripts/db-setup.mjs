@@ -1,5 +1,5 @@
 // Build er somoy database table + default service baniye dey (Vercel deploy e).
-// Database URL na thakle build fail na kore skip kore — pore DB connect kore
+// Database URL na thakle build fail na kore skip kore , pore DB connect kore
 // redeploy dilei table baniye nibe. Schema push er jonno unpooled/direct
 // connection bhalo, tai segulo age khuje.
 import { spawnSync } from "node:child_process";
@@ -35,7 +35,7 @@ const url = resolveDatabaseUrl();
 
 if (!url) {
   console.log(
-    "[db-setup] Kono DATABASE_URL pawa jayni — database setup skip kora holo. " +
+    "[db-setup] Kono DATABASE_URL pawa jayni , database setup skip kora holo. " +
       "Vercel e Neon database connect kore redeploy dile table + service auto baniye nibe.",
   );
   process.exit(0);

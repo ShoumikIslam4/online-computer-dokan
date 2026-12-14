@@ -23,8 +23,6 @@ export default function HomeClient({
 }) {
   const { t, lang } = useApp();
   const whatsappDigits = settings.whatsapp?.replace(/\D/g, "");
-  const pad2 = (n: number) =>
-    lang === "bn" ? num(lang, n).padStart(2, "০") : String(n).padStart(2, "0");
 
   const tools = [
     { href: "/tools#passport", icon: ScanFace, title: t("toolPassport"), text: t("toolPassportText") },
@@ -51,97 +49,97 @@ export default function HomeClient({
       />
 
       <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
-        {/* ---------- Free tools, simple list rows ---------- */}
+        {/* ---------- Free tools, two column tile grid ---------- */}
         <Reveal>
           <section className="pt-20 md:pt-24">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <h2 className="text-[28px] font-bold text-ink md:text-4xl">{t("freeTools")}</h2>
-                <p className="mt-1.5 text-muted">{t("freeToolsText")}</p>
-              </div>
-              <Link href="/tools" className="inline-flex items-center gap-1 pb-1 font-bold text-primary transition hover:text-primary-dark">
+            <h2 className="text-center text-[28px] font-bold text-ink md:text-4xl">{t("freeTools")}</h2>
+            <p className="mt-2 text-center text-muted">{t("freeToolsText")}</p>
+            <div className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+              {tools.map((tool) => (
+                <Link
+                  key={tool.href}
+                  href={tool.href}
+                  className="group rounded-3xl border border-line bg-white p-5 transition hover:border-primary active:scale-[0.98] md:p-6"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary transition group-hover:bg-primary group-hover:text-white">
+                    <tool.icon size={27} />
+                  </span>
+                  <span className="mt-4 block text-[17px] font-bold leading-snug text-ink group-hover:text-primary">
+                    {tool.title}
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{tool.text}</span>
+                </Link>
+              ))}
+            </div>
+            <p className="mt-6 text-center">
+              <Link href="/tools" className="inline-flex items-center gap-1 font-bold text-primary transition hover:text-primary-dark">
                 {t("allTools")} <ArrowRight size={16} />
               </Link>
-            </div>
-            <ul className="mt-6 border-t border-line">
-              {tools.map((tool, i) => (
-                <li key={tool.href} className="border-b border-line">
-                  <Link href={tool.href} className="group flex items-center gap-4 py-5">
-                    <span className="font-serif text-[15px] font-bold text-faint">{pad2(i + 1)}</span>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-line bg-white text-ink transition group-hover:border-primary group-hover:text-primary">
-                      <tool.icon size={20} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[17px] font-semibold text-ink group-hover:text-primary">
-                        {tool.title}
-                      </span>
-                      <span className="block text-[15px] leading-relaxed text-muted">{tool.text}</span>
-                    </span>
-                    <ArrowRight size={19} className="shrink-0 text-faint transition group-hover:translate-x-1 group-hover:text-primary" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
+            </p>
+            <div className="mx-auto mt-8 max-w-4xl">
               <PrintCalculator services={services} />
             </div>
           </section>
         </Reveal>
 
-        {/* ---------- How it works, numbered timeline ---------- */}
+        {/* ---------- How it works, vertical steps with connecting line ---------- */}
         <Reveal>
           <section className="pt-20 md:pt-24">
-            <h2 className="text-[28px] font-bold text-ink md:text-4xl">{t("howTitle")}</h2>
-            <ol className="relative mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-              <span className="absolute left-0 right-0 top-[22px] hidden h-px bg-line md:block" aria-hidden />
+            <h2 className="text-center text-[28px] font-bold text-ink md:text-4xl">{t("howTitle")}</h2>
+            <ol className="relative mx-auto mt-10 max-w-2xl">
+              <span className="absolute bottom-6 left-[27px] top-6 w-[2px] bg-line" aria-hidden />
               {steps.map((s, i) => (
-                <li key={s.title} className="relative">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper font-serif text-[17px] font-bold text-primary">
+                <li key={s.title} className="relative flex gap-5 pb-10 last:pb-0">
+                  <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary font-serif text-[22px] font-bold text-white">
                     {num(lang, i + 1)}
                   </span>
-                  <h3 className="mt-4 text-lg font-bold text-ink">{s.title}</h3>
-                  <p className="mt-1 max-w-sm leading-relaxed text-muted">{s.text}</p>
+                  <span className="rounded-3xl border border-line bg-white px-6 py-5">
+                    <span className="block text-lg font-bold text-ink">{s.title}</span>
+                    <span className="mt-1 block leading-relaxed text-muted">{s.text}</span>
+                  </span>
                 </li>
               ))}
             </ol>
           </section>
         </Reveal>
 
-        {/* ---------- Payment + shop info split ---------- */}
+        {/* ---------- Payment + shop info ---------- */}
         <Reveal>
           <section id="help" className="scroll-mt-24 pt-20 md:pt-24">
-            <h2 className="max-w-2xl text-[28px] font-bold leading-snug text-ink md:text-4xl">
+            <h2 className="mx-auto max-w-2xl text-center text-[28px] font-bold leading-snug text-ink md:text-4xl">
               {t("helpTitle")}
             </h2>
-            <p className="mt-2 max-w-2xl text-[17px] leading-relaxed text-body">{t("helpText")}</p>
+            <p className="mx-auto mt-2 max-w-2xl text-center text-[17px] leading-relaxed text-body">{t("helpText")}</p>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              <div className="border border-line bg-white p-6 md:p-8">
+            <div className="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
+              <div className="rounded-3xl border border-line bg-white p-6 text-center md:p-8">
                 <p className="kicker">{t("paymentAccepted")}</p>
-                <ul className="mt-3">
+                <p className="mt-5 flex flex-wrap justify-center gap-2">
                   {PAYMENTS.map((p) => (
-                    <li key={p} className="flex items-baseline gap-2 border-b border-line/70 py-3 last:border-b-0">
-                      <span className="font-serif text-[19px] font-bold text-ink">{p}</span>
-                      <span className="leader" aria-hidden />
-                    </li>
+                    <span key={p} className="rounded-full bg-surface px-4 py-2 font-serif text-[17px] font-bold text-ink">
+                      {p}
+                    </span>
                   ))}
-                </ul>
+                </p>
+                <p className="mt-5 text-sm leading-relaxed text-muted">{t("trxHint")}</p>
               </div>
-              <div className="border border-line bg-white p-6 md:p-8">
-                <p className="kicker">{t("shop")}</p>
-                <dl className="mt-3">
+              <div className="rounded-3xl border border-line bg-white p-6 md:p-8">
+                <p className="text-center">
+                  <span className="kicker">{t("shop")}</span>
+                </p>
+                <dl className="mt-4">
                   {[
                     [t("area"), settings.address || "Rangpur"],
                     [t("openHours"), lang === "en" ? t("hours") : settings.openingHours],
                     [t("openEveryDay"), t("pickupOrDelivery")],
                   ].map(([k, v]) => (
-                    <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line/70 py-3">
+                    <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line py-3 last:border-b-0">
                       <dt className="text-muted">{k}</dt>
                       <dd className="text-right font-semibold text-ink">{v}</dd>
                     </div>
                   ))}
                 </dl>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <Link href="/order" className="btn-primary min-h-[50px] px-6">
                     {t("orderNowLong")}
                   </Link>

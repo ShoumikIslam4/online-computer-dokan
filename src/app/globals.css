@@ -19,38 +19,39 @@ h1, h2 {
 }
 
 .input {
-  @apply w-full rounded-md border border-line bg-white px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-faint focus:border-primary focus:ring-2 focus:ring-primary-soft;
+  @apply w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-faint focus:border-primary focus:ring-2 focus:ring-primary-soft;
 }
 .label { @apply mb-1.5 block text-[15px] font-semibold text-ink; }
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-base font-bold text-white transition hover:bg-primary-dark active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-bold text-white transition hover:bg-primary-dark active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }
 .btn-dark {
-  @apply inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3.5 text-base font-bold text-white transition hover:bg-black active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-base font-bold text-white transition hover:bg-black active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-white px-6 py-3.5 text-base font-semibold text-ink transition hover:border-primary hover:text-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-3.5 text-base font-semibold text-ink transition hover:border-primary hover:text-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }
-.card { @apply rounded-md border border-line bg-white p-5; }
+.card { @apply rounded-3xl border border-line bg-white p-5; }
 .chip {
-  @apply shrink-0 rounded-md border border-line bg-white px-4 py-2.5 text-sm font-semibold text-body transition hover:border-primary hover:text-primary active:scale-[0.98];
+  @apply shrink-0 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold text-body transition hover:border-primary hover:text-primary active:scale-[0.98];
 }
 .chip-active {
   @apply border-primary bg-primary text-white hover:text-white;
 }
 
-/* Dotted leader between a service name and its price, like a printed list. */
-.leader {
-  flex: 1 1 auto;
-  min-width: 24px;
-  border-bottom: 2px dotted #c9c0b2;
-  transform: translateY(-4px);
+/* Small green pill badge above page titles. */
+.kicker {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3.5 py-1.5 text-[13px] font-bold text-primary-dark;
 }
 
-/* Small caps section label with a short rule. */
-.kicker {
-  @apply text-[13px] font-bold uppercase tracking-[0.14em] text-muted;
+/* Accordion open/close, height animates smoothly. */
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
 }
+.acc-body.open { grid-template-rows: 1fr; }
+.acc-inner { overflow: hidden; min-height: 0; }
 
 /* Splash fail-safe: JS na cholleo 2.4s-e nijei sore jabe, content atkabe na. */
 @keyframes splash-failsafe {
@@ -65,7 +66,7 @@ h1, h2 {
 .skeleton {
   background: linear-gradient(90deg, rgba(38,34,29,.06) 25%, rgba(38,34,29,.12) 50%, rgba(38,34,29,.06) 75%);
   background-size: 800px 100%;
-  @apply animate-shimmer rounded-md;
+  @apply animate-shimmer rounded-3xl;
 }
 
 .reveal {

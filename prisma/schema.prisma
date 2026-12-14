@@ -25,7 +25,7 @@ model Service {
 
 model Setting {
   id             Int     @id @default(1)
-  shopName       String  @default("Easy Store")
+  shopName       String  @default("Print")
   phone          String?
   whatsapp       String?
   address        String? @default("Rangpur")

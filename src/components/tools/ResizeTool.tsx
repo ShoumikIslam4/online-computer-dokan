@@ -125,7 +125,7 @@ export default function ResizeTool() {
         <img
           src={previewUrl}
           alt={t("yourPhoto")}
-          className="max-h-[320px] w-full rounded-md border border-line object-contain bg-surface"
+          className="max-h-[320px] w-full rounded-2xl border border-line object-contain bg-surface"
         />
         <p className="mt-2.5 truncate text-center text-sm text-muted">{fileName}</p>
         <button
@@ -143,14 +143,14 @@ export default function ResizeTool() {
 
       <div>
         <dl className="grid grid-cols-2 gap-4">
-          <div className="rounded-md bg-surface p-4">
+          <div className="rounded-2xl bg-surface p-4">
             <dt className="text-sm font-medium text-muted">{t("beforeSize")}</dt>
             <dd className="mt-0.5 text-lg font-bold text-ink">{formatBytes(origSize)}</dd>
             <dd className="text-sm text-muted">
               {origW} × {origH} px
             </dd>
           </div>
-          <div className="rounded-md bg-primary-soft p-4">
+          <div className="rounded-2xl bg-primary-soft p-4">
             <dt className="text-sm font-medium text-muted">{t("newSize")}</dt>
             <dd className="mt-0.5 text-lg font-bold text-ink">
               {outBlob ? formatBytes(outBlob.size) : "…"}

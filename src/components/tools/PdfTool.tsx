@@ -108,11 +108,11 @@ export default function PdfTool() {
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={(e) => { e.preventDefault(); setDragOver(false); addFiles(e.dataTransfer.files); }}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed px-5 py-9 text-center transition ${
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-5 py-9 text-center transition ${
           dragOver ? "border-primary bg-primary-soft" : "border-primary/30 bg-surface hover:border-primary/60"
         }`}
       >
-        <span className="flex h-12 w-12 items-center justify-center rounded-md bg-primary text-white">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
           <FileImage size={22} />
         </span>
         <span className="mt-3 text-[16px] font-bold text-ink">{t("pdfChoose")}</span>
@@ -134,7 +134,7 @@ export default function PdfTool() {
         <>
           <div className="mt-5 grid grid-cols-4 gap-2.5 sm:grid-cols-6">
             {picked.map((p, i) => (
-              <div key={p.url} className="group relative overflow-hidden rounded-md">
+              <div key={p.url} className="group relative overflow-hidden rounded-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.url} alt="" className="aspect-square w-full object-cover" />
                 <span className="absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-xs font-bold text-white">

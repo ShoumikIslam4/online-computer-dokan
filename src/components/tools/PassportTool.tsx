@@ -176,7 +176,7 @@ export default function PassportTool() {
       ) : (
         <div className="grid gap-6 md:grid-cols-[auto_1fr] md:gap-10">
           <div className="mx-auto w-full max-w-[280px]">
-            <div className="relative overflow-hidden rounded-md border border-line">
+            <div className="relative overflow-hidden rounded-2xl border border-line">
               <canvas
                 ref={canvasRef}
                 width={PASSPORT_COPY_W}

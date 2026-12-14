@@ -26,8 +26,9 @@ export function serviceDisplayDesc(s: CatalogService, lang: "bn" | "en"): string
 }
 
 /**
- * One row of the printed price list: name, dotted leader, price, order.
- * Favourite heart and share stay quiet at the side.
+ * One clean service row inside a category accordion or a favourites
+ * card: name and short line on the left, price and a green Order
+ * pill on the right. Favourite heart and share stay quiet.
  */
 export default function ServiceCard({ service }: { service: CatalogService }) {
   const { lang, t, isFavourite, toggleFav, markRecent } = useApp();
@@ -44,7 +45,7 @@ export default function ServiceCard({ service }: { service: CatalogService }) {
     const url = `${window.location.origin}${orderHref}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: `Easy Store, ${name}`, text: `${name}, ${taka(service.price)}`, url });
+        await navigator.share({ title: `Print, ${name}`, text: `${name}, ${taka(service.price)}`, url });
       } catch { /* cancel */ }
       return;
     }
@@ -56,14 +57,13 @@ export default function ServiceCard({ service }: { service: CatalogService }) {
   }
 
   return (
-    <div className="group -mx-2 flex items-center gap-2 border-b border-line px-2 py-4 transition hover:bg-white sm:gap-3">
-      <Link href={orderHref} onClick={() => markRecent(service.id)} className="min-w-0 shrink">
+    <div className="group flex items-center gap-2 border-b border-line py-4 last:border-b-0 sm:gap-3">
+      <Link href={orderHref} onClick={() => markRecent(service.id)} className="min-w-0 flex-1">
         <span className="block text-[16px] font-semibold leading-snug text-ink group-hover:text-primary">
           {name}
         </span>
         {desc && <span className="mt-0.5 block text-sm leading-snug text-muted">{desc}</span>}
       </Link>
-      <span className="leader" aria-hidden />
       <span className="shrink-0 text-right">
         <span className="block whitespace-nowrap text-[17px] font-bold leading-tight text-primary">
           {taka(service.price)}
@@ -75,7 +75,7 @@ export default function ServiceCard({ service }: { service: CatalogService }) {
         onClick={() => toggleFav(service.id)}
         aria-label={fav ? t("removeFav") : t("addFav")}
         aria-pressed={fav}
-        className={`flex h-9 w-8 shrink-0 items-center justify-center transition active:scale-90 ${
+        className={`flex h-10 w-8 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
           fav ? "text-primary" : "text-faint hover:text-primary"
         }`}
       >
@@ -85,7 +85,7 @@ export default function ServiceCard({ service }: { service: CatalogService }) {
         type="button"
         onClick={shareService}
         aria-label={t("share")}
-        className={`hidden h-9 w-8 shrink-0 items-center justify-center transition active:scale-90 sm:flex ${
+        className={`hidden h-10 w-8 shrink-0 items-center justify-center rounded-full transition active:scale-90 sm:flex ${
           shared ? "text-primary" : "text-faint hover:text-primary"
         }`}
       >
@@ -94,7 +94,7 @@ export default function ServiceCard({ service }: { service: CatalogService }) {
       <Link
         href={orderHref}
         onClick={() => markRecent(service.id)}
-        className="shrink-0 rounded-md border border-primary px-3.5 py-2 text-sm font-bold text-primary transition hover:bg-primary hover:text-white active:scale-95"
+        className="shrink-0 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark active:scale-95"
       >
         {t("orderShort")}
       </Link>

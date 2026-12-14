@@ -5,7 +5,7 @@ import { getCatalog } from "@/lib/shop";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Free Tools, Easy Store, Rangpur",
+  title: "Free Tools, Print, Rangpur",
   description:
     "Passport ছবি, ছবি ছোট করা, CV, QR code, ছবি থেকে PDF, print খরচের হিসাব, সব ফ্রি, ফোনেই। কোনো file upload হয় না।",
 };

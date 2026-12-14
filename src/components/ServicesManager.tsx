@@ -92,7 +92,7 @@ export default function ServicesManager({
     <div>
       {msg && (
         <p
-          className={`mb-4 rounded-md px-4 py-3.5 font-semibold ${
+          className={`mb-4 rounded-2xl px-4 py-3.5 font-semibold ${
             msgOk ? "bg-primary-soft text-primary-dark" : "bg-red-50 text-red-600"
           }`}
         >
@@ -124,7 +124,7 @@ export default function ServicesManager({
                     min={0}
                     inputMode="numeric"
                     aria-label={`${s.name} দাম`}
-                    className="w-20 rounded-md border border-line bg-white px-2.5 py-2.5 text-right font-bold text-ink outline-none transition focus:border-primary focus:ring-4 focus:ring-primary-soft disabled:bg-surface"
+                    className="w-20 rounded-2xl border border-line bg-white px-2.5 py-2.5 text-right font-bold text-ink outline-none transition focus:border-primary focus:ring-4 focus:ring-primary-soft disabled:bg-surface"
                     value={prices[s.id] ?? ""}
                     disabled={readOnly}
                     onChange={(e) => setPrices((p) => ({ ...p, [s.id]: e.target.value }))}
@@ -156,7 +156,7 @@ export default function ServicesManager({
 
       <form
         onSubmit={addService}
-        className="space-y-3 rounded-md border border-line bg-white p-5 md:p-6"
+        className="space-y-3 rounded-2xl border border-line bg-white p-5 md:p-6"
       >
         <h2 className="text-lg font-bold tracking-tight text-ink">নতুন service যোগ করুন</h2>
         <input

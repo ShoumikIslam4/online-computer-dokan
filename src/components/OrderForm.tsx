@@ -38,7 +38,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-md border border-line bg-white p-5 md:p-7">
+    <section className="rounded-3xl border border-line bg-white p-5 md:p-7">
       <h2 className="mb-5 flex items-center gap-3 text-lg font-bold tracking-tight text-ink">
         <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper font-serif text-[16px] font-bold text-primary">{step}</span>
         {title}
@@ -204,7 +204,7 @@ export default function OrderForm({
             {t("thanksTitle")}
           </h1>
           <p className="mt-2 text-muted">{t("yourCode")}</p>
-          <p className="mt-2 rounded-md bg-ink px-4 py-4 text-3xl font-bold tracking-[0.18em] text-white">
+          <p className="mt-2 rounded-3xl bg-ink px-4 py-5 text-3xl font-bold tracking-[0.18em] text-white">
             {done.code}
           </p>
           <p className="mt-4 text-lg text-body">
@@ -233,9 +233,11 @@ export default function OrderForm({
   return (
     <div className="animate-rise mx-auto w-full max-w-6xl px-5 pt-8 md:px-10 md:pt-14">
       <div className="mx-auto max-w-2xl">
-        <p className="flex items-center gap-3"><span className="h-[2px] w-10 bg-primary" aria-hidden /><span className="kicker">Easy Store · Rangpur</span></p>
-        <h1 className="mt-5 text-[36px] font-bold text-ink md:text-[44px]">{t("orderTitle")}</h1>
-        <p className="mt-1.5 text-muted">{t("orderSubtitle")}</p>
+        <div className="text-center">
+          <p><span className="kicker">Print · Rangpur</span></p>
+          <h1 className="mt-5 text-[36px] font-bold text-ink md:text-[44px]">{t("orderTitle")}</h1>
+          <p className="mt-1.5 text-muted">{t("orderSubtitle")}</p>
+        </div>
 
         {/* Progress */}
         <ol className="mt-7 flex items-center" aria-label={t("orderTitle")}>
@@ -261,8 +263,8 @@ export default function OrderForm({
         </ol>
 
         {!dbReady && (
-          <div className="mt-6 flex gap-3 rounded-md border border-line bg-white p-5">
-            <span className="mt-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-white" aria-hidden>
+          <div className="mt-6 flex gap-3 rounded-3xl border border-line bg-white p-5">
+            <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white" aria-hidden>
               <ShieldCheck size={17} />
             </span>
             <div>
@@ -298,7 +300,7 @@ export default function OrderForm({
                 type="button"
                 aria-label={t("decrease")}
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="flex shrink-0 items-center justify-center rounded-md border border-line p-3.5 text-ink transition hover:border-faint active:scale-95"
+                className="flex shrink-0 items-center justify-center rounded-full border border-line bg-white p-3.5 text-ink transition hover:border-primary hover:text-primary active:scale-95"
               >
                 <Minus size={20} />
               </button>
@@ -318,7 +320,7 @@ export default function OrderForm({
                 type="button"
                 aria-label={t("increase")}
                 onClick={() => setQuantity((q) => Math.min(10000, q + 1))}
-                className="flex shrink-0 items-center justify-center rounded-md border border-line p-3.5 text-ink transition hover:border-faint active:scale-95"
+                className="flex shrink-0 items-center justify-center rounded-full border border-line bg-white p-3.5 text-ink transition hover:border-primary hover:text-primary active:scale-95"
               >
                 <Plus size={20} />
               </button>
@@ -394,7 +396,7 @@ export default function OrderForm({
                     setDragOver(false);
                     pickFile(e.dataTransfer.files?.[0] ?? null);
                   }}
-                  className={`flex min-h-[72px] cursor-pointer items-center gap-3.5 rounded-md border border-dashed px-4 py-3.5 transition ${
+                  className={`flex min-h-[72px] cursor-pointer items-center gap-3.5 rounded-3xl border border-dashed px-4 py-3.5 transition ${
                     dragOver ? "border-primary bg-primary-soft" : "border-primary/30 bg-surface hover:border-primary/60"
                   }`}
                 >
@@ -403,10 +405,10 @@ export default function OrderForm({
                     <img
                       src={filePreview}
                       alt=""
-                      className="h-12 w-12 shrink-0 rounded-md border border-line object-cover"
+                      className="h-12 w-12 shrink-0 rounded-2xl border border-line object-cover"
                     />
                   ) : (
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white">
                       <FileUp size={20} />
                     </span>
                   )}
@@ -469,7 +471,7 @@ export default function OrderForm({
                     type="button"
                     onClick={() => setDeliveryType("pickup")}
                     aria-pressed={deliveryType === "pickup"}
-                    className={`min-h-[72px] rounded-md border px-3 py-3 font-semibold transition active:scale-[0.98] ${
+                    className={`min-h-[72px] rounded-3xl border px-3 py-3 font-semibold transition active:scale-[0.98] ${
                       deliveryType === "pickup"
                         ? "border-transparent bg-primary text-white"
                         : "border-line bg-white text-muted hover:border-primary/40"
@@ -482,7 +484,7 @@ export default function OrderForm({
                     type="button"
                     onClick={() => setDeliveryType("delivery")}
                     aria-pressed={deliveryType === "delivery"}
-                    className={`min-h-[72px] rounded-md border px-3 py-3 font-semibold transition active:scale-[0.98] ${
+                    className={`min-h-[72px] rounded-3xl border px-3 py-3 font-semibold transition active:scale-[0.98] ${
                       deliveryType === "delivery"
                         ? "border-transparent bg-primary text-white"
                         : "border-line bg-white text-muted hover:border-primary/40"
@@ -517,7 +519,7 @@ export default function OrderForm({
                   type="button"
                   onClick={() => setPaymentMethod(m)}
                   aria-pressed={paymentMethod === m}
-                  className={`min-h-[48px] rounded-md border px-5 py-2.5 font-semibold transition active:scale-95 ${
+                  className={`min-h-[48px] rounded-full border px-5 py-2.5 font-semibold transition active:scale-95 ${
                     paymentMethod === m
                       ? "border-transparent bg-primary text-white"
                       : "border-line bg-white text-body hover:border-primary/40 hover:text-primary"
@@ -529,11 +531,11 @@ export default function OrderForm({
             </div>
 
             {paymentMethod === "cash" ? (
-              <p className="mt-5 rounded-md bg-primary-soft px-4 py-3.5 font-medium text-primary-dark">
+              <p className="mt-5 rounded-3xl bg-primary-soft px-5 py-4 font-medium text-primary-dark">
                 {t("cashNote")}
               </p>
             ) : (
-              <div className="mt-5 rounded-md bg-surface p-4 md:p-5">
+              <div className="mt-5 rounded-3xl bg-surface p-4 md:p-5">
                 {payReady ? (
                   <>
                     {paymentMethod === "bank" ? (
@@ -549,7 +551,7 @@ export default function OrderForm({
                             <button
                               type="button"
                               onClick={() => copyNumber(settings.bankAccountNumber!)}
-                              className="inline-flex items-center gap-1 rounded-md border border-line bg-white px-3 py-1.5 text-sm font-semibold text-primary transition active:scale-95"
+                              className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-primary transition active:scale-95"
                             >
                               <Copy size={15} /> {copied ? t("copied") : t("copy")}
                             </button>
@@ -567,7 +569,7 @@ export default function OrderForm({
                           <button
                             type="button"
                             onClick={() => copyNumber(payNumber!)}
-                            className="inline-flex items-center gap-1 rounded-md border border-line bg-white px-3 py-1.5 text-sm font-semibold tracking-normal text-primary transition active:scale-95"
+                            className="inline-flex items-center gap-1 rounded-2xl border border-line bg-white px-3 py-1.5 text-sm font-semibold tracking-normal text-primary transition active:scale-95"
                           >
                             <Copy size={15} /> {copied ? t("copied") : t("copy")}
                           </button>
@@ -599,9 +601,9 @@ export default function OrderForm({
           </Section>
 
           {/* Sticky live total bar */}
-          <div className="sticky bottom-[74px] z-30 rounded-md border border-line bg-white p-4 lg:bottom-6 md:p-5">
+          <div className="rounded-3xl border border-line bg-white p-4 shadow-[0_14px_36px_rgba(38,34,29,0.10)] md:p-5">
             {error && (
-              <p className="mb-3 rounded-md bg-red-50 px-4 py-3 font-semibold text-red-600">
+              <p className="mb-3 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-600">
                 {error}
               </p>
             )}

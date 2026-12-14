@@ -97,7 +97,7 @@ export default function CvTool() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-      <div className="no-print space-y-5 rounded-md border border-line bg-white p-5 md:p-7">
+      <div className="no-print space-y-5 rounded-2xl border border-line bg-white p-5 md:p-7">
         {field("name", t("cvName"), t("cvNamePh"))}
         {field("title", t("cvTitle"), "e.g. Sales Executive")}
         <div className="grid gap-5 sm:grid-cols-2">
@@ -140,7 +140,7 @@ export default function CvTool() {
 
       {/* Live A4 preview, print-e sudhu eitai jay */}
       <div>
-        <div className="cv-sheet mx-auto aspect-[210/297] w-full max-w-[560px] overflow-hidden rounded-md border border-line bg-white p-7 md:p-9">
+        <div className="cv-sheet mx-auto aspect-[210/297] w-full max-w-[560px] overflow-hidden rounded-2xl border border-line bg-white p-7 md:p-9">
           <h3
             className={`text-[26px] font-bold leading-tight tracking-tight ${
               cv.name.trim() ? "text-ink" : "text-faint"
