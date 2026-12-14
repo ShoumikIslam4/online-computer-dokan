@@ -53,12 +53,7 @@ git push -u origin main
    - `ADMIN_PASSWORD` — admin panel er password (shokto password dao)
    - `SESSION_SECRET` — lomba random lekha
 3. **Deploy** chap dao
-4. Deploy hole ekbar database table + service banate hobe. Nijer computer theke (`.env` te live `DATABASE_URL` bosiye):
-
-```bash
-npx prisma db push
-npm run db:seed
-```
+4. Database table + default service **build er somoy auto** baniye nibe (`scripts/db-setup.mjs`). Vercel e Storage theke Neon database connect korle (prefix shoho env naam asleo cholbe) sudhu **Redeploy** dilei hobe, alada kore `prisma db push` / seed chalate hobe na.
 
 5. Website khule `/admin` e login kore **Settings** e dokaner nam, phone/WhatsApp, thikana, bKash/Nagad/Rocket number ar bank details bosao, ar **Services** e dam gula thik kore nao.
 
