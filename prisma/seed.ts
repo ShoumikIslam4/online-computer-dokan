@@ -15,7 +15,15 @@ async function main() {
   const count = await prisma.service.count();
   if (count === 0) {
     await prisma.service.createMany({
-      data: services.map((s, i) => ({ ...s, sortOrder: i })),
+      // keywords sudhu search-er jonno, database-e jay na
+      data: services.map((s, i) => ({
+        name: s.name,
+        category: s.category,
+        price: s.price,
+        unit: s.unit,
+        description: s.description,
+        sortOrder: i,
+      })),
     });
     console.log(`Seed done: ${services.length} services added.`);
   } else {

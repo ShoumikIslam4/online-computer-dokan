@@ -3,7 +3,7 @@
 Computer dokaner service online order neyar website. Customer phone theke order dibe, file upload korbe, bKash/Nagad/Rocket/Bank e payment kore Transaction ID dibe. Tumi admin panel theke order dekhe kaj kore status "Ready" kore diba.
 
 **Ja ja ache:**
-- Premium sohoj UI (deep emerald + gold + cream, Hind Siliguri font) — boro button, search, category chip, mobile bottom nav
+- Simple premium UI (sada background, kalo lekha, ekta royal blue accent, Hind Siliguri font) — boro Bangla headline, instant search (Bangla/English), category chip, mobile bottom nav
 - Home page — dokaner nam, kholar somoy, sob service dam shoho, Call/WhatsApp button (number Settings e bosale)
 - Database connect na thakleo home/order page e default 25 service dam shoho dekha jay; order tokhon friendly message diye bondho thake, database connect kore redeploy dilei order chalu
 - 6 category service: Print, Photo & Design, Typing & Office, Online Form, Ticket & Bill, Computer Service
@@ -11,11 +11,13 @@ Computer dokaner service online order neyar website. Customer phone theke order 
 - Order tracking — order code + mobile number diye status (Pending → Kaj Cholche → Ready → Delivery Done)
 - Admin panel — dashboard (ajker/masher income, pending order), orders, payment confirm, status change, file download, service er dam bodlano, settings, customer list
 - Customer er OTP/PIN kokhonoi neya hoy na
-- Test: `npm test` (default catalogue, mobile validation, total hisab)
+- Free tools (`/tools`) — passport chobi maker (4 copy print sheet), chobi resize/compress, CV builder (print/PDF). Sob phone-ei hoy, file upload hoy na
+- PWA manifest — phone-er home screen e app hishebe bosano jay
+- Test: `npm test` (default catalogue, mobile validation, total hisab, tools/search helper)
 
 **Mone rekho:** Seed e deya dam gula sadharon default dam. Admin panel → Services theke nijer elakar dam onujayi bodle nio. bKash/Nagad/Rocket number ar bank details (bank er nam, account nam, account number, branch) Admin → Settings e bosate hobe, na hole customer ke "payment set kora hoyni" dekhabe. Dokaner nam default "Easy Store", thikana "Rangpur" — Settings theke bodlano jay.
 
-Customer er upload kora file database e thake, public na — sudhu admin login kore download kora jay. Phase 2 te file Cloudinary/S3 te neya uchit, ar auto tool (passport chobi, CV builder, PDF tool) jog hobe.
+Customer er upload kora file database e thake, public na — sudhu admin login kore download kora jay. Phase 2 te file Cloudinary/S3 te neya uchit.
 
 ## Local e chalano
 

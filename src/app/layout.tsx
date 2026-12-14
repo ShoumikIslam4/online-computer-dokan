@@ -16,11 +16,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://online-computer-dokan.vercel.app"),
   title: "Easy Store — Online Computer Dokan, Rangpur",
   description:
-    "Rangpur-er Easy Store: print, photocopy, passport chobi, design, CV, online form, ticket — basha thekei order korun, dam agei janun, order tracking dekhun.",
+    "Rangpur-er Easy Store: print, photocopy, passport chobi, design, CV, online form, ticket — basha thekei order korun, dam agei janun, order tracking dekhun. Free tools: passport photo, image resize, CV builder.",
   keywords: ["Easy Store", "Rangpur", "computer dokan", "print", "photocopy", "passport chobi", "CV", "online form"],
+  applicationName: "Easy Store",
+  appleWebApp: { capable: true, title: "Easy Store", statusBarStyle: "default" },
   openGraph: {
     title: "Easy Store — Online Computer Dokan, Rangpur",
-    description: "Print • Design • CV • Online Form — basha thekei order korun.",
+    description: "Print, ছবি, ফর্ম — সব কাজ এক জায়গায়। বাসা থেকেই order করুন।",
     url: "https://online-computer-dokan.vercel.app",
     siteName: "Easy Store",
     locale: "bn_BD",
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Easy Store — Online Computer Dokan, Rangpur",
-    description: "Print • Design • CV • Online Form — basha thekei order korun.",
+    description: "Print, ছবি, ফর্ম — সব কাজ এক জায়গায়। বাসা থেকেই order করুন।",
   },
   robots: { index: true, follow: true },
 };
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0891B2",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -45,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="bn" className={hind.variable}>
       <body>
         <SiteHeader />
-        <main className="mx-auto min-h-screen w-full max-w-6xl pb-28 md:pb-10">{children}</main>
+        <main className="mx-auto min-h-screen w-full max-w-6xl pb-24 md:pb-10">{children}</main>
         <SiteFooter />
         <BottomNav />
       </body>

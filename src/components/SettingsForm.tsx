@@ -41,7 +41,7 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Save হয়নি, আবার চেষ্টা করুন");
-      setMsg("Settings save হয়েছে ✓");
+      setMsg("Settings save হয়েছে");
       router.refresh();
     } catch (err) {
       setMsg(err instanceof Error ? err.message : "Save হয়নি");
@@ -67,21 +67,38 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
   ];
 
   return (
-    <form onSubmit={onSubmit} className="card space-y-4 !p-5 md:!p-6">
-      <p className="rounded-2xl bg-cream px-4 py-3.5 leading-relaxed text-deep">
-        💡 Payment নম্বর বসালে customer order-এর সময় সেই নম্বরে টাকা পাঠিয়ে
+    <form
+      onSubmit={onSubmit}
+      className="space-y-5 rounded-3xl border border-line bg-white p-5 md:p-7"
+    >
+      <p className="rounded-2xl bg-surface px-4 py-3.5 leading-relaxed text-body">
+        Payment নম্বর বসালে customer order-এর সময় সেই নম্বরে টাকা পাঠিয়ে
         Transaction ID দিতে পারবে। নম্বর না বসালে শুধু Cash order হবে।
       </p>
       {fields.map((f) => (
         <div key={f.key}>
-          <label className="label">{f.label}</label>
-          <input className="input" type={f.type || "text"} placeholder={f.placeholder}
-            value={form[f.key]} onChange={set(f.key)} />
+          <label className="label" htmlFor={`settings-${f.key}`}>{f.label}</label>
+          <input
+            id={`settings-${f.key}`}
+            className="input"
+            type={f.type || "text"}
+            placeholder={f.placeholder}
+            value={form[f.key]}
+            onChange={set(f.key)}
+          />
         </div>
       ))}
-      {msg && <p className={`rounded-2xl px-4 py-3.5 font-bold ${msg.includes("✓") ? "bg-emerald2/10 text-emerald2" : "bg-red-50 text-red-600"}`}>{msg}</p>}
-      <button type="submit" disabled={loading} className="btn-primary">
-        {loading ? "Save হচ্ছে..." : "Save করুন"}
+      {msg && (
+        <p
+          className={`rounded-2xl px-4 py-3.5 font-semibold ${
+            msg.includes("হয়েছে") ? "bg-primary-soft text-primary-dark" : "bg-red-50 text-red-600"
+          }`}
+        >
+          {msg}
+        </p>
+      )}
+      <button type="submit" disabled={loading} className="btn-primary w-full py-4 text-[16px]">
+        {loading ? "Save হচ্ছে…" : "Save করুন"}
       </button>
     </form>
   );

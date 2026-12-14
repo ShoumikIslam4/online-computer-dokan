@@ -35,7 +35,7 @@
     "db:studio": "prisma studio",
     "dev": "next dev",
     "start": "next start",
-    "test": "tsx --test tests/core.test.ts"
+    "test": "tsx --test tests/core.test.ts tests/tools.test.ts"
   },
   "version": "1.0.0"
 }

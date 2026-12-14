@@ -35,28 +35,35 @@ export default async function AdminCustomersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-extrabold text-deep">Customers</h1>
-      <p className="mb-4 mt-1 text-gray-600">যারা order করেছেন, তাদের তালিকা।</p>
+      <h1 className="text-[26px] font-bold tracking-tight text-ink">Customers</h1>
+      <p className="mb-5 mt-1 text-muted">যারা order করেছেন, তাদের তালিকা।</p>
       {!dbReady && <DbNotice />}
       {customers.length === 0 ? (
-        <div className="card py-8 text-center">
-          <p className="text-4xl">🤝</p>
-          <p className="mt-2 font-extrabold text-deep">এখনো কোনো customer নেই</p>
-          <p className="mt-1 text-gray-600">Order আসলে এখানে দেখা যাবে।</p>
+        <div className="border-t border-line py-12 text-center">
+          <p className="font-semibold text-ink">এখনো কোনো customer নেই</p>
+          <p className="mt-1 text-muted">Order আসলে এখানে দেখা যাবে।</p>
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div>
           {customers.map((c) => (
-            <div key={c.mobile} className="card flex items-center justify-between gap-3 !p-4">
+            <div
+              key={c.mobile}
+              className="flex items-center justify-between gap-3 border-t border-line py-4 md:px-2"
+            >
               <span className="min-w-0">
-                <span className="block truncate font-extrabold text-deep">{c.name}</span>
-                <a href={`tel:${c.mobile}`} className="mt-0.5 flex items-center gap-1.5 font-semibold text-emerald2">
+                <span className="block truncate font-semibold text-ink">{c.name}</span>
+                <a
+                  href={`tel:${c.mobile}`}
+                  className="mt-0.5 flex items-center gap-1.5 font-medium text-primary"
+                >
                   <Phone size={15} /> {c.mobile}
                 </a>
               </span>
               <span className="shrink-0 text-right">
-                <span className="block text-lg font-extrabold text-emerald2">{taka(c.paidTotal)}</span>
-                <span className="block text-xs font-bold text-gray-500">{c.orderCount}টি order • paid মোট</span>
+                <span className="block text-[16px] font-bold text-ink">{taka(c.paidTotal)}</span>
+                <span className="block text-[13px] text-muted">
+                  {c.orderCount}টি order · paid মোট
+                </span>
               </span>
             </div>
           ))}

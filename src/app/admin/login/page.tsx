@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LockKeyhole } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -31,23 +30,32 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="animate-pop px-1 pt-10">
-      <form onSubmit={onSubmit} className="card mx-auto max-w-md space-y-4 !p-7">
+    <div className="animate-pop pt-10">
+      <form onSubmit={onSubmit} className="mx-auto max-w-md">
         <div className="text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-goldsoft shadow-lift">
-            <LockKeyhole size={29} />
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-xl font-bold text-white">
+            E
           </span>
-          <h1 className="mt-3 text-2xl font-extrabold text-deep">Easy Store Admin</h1>
-          <p className="mt-1 text-gray-600">আসসালামু আলাইকুম! Password দিয়ে ঢুকুন।</p>
+          <h1 className="mt-4 text-[26px] font-bold tracking-tight text-ink">Easy Store Admin</h1>
+          <p className="mt-1 text-muted">আসসালামু আলাইকুম! Password দিয়ে ঢুকুন।</p>
         </div>
-        <div>
+        <div className="mt-7">
           <label className="label" htmlFor="password">Admin password</label>
-          <input id="password" type="password" required autoComplete="current-password"
-            className="input text-center text-lg" value={password}
-            onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+          <input
+            id="password"
+            type="password"
+            required
+            autoComplete="current-password"
+            className="input text-center text-lg"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+          />
         </div>
-        {error && <p className="rounded-2xl bg-red-50 px-4 py-3.5 font-bold text-red-600">{error}</p>}
-        <button type="submit" disabled={loading} className="btn-primary !py-4 text-lg">
+        {error && (
+          <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
+        )}
+        <button type="submit" disabled={loading} className="btn-primary mt-5 w-full py-4 text-[16px]">
           {loading ? "Login হচ্ছে…" : "Login করুন"}
         </button>
       </form>

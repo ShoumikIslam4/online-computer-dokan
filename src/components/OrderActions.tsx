@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Check } from "lucide-react";
 import { STATUS_LABELS } from "@/lib/format";
 
 const STATUSES = ["PENDING", "PROCESSING", "READY", "DELIVERED", "CANCELLED"];
@@ -43,23 +44,44 @@ export default function OrderActions({
   }
 
   return (
-    <div className="card space-y-5 !p-5">
+    <div className="rounded-3xl border border-line bg-white p-5 md:p-6">
       <div>
-        <label className="label">Order status</label>
+        <span className="label">Order status</span>
         <div className="flex flex-wrap gap-2">
           {STATUSES.map((s) => (
-            <button key={s} type="button" disabled={busy} onClick={() => update({ status: s })}
-              className={`min-h-[48px] rounded-full px-4 py-2.5 font-extrabold transition active:scale-95 disabled:opacity-50 ${status === s ? "bg-deep text-goldsoft shadow-soft" : "bg-cream text-gray-600 ring-1 ring-[#E2E8F0]"}`}>
+            <button
+              key={s}
+              type="button"
+              disabled={busy}
+              onClick={() => update({ status: s })}
+              aria-pressed={status === s}
+              className={`min-h-[46px] rounded-full border px-4 py-2.5 font-semibold transition active:scale-95 disabled:opacity-50 ${
+                status === s
+                  ? "border-ink bg-ink text-white"
+                  : "border-line text-body hover:border-faint hover:text-ink"
+              }`}
+            >
               {STATUS_LABELS[s]}
             </button>
           ))}
         </div>
       </div>
-      <button type="button" disabled={busy} onClick={() => update({ paymentConfirmed: !paid })}
-        className={`min-h-[56px] w-full rounded-2xl px-4 py-3.5 text-lg font-extrabold transition active:scale-[0.99] disabled:opacity-50 ${paid ? "bg-emerald2 text-white shadow-soft" : "bg-gold text-white shadow-gold"}`}>
-        {paid ? "Payment Confirm হয়েছে ✓ (বাতিল করতে চাপুন)" : "Payment Confirm করুন"}
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => update({ paymentConfirmed: !paid })}
+        className={`mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-[16px] font-bold transition active:scale-[0.99] disabled:opacity-50 ${
+          paid
+            ? "border border-line bg-white text-ink hover:border-faint"
+            : "bg-primary text-white hover:bg-primary-dark"
+        }`}
+      >
+        {paid && <Check size={19} strokeWidth={3} />}
+        {paid ? "Payment Confirm হয়েছে (বাতিল করতে চাপুন)" : "Payment Confirm করুন"}
       </button>
-      {error && <p className="rounded-2xl bg-red-50 px-4 py-3 font-bold text-red-600">{error}</p>}
+      {error && (
+        <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-600">{error}</p>
+      )}
     </div>
   );
 }

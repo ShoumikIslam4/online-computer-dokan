@@ -2,118 +2,183 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Printer, Search } from "lucide-react";
-import { CATEGORY_META } from "@/lib/category-meta";
+import { ArrowRight, Search, X } from "lucide-react";
+import { categoryLabel } from "@/lib/category-meta";
 import { CATEGORIES, taka, unitLabel } from "@/lib/format";
+import { matchesService } from "@/lib/search";
 import type { CatalogService } from "@/lib/shop";
 
+const POPULAR_SEARCHES = ["Passport ছবি", "CV", "Print", "Photocopy", "Online form", "Ticket"];
 
-export default function ServiceCatalog({ services }: { services: CatalogService[] }) {
+/**
+ * Hero search + instant filter + editorial service list.
+ * `children` (stats + hero photo) search-er niche, list-er upore boshe —
+ * jate ekta state diyei hero search theke list filter hoy.
+ */
+export default function ServiceCatalog({
+  services,
+  children,
+}: {
+  services: CatalogService[];
+  children?: React.ReactNode;
+}) {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState("সব");
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return services.filter(
-      (s) =>
-        (cat === "সব" || s.category === cat) &&
-        (!q || s.name.toLowerCase().includes(q) || (s.description || "").toLowerCase().includes(q)),
-    );
-  }, [services, query, cat]);
+  const filtered = useMemo(
+    () =>
+      services.filter(
+        (s) =>
+          (cat === "সব" || s.category === cat) &&
+          matchesService(s, query, categoryLabel(s.category)),
+      ),
+    [services, query, cat],
+  );
+  const searching = query.trim() !== "" || cat !== "সব";
+
+  function jumpToServices() {
+    document.getElementById("services")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   return (
     <div>
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-emerald2" size={22} />
+      {/* Large pill search */}
+      <div className="relative max-w-xl">
+        <Search
+          className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-faint"
+          size={21}
+        />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="কী লাগবে লিখুন — যেমন: CV, print, passport"
-          className="input !rounded-full !py-4 !pl-12 !pr-4 text-[16px] shadow-soft"
+          onKeyDown={(e) => {
+            if (e.key === "Enter") jumpToServices();
+          }}
+          placeholder="কী লাগবে? যেমন: CV, ছবি, print"
+          className="w-full rounded-full border border-line bg-white py-4 pl-[52px] pr-12 text-[16px] text-ink shadow-soft outline-none transition placeholder:text-faint focus:border-primary focus:ring-4 focus:ring-primary-soft"
           aria-label="Service খুঁজুন"
+          type="search"
         />
-      </div>
-
-      <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-        {["সব", ...CATEGORIES].map((c) => (
+        {query && (
           <button
-            key={c}
             type="button"
-            onClick={() => setCat(c)}
-            className={`chip ${cat === c ? "chip-active" : ""}`}
+            aria-label="Search মুছুন"
+            onClick={() => setQuery("")}
+            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted transition hover:bg-surface hover:text-ink active:scale-95"
           >
-            {c === "সব" ? "সব service" : CATEGORY_META[c]?.bn || c}
+            <X size={18} />
+          </button>
+        )}
+      </div>
+      <div className="mt-3.5 flex flex-wrap items-center gap-2">
+        <span className="text-sm font-medium text-faint">জনপ্রিয়:</span>
+        {POPULAR_SEARCHES.map((term) => (
+          <button
+            key={term}
+            type="button"
+            onClick={() => {
+              setQuery(term);
+              setCat("সব");
+              jumpToServices();
+            }}
+            className="rounded-full border border-line px-3.5 py-1.5 text-sm font-medium text-body transition hover:border-faint hover:text-ink active:scale-[0.97]"
+          >
+            {term}
           </button>
         ))}
       </div>
 
-      {filtered.length === 0 ? (
-        <div className="card mt-5 text-center">
-          <p className="text-4xl">🙂</p>
-          <p className="mt-2 font-extrabold text-deep">এই নামে service পাওয়া যায়নি</p>
-          <p className="mt-1 text-slate-500">অন্য শব্দে খুঁজুন, অথবা “সব service” চাপুন।</p>
-          <button type="button" className="btn-gold mt-4" onClick={() => { setQuery(""); setCat("সব"); }}>
-            সব service দেখুন
-          </button>
+      {children}
+
+      {/* Services */}
+      <section id="services" className="scroll-mt-24 pt-14 md:pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-[26px] font-bold tracking-tight text-ink md:text-4xl">
+            সব service ও দাম
+          </h2>
+          <p className="pb-1 text-[15px] font-medium text-muted">
+            {searching ? `${filtered.length}টি পাওয়া গেছে` : `${services.length}টি service`}
+          </p>
         </div>
-      ) : (
-        CATEGORIES.map((category) => {
-          const list = filtered.filter((s) => s.category === category);
-          if (list.length === 0) return null;
-          const meta = CATEGORY_META[category];
-          const Icon = meta?.icon || Printer;
-          return (
-            <section key={category} id={`cat-${category}`} className="mt-8 scroll-mt-24">
-              <h3 className="flex items-center gap-2.5 text-xl font-extrabold text-deep">
-                <span className={`flex h-10 w-10 items-center justify-center rounded-2xl ${meta?.tile || "bg-cyan-50"} ${meta?.iconColor || "text-cyan-600"}`}>
-                  <Icon size={21} />
-                </span>
-                {meta?.bn || category}
-                <span className="text-sm font-bold text-slate-400">({list.length}টি)</span>
-              </h3>
-              <div className="mt-3 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-soft">
-                {list.map((s, i) => (
-                  <article
-                    key={s.id}
-                    className={`flex items-center gap-3.5 px-4 py-4 transition hover:bg-cyan-50/40 sm:gap-4 sm:px-5 ${
-                      i > 0 ? "border-t border-slate-100" : ""
-                    }`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={meta?.photo || "/photos/hero.jpg"}
-                      alt=""
-                      loading="lazy"
-                      className="hidden h-16 w-16 shrink-0 rounded-2xl object-cover min-[420px]:block"
-                    />
-                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl min-[420px]:hidden ${meta?.tile || "bg-cyan-50"} ${meta?.iconColor || "text-cyan-600"}`}>
-                      <Icon size={23} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h4 className="text-[16px] font-extrabold leading-snug text-deep">{s.name}</h4>
-                      {s.description && (
-                        <p className="mt-0.5 truncate text-sm text-slate-500">{s.description}</p>
-                      )}
-                      <p className="mt-1 leading-tight">
-                        <span className="text-lg font-extrabold text-emerald2">{taka(s.price)}</span>
-                        {unitLabel(s.unit) && (
-                          <span className="ml-1.5 text-xs font-semibold text-slate-400">{unitLabel(s.unit)}</span>
-                        )}
-                      </p>
-                    </div>
+
+        <div className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+          {["সব", ...CATEGORIES].map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCat(c)}
+              aria-pressed={cat === c}
+              className={`chip ${cat === c ? "chip-active" : ""}`}
+            >
+              {c === "সব" ? "সব" : categoryLabel(c)}
+            </button>
+          ))}
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="mt-10 border-t border-line py-14 text-center">
+            <p className="text-lg font-semibold text-ink">এই নামে service পাওয়া যায়নি</p>
+            <p className="mt-1 text-muted">অন্য শব্দে খুঁজুন, অথবা সব service দেখুন।</p>
+            <button
+              type="button"
+              className="btn-ghost mt-5"
+              onClick={() => {
+                setQuery("");
+                setCat("সব");
+              }}
+            >
+              সব service দেখুন
+            </button>
+          </div>
+        ) : (
+          CATEGORIES.map((category) => {
+            const list = filtered.filter((s) => s.category === category);
+            if (list.length === 0) return null;
+            return (
+              <section key={category} id={`cat-${category}`} className="mt-10 scroll-mt-24">
+                <h3 className="text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
+                  {categoryLabel(category)}
+                </h3>
+                <div className="mt-2 grid md:grid-cols-2 md:gap-x-14">
+                  {list.map((s) => (
                     <Link
+                      key={s.id}
                       href={`/order?service=${encodeURIComponent(s.id)}`}
-                      className="inline-flex min-h-[48px] shrink-0 items-center rounded-full bg-gold px-5 font-extrabold text-white shadow-gold transition hover:brightness-105 active:scale-95"
+                      className="group flex items-center gap-4 border-t border-line py-4 transition hover:bg-surface active:bg-surface md:px-2"
                     >
-                      Order
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[16px] font-semibold leading-snug text-ink">
+                          {s.name}
+                        </span>
+                        {s.description && (
+                          <span className="mt-0.5 block truncate text-sm text-muted">
+                            {s.description}
+                          </span>
+                        )}
+                      </span>
+                      <span className="shrink-0 text-right leading-tight">
+                        <span className="block text-[16px] font-bold text-ink">{taka(s.price)}</span>
+                        {unitLabel(s.unit) && (
+                          <span className="block text-xs font-medium text-faint">
+                            {unitLabel(s.unit)}
+                          </span>
+                        )}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1 text-[15px] font-semibold text-primary">
+                        Order
+                        <ArrowRight
+                          size={17}
+                          className="transition-transform group-hover:translate-x-0.5"
+                        />
+                      </span>
                     </Link>
-                  </article>
-                ))}
-              </div>
-            </section>
-          );
-        })
-      )}
+                  ))}
+                </div>
+              </section>
+            );
+          })
+        )}
+      </section>
     </div>
   );
 }

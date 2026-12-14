@@ -1,35 +1,41 @@
 import type { Config } from "tailwindcss";
 
+// Easy Store design system — simple, premium, restrained.
+// White background, near-black text, ONE accent (royal blue), neutral greys,
+// hairline borders. Colour is used only for primary buttons, active states,
+// prices/links and tiny status dots. No gradients, no pastel tiles.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Easy Store clean service-app palette: white/grey + teal-cyan + coral.
-        // (Legacy token names kept so every page recolours consistently.)
-        deep: "#0F172A",
-        emerald2: "#0891B2",
-        brand: "#0891B2",
-        gold: "#FF6B4A",
-        goldsoft: "#FFE4DC",
-        cream: "#FFFFFF",
-        sand: "#EEF2F7",
-        ink: "#1E293B",
-        navy: "#0F172A",
+        ink: "#111827",
+        body: "#4B5563",
+        muted: "#6B7280",
+        faint: "#9CA3AF",
+        line: "#E5E7EB",
+        surface: "#F9FAFB",
+        primary: {
+          DEFAULT: "#1D4ED8",
+          dark: "#1E40AF",
+          soft: "#EFF6FF",
+        },
       },
       fontFamily: {
         sans: ["var(--font-hind)", "Hind Siliguri", "Noto Sans Bengali", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 4px 18px rgba(15,23,42,0.07)",
-        lift: "0 14px 34px rgba(15,23,42,0.13)",
-        gold: "0 10px 22px rgba(255,107,74,0.35)",
+        // Barely-there shadows only; hairline borders do the separation.
+        soft: "0 1px 2px rgba(17,24,39,0.04)",
+        bar: "0 8px 30px rgba(17,24,39,0.10)",
       },
-      borderRadius: { "4xl": "2rem" },
-      animation: { rise: "rise .45s ease both", pop: "pop .3s ease both" },
+      animation: {
+        rise: "rise .5s ease both",
+        pop: "pop .3s ease both",
+      },
       keyframes: {
         rise: { from: { opacity: "0", transform: "translateY(10px)" }, to: { opacity: "1", transform: "none" } },
-        pop: { from: { opacity: "0", transform: "scale(.98)" }, to: { opacity: "1", transform: "none" } },
+        pop: { from: { opacity: "0", transform: "scale(.99)" }, to: { opacity: "1", transform: "none" } },
       },
     },
   },

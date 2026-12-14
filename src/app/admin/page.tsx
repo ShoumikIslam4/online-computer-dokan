@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, Clock3, ListOrdered, Wallet } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { taka } from "@/lib/format";
 import StatusPill from "@/components/StatusPill";
@@ -45,51 +45,59 @@ export default async function AdminDashboard() {
   }
 
   const cards = [
-    { label: "আজকের income", value: taka(today), icon: Wallet, hint: "Payment confirm করা order" },
-    { label: "এই মাসের income", value: taka(month), icon: CalendarDays, hint: "Payment confirm করা order" },
-    { label: "Pending order", value: String(pending), icon: Clock3, hint: "কাজ শুরু বাকি" },
-    { label: "মোট order", value: String(total), icon: ListOrdered, hint: "সব সময়ের" },
+    { label: "আজকের income", value: taka(today), hint: "Payment confirm করা order" },
+    { label: "এই মাসের income", value: taka(month), hint: "Payment confirm করা order" },
+    { label: "Pending order", value: String(pending), hint: "কাজ শুরু বাকি" },
+    { label: "মোট order", value: String(total), hint: "সব সময়ের" },
   ];
 
   return (
     <div>
-      <h1 className="text-2xl font-extrabold text-deep">আসসালামু আলাইকুম 👋</h1>
-      <p className="mb-5 mt-1 text-gray-600">আজ দোকানের অবস্থা এক নজরে দেখুন।</p>
+      <h1 className="text-[26px] font-bold tracking-tight text-ink">আসসালামু আলাইকুম</h1>
+      <p className="mb-6 mt-1 text-muted">আজ দোকানের অবস্থা এক নজরে দেখুন।</p>
       {!dbReady && <DbNotice />}
-      <div className="grid grid-cols-2 gap-3">
-        {cards.map(({ label, value, icon: Icon, hint }) => (
-          <div key={label} className="card !p-5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-goldsoft/60 text-emerald2">
-              <Icon size={22} />
-            </span>
-            <p className="mt-3 text-sm font-bold text-gray-500">{label}</p>
-            <p className="mt-0.5 text-[26px] font-extrabold leading-tight text-deep">{value}</p>
-            <p className="text-xs font-semibold text-gray-400">{hint}</p>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {cards.map(({ label, value, hint }) => (
+          <div key={label} className="rounded-3xl border border-line bg-white p-5">
+            <p className="text-sm font-medium text-muted">{label}</p>
+            <p className="mt-1 text-[26px] font-bold leading-tight tracking-tight text-ink">
+              {value}
+            </p>
+            <p className="mt-0.5 text-[13px] text-faint">{hint}</p>
           </div>
         ))}
       </div>
 
-      <div className="mb-3 mt-8 flex items-center justify-between">
-        <h2 className="text-xl font-extrabold text-deep">সাম্প্রতিক order</h2>
-        <Link href="/admin/orders" className="font-extrabold text-emerald2">সব order →</Link>
+      <div className="mb-2 mt-10 flex items-center justify-between">
+        <h2 className="text-xl font-bold tracking-tight text-ink">সাম্প্রতিক order</h2>
+        <Link
+          href="/admin/orders"
+          className="flex items-center gap-1 font-semibold text-primary transition hover:text-primary-dark"
+        >
+          সব order <ArrowRight size={16} />
+        </Link>
       </div>
       {recent.length === 0 ? (
-        <div className="card py-8 text-center">
-          <p className="text-4xl">🛎️</p>
-          <p className="mt-2 font-extrabold text-deep">এখনো কোনো order আসেনি</p>
-          <p className="mt-1 text-gray-600">Order আসলে এখানেই প্রথমে দেখতে পাবেন।</p>
+        <div className="border-t border-line py-12 text-center">
+          <p className="font-semibold text-ink">এখনো কোনো order আসেনি</p>
+          <p className="mt-1 text-muted">Order আসলে এখানেই প্রথমে দেখতে পাবেন।</p>
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div>
           {recent.map((o) => (
-            <Link key={o.id} href={`/admin/orders/${o.id}`}
-              className="card flex items-center justify-between gap-3 !p-4 transition hover:shadow-lift active:scale-[0.99]">
+            <Link
+              key={o.id}
+              href={`/admin/orders/${o.id}`}
+              className="flex items-center justify-between gap-3 border-t border-line py-4 transition hover:bg-surface active:bg-surface md:px-2"
+            >
               <span className="min-w-0">
-                <span className="block truncate font-extrabold text-deep">{o.code} · {o.customerName}</span>
-                <span className="block truncate text-sm text-gray-500">{o.serviceName}</span>
+                <span className="block truncate font-semibold text-ink">
+                  {o.code} · {o.customerName}
+                </span>
+                <span className="block truncate text-sm text-muted">{o.serviceName}</span>
               </span>
-              <span className="shrink-0 text-right">
-                <span className="block text-lg font-extrabold text-emerald2">{taka(o.total)}</span>
+              <span className="flex shrink-0 items-center gap-3">
+                <span className="text-[16px] font-bold text-ink">{taka(o.total)}</span>
                 <StatusPill status={o.status} />
               </span>
             </Link>

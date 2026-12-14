@@ -1,6 +1,6 @@
 import { prisma } from "./prisma";
 import type { ShopSettings } from "./format";
-import { DEFAULT_SERVICES, defaultServiceId } from "./default-services";
+import { DEFAULT_SERVICES, defaultServiceId, keywordsForServiceName } from "./default-services";
 
 export type { ShopSettings };
 export { CATEGORIES, STATUS_LABELS, quantityLabel, taka, unitLabel } from "./format";
@@ -31,6 +31,8 @@ export type CatalogService = {
   active: boolean;
   sortOrder: number;
   isDefault: boolean;
+  /** Search keywords (Bangla/English/Banglish) — database-e thake na. */
+  keywords: string;
 };
 
 export type Catalog = {
@@ -55,6 +57,7 @@ function defaultCatalog(dbReady: boolean): Catalog {
       active: true,
       sortOrder: i,
       isDefault: true,
+      keywords: s.keywords,
     })),
   };
 }
@@ -98,7 +101,11 @@ export async function getCatalog(): Promise<Catalog> {
     return {
       dbReady: true,
       usingDefaults: false,
-      services: rows.map((s) => ({ ...s, isDefault: false })),
+      services: rows.map((s) => ({
+        ...s,
+        isDefault: false,
+        keywords: keywordsForServiceName(s.name),
+      })),
     };
   } catch {
     return defaultCatalog(false);
