@@ -57,16 +57,17 @@ export default function TrackPage() {
   const stepIndex = order ? STEPS.findIndex((s) => s.key === order.status) : -1;
 
   return (
-    <div className="animate-rise px-4 pt-8 sm:px-5 md:px-8 md:pt-12">
+    <div className="animate-rise mx-auto w-full max-w-6xl px-5 pt-8 md:px-10 md:pt-14">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-[32px] font-bold tracking-tight text-ink md:text-4xl">
+        <p className="flex items-center gap-3"><span className="h-[2px] w-10 bg-primary" aria-hidden /><span className="kicker">Easy Store · Rangpur</span></p>
+        <h1 className="mt-5 text-[36px] font-bold text-ink md:text-[44px]">
           {t("trackTitle")}
         </h1>
         <p className="mt-1.5 text-muted">{t("trackSubtitle")}</p>
 
         <form
           onSubmit={onSubmit}
-          className="mt-7 space-y-5 rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-card backdrop-blur md:p-7"
+          className="mt-7 space-y-5 rounded-md border border-line bg-white p-5 md:p-7"
         >
           <div>
             <label className="label" htmlFor="code">{t("orderCode")}</label>
@@ -92,7 +93,7 @@ export default function TrackPage() {
             />
           </div>
           {error && (
-            <p className="rounded-2xl bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
+            <p className="rounded-md bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
           )}
           <button type="submit" disabled={loading} className="btn-primary w-full py-4 text-[16px]">
             {loading ? t("searching") : t("seeStatus")}
@@ -103,19 +104,19 @@ export default function TrackPage() {
         </form>
 
         {order && (
-          <div className="animate-pop mt-4 rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-card backdrop-blur md:p-7">
+          <div className="animate-pop mt-4 rounded-md border border-line bg-white p-5 md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xl font-bold tracking-wide text-ink">{order.code}</span>
               <StatusPill status={order.status} />
             </div>
 
             {order.status === "READY" && (
-              <p className="mt-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 py-3.5 text-center text-[16px] font-bold text-white shadow-card">
+              <p className="mt-5 rounded-md bg-primary px-4 py-3.5 text-center text-[16px] font-bold text-white">
                 {t("readyMsg")}
               </p>
             )}
             {order.status === "CANCELLED" && (
-              <p className="mt-5 rounded-2xl bg-red-50 px-4 py-3.5 text-center font-semibold text-red-600">
+              <p className="mt-5 rounded-md bg-red-50 px-4 py-3.5 text-center font-semibold text-red-600">
                 {t("cancelledMsg")}
               </p>
             )}
@@ -126,7 +127,7 @@ export default function TrackPage() {
                 [t("total"), taka(order.total)],
                 [
                   t("paymentWord"),
-                  `${PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod} — ${
+                  `${PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod}, ${
                     order.paymentConfirmed ? t("confirmed") : t("confirmPending")
                   }`,
                 ],
@@ -155,7 +156,7 @@ export default function TrackPage() {
                       {i < STEPS.length - 1 && (
                         <span
                           className={`absolute left-[13px] top-8 h-[calc(100%-28px)] w-px ${
-                            doneStep ? "bg-gradient-to-b from-emerald-500 to-teal-500" : "bg-line"
+                            doneStep ? "bg-primary" : "bg-line"
                           }`}
                           aria-hidden
                         />
@@ -163,7 +164,7 @@ export default function TrackPage() {
                       <span
                         className={`relative flex h-[27px] w-[27px] shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
                           doneStep
-                            ? "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-card"
+                            ? "bg-primary text-white"
                             : current
                               ? "border-2 border-primary bg-white text-primary"
                               : "border border-line bg-white text-faint"
@@ -197,7 +198,7 @@ export default function TrackPage() {
 
         <p className="mt-8 text-center text-muted">
           {t("newOrderQ")}{" "}
-          <Link href="/order" className="font-bold text-primary hover:text-violet2">
+          <Link href="/order" className="font-bold text-primary hover:text-primary-dark">
             {t("tapHere")}
           </Link>
         </p>

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import LogoMark from "@/components/Logo";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -33,8 +34,8 @@ export default function AdminLoginPage() {
     <div className="animate-pop pt-10">
       <form onSubmit={onSubmit} className="mx-auto max-w-md">
         <div className="text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-xl font-bold text-white">
-            E
+          <span className="flex justify-center">
+            <LogoMark className="h-20 w-20" />
           </span>
           <h1 className="mt-4 text-[26px] font-bold tracking-tight text-ink">Easy Store Admin</h1>
           <p className="mt-1 text-muted">আসসালামু আলাইকুম! Password দিয়ে ঢুকুন।</p>
@@ -53,7 +54,7 @@ export default function AdminLoginPage() {
           />
         </div>
         {error && (
-          <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
+          <p className="mt-4 rounded-md bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
         )}
         <button type="submit" disabled={loading} className="btn-primary mt-5 w-full py-4 text-[16px]">
           {loading ? "Login হচ্ছে…" : "Login করুন"}

@@ -75,7 +75,7 @@ export default async function AdminOrderDetail({
         <StatusPill status={order.status} />
       </div>
 
-      <div className="mb-4 rounded-3xl border border-line bg-white p-5 md:p-6">
+      <div className="mb-4 rounded-md border border-line bg-white p-5 md:p-6">
         {rows.map(([k, v], i) => (
           <div
             key={k}

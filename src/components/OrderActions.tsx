@@ -44,7 +44,7 @@ export default function OrderActions({
   }
 
   return (
-    <div className="rounded-3xl border border-line bg-white p-5 md:p-6">
+    <div className="rounded-md border border-line bg-white p-5 md:p-6">
       <div>
         <span className="label">Order status</span>
         <div className="flex flex-wrap gap-2">
@@ -80,7 +80,7 @@ export default function OrderActions({
         {paid ? "Payment Confirm হয়েছে (বাতিল করতে চাপুন)" : "Payment Confirm করুন"}
       </button>
       {error && (
-        <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-600">{error}</p>
+        <p className="mt-4 rounded-md bg-red-50 px-4 py-3 font-semibold text-red-600">{error}</p>
       )}
     </div>
   );

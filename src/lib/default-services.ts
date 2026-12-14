@@ -1,6 +1,6 @@
-// Default service catalogue — seed ar database-connect-er-age home page,
+// Default service catalogue, seed ar database-connect-er-age home page,
 // duijaygayei ekhan theke ashe (single source of truth).
-// Egula sadharon default dam — admin panel theke nijer elakar dam onujayi bodle nio.
+// Egula sadharon default dam, admin panel theke nijer elakar dam onujayi bodle nio.
 // keywords: search-er jonno Bangla / English / Banglish shobdo (database-e jay na).
 export type DefaultService = {
   name: string;
@@ -53,7 +53,7 @@ export function parseDefaultServiceId(id: string): number | null {
   return i >= 0 && i < DEFAULT_SERVICES.length ? i : null;
 }
 
-/** Database-er service-er jonno search keywords — nam mille default theke neya hoy. */
+/** Database-er service-er jonno search keywords, nam mille default theke neya hoy. */
 export function keywordsForServiceName(name: string): string {
   const found = DEFAULT_SERVICES.find(
     (s) => s.name.toLowerCase() === name.trim().toLowerCase(),
@@ -61,7 +61,7 @@ export function keywordsForServiceName(name: string): string {
   return found?.keywords ?? "";
 }
 
-/** Database-er service-er jonno Bangla/English nam+description — nam mille default theke. */
+/** Database-er service-er jonno Bangla/English nam+description, nam mille default theke. */
 export function localizedForServiceName(name: string): {
   nameBn: string;
   nameEn: string;

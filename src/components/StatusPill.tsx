@@ -2,19 +2,19 @@
 import { statusLabel } from "@/lib/format";
 import { useApp } from "./AppProvider";
 
-// Colourful status pill.
+// Quiet bordered pill. Only Ready gets the green accent.
 const PILLS: Record<string, string> = {
-  PENDING: "bg-amber-100 text-amber-700",
-  PROCESSING: "bg-indigo-100 text-indigo-700",
-  READY: "bg-emerald-100 text-emerald-700",
-  DELIVERED: "bg-violet-100 text-violet-700",
-  CANCELLED: "bg-rose-100 text-rose-700",
+  PENDING: "border-line bg-surface text-body",
+  PROCESSING: "border-line bg-white text-ink",
+  READY: "border-primary bg-primary-soft text-primary-dark",
+  DELIVERED: "border-line bg-white text-muted",
+  CANCELLED: "border-red-200 bg-red-50 text-red-600",
 };
 
 export default function StatusPill({ status }: { status: string }) {
   const { lang } = useApp();
   return (
-    <span className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-[13px] font-bold ${PILLS[status] || "bg-surface text-body"}`}>
+    <span className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1 text-[13px] font-bold ${PILLS[status] || "border-line bg-surface text-body"}`}>
       {statusLabel(status, lang)}
     </span>
   );

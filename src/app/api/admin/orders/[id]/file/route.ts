@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { dbUnavailable, isDbError } from "@/lib/api-errors";
 
-// Middleware admin login chara ekhane aste dey na — file public na.
+// Middleware admin login chara ekhane aste dey na, file public na.
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let file;

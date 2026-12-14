@@ -1,4 +1,4 @@
-// Browser-safe helper — ekhane database er kichu nei.
+// Browser-safe helper, ekhane database er kichu nei.
 import type { Lang } from "./i18n";
 
 export type ShopSettings = {
@@ -47,7 +47,7 @@ export function quantityLabel(unit: string, lang: Lang = "bn"): string {
 export const STATUS_LABELS: Record<string, string> = {
   PENDING: "অপেক্ষায় আছে",
   PROCESSING: "কাজ চলছে",
-  READY: "Ready — নিতে পারবেন",
+  READY: "Ready, নিতে পারবেন",
   DELIVERED: "Delivery হয়ে গেছে",
   CANCELLED: "বাতিল",
 };
@@ -55,7 +55,7 @@ export const STATUS_LABELS: Record<string, string> = {
 export const STATUS_LABELS_EN: Record<string, string> = {
   PENDING: "Waiting",
   PROCESSING: "Work in progress",
-  READY: "Ready — come and collect",
+  READY: "Ready, come and collect",
   DELIVERED: "Delivered",
   CANCELLED: "Cancelled",
 };

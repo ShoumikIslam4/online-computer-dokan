@@ -1,4 +1,4 @@
-// Instant search helper — Bangla / English / Banglish, browser-safe.
+// Instant search helper, Bangla / English / Banglish, browser-safe.
 
 export type SearchableService = {
   name: string;

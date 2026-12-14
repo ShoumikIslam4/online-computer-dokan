@@ -1,18 +1,28 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Heart, History, Search, Sparkles, X } from "lucide-react";
-import { categoryLabel, categoryStyle } from "@/lib/category-meta";
-import { CATEGORIES } from "@/lib/format";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Heart, History, Search, X } from "lucide-react";
+import { categoryLabel, categoryPhoto } from "@/lib/category-meta";
+import { CATEGORIES, taka } from "@/lib/format";
 import { num } from "@/lib/i18n";
 import { matchesService } from "@/lib/search";
 import type { CatalogService } from "@/lib/shop";
 import { useApp } from "./AppProvider";
-import PrintCalculator from "./PrintCalculator";
-import ServiceCard, { CATEGORY_ICONS } from "./ServiceCard";
+import ServiceCard, { serviceDisplayName } from "./ServiceCard";
 
 const POPULAR_BN = ["Passport ছবি", "CV", "Print", "Photocopy", "Online form", "Ticket"];
 const POPULAR_EN = ["Passport photo", "CV", "Print", "Photocopy", "Online form", "Ticket"];
+const POPULAR_NAMES = [
+  "Passport Size Chobi (4 copy)",
+  "CV Banano",
+  "Color Print",
+  "Photocopy",
+  "Chakrir Abedon (Job Apply)",
+  "Train/Bus Ticket Kata",
+  "Banner Design",
+  "Windows Setup",
+];
 
 export default function ServiceCatalog({
   services,
@@ -25,7 +35,7 @@ export default function ServiceCatalog({
   address: string;
   openingHours: string;
 }) {
-  const { lang, t, favourites, recent, ready } = useApp();
+  const { lang, t, favourites, recent, ready, markRecent } = useApp();
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState("ALL");
 
@@ -43,179 +53,227 @@ export default function ServiceCatalog({
   const recentServices = recent
     .map((id) => services.find((s) => s.id === id))
     .filter((s): s is CatalogService => Boolean(s));
+  const popular = POPULAR_NAMES.map((n) => services.find((s) => s.name === n)).filter(
+    (s): s is CatalogService => Boolean(s),
+  );
+  const popularList = popular.length >= 4 ? popular : services.slice(0, 8);
+  const priceCard = popularList.slice(0, 4);
 
   function jumpToServices() {
     document.getElementById("services")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  function pickCategory(c: string) {
-    setCat(c);
-    jumpToServices();
-  }
 
   const hours = lang === "en" ? t("hours") : openingHours;
+  const pad2 = (n: number) =>
+    lang === "bn" ? num(lang, n).padStart(2, "০") : String(n).padStart(2, "0");
 
   return (
-    <div>
-      {/* ---------- Hero ---------- */}
-      <section className="animate-rise relative mt-4 overflow-hidden rounded-[32px] bg-gradient-to-br from-[#1E1B4B] via-[#4338CA] to-[#9333EA] shadow-lift md:mt-6">
-        <div className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-amber-400/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-emerald-400/25 blur-3xl" />
-        <div className="relative grid items-center gap-6 p-6 sm:p-8 md:grid-cols-[1.15fr_1fr] md:p-10">
-          <div>
-            <p className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white">
-              <Sparkles size={15} className="text-amber-300" />
+    <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
+      {/* ---------- Hero, editorial split ---------- */}
+      <section className="grid items-center gap-12 pt-8 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div className="animate-rise">
+          <p className="flex items-center gap-3">
+            <span className="h-[2px] w-10 bg-primary" aria-hidden />
+            <span className="kicker">
               {shopName} · {address}
-            </p>
-            <h1 className="mt-4 text-[34px] font-bold leading-[1.14] tracking-tight text-white sm:text-[38px] md:text-[56px] md:leading-[1.08]">
-              {t("heroTitle1")}
-              <span className="block bg-gradient-to-r from-amber-300 via-orange-300 to-amber-200 bg-clip-text text-transparent">
-                {t("heroTitle2")}
-              </span>
-            </h1>
-            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-indigo-100 md:text-lg">
-              {t("heroText")}
-            </p>
+            </span>
+          </p>
+          <h1 className="mt-5 text-[40px] font-bold leading-[1.18] text-ink sm:text-[48px] lg:text-[58px]">
+            {t("heroTitle1")}
+            <span className="block text-primary">{t("heroTitle2")}</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-body md:text-lg">
+            {t("heroText")}
+          </p>
 
-            <div className="relative mt-6 max-w-xl">
-              <Search className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-primary" size={21} />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") jumpToServices(); }}
-                placeholder={t("searchPlaceholder")}
-                className="w-full rounded-full border border-white/60 bg-white/95 py-4 pl-[52px] pr-12 text-[16px] text-ink shadow-lift outline-none transition placeholder:text-faint focus:ring-4 focus:ring-amber-300/60"
-                aria-label={t("searchLabel")}
-                type="search"
-              />
-              {query && (
-                <button
-                  type="button" aria-label={t("clearSearch")}
-                  onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted transition hover:bg-surface hover:text-ink active:scale-95"
-                >
-                  <X size={18} />
-                </button>
-              )}
-            </div>
-            <div className="mt-3.5 flex flex-wrap items-center gap-2">
-              <span className="text-sm font-medium text-indigo-200">{t("popular")}</span>
-              {(lang === "en" ? POPULAR_EN : POPULAR_BN).map((term) => (
-                <button
-                  key={term} type="button"
-                  onClick={() => { setQuery(term); setCat("ALL"); jumpToServices(); }}
-                  className="glass rounded-full px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-white/25 active:scale-[0.97]"
-                >
-                  {term}
-                </button>
-              ))}
-            </div>
-
-            <dl className="mt-7 grid max-w-xl grid-cols-3 gap-3">
-              {[
-                { v: `${num(lang, services.length)}${lang === "bn" ? "টি" : ""}`, l: t("servicesCount") },
-                { v: hours, l: t("openEveryDay") },
-                { v: address, l: t("pickupOrDelivery") },
-              ].map((s) => (
-                <div key={s.l} className="glass rounded-2xl px-3 py-3 sm:px-3.5">
-                  <dd className="text-[14px] font-bold leading-snug tracking-tight text-white sm:text-lg">{s.v}</dd>
-                  <dd className="mt-0.5 text-[11px] font-medium leading-snug text-indigo-200 sm:text-xs">{s.l}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="relative hidden md:block">
-            <div className="absolute -inset-3 rotate-2 rounded-[32px] bg-gradient-to-br from-amber-400/70 to-orange-500/40" aria-hidden />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/hero.jpg"
-              alt="Easy Store"
-              className="animate-floaty relative aspect-[4/3.4] w-full rounded-[28px] object-cover object-[70%_center] shadow-lift"
+          <form
+            className="mt-7 flex max-w-xl overflow-hidden rounded-md border border-line bg-white transition focus-within:border-primary"
+            onSubmit={(e) => {
+              e.preventDefault();
+              jumpToServices();
+            }}
+          >
+            <span className="flex items-center pl-4 text-muted">
+              <Search size={20} />
+            </span>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("searchPlaceholder")}
+              className="min-w-0 flex-1 bg-transparent px-3 py-4 text-[16px] text-ink outline-none placeholder:text-faint"
+              aria-label={t("searchLabel")}
+              type="search"
             />
-            <p className="glass absolute bottom-4 left-4 rounded-full px-4 py-2 text-sm font-bold text-white">
-              {t("hours")} · {address}
-            </p>
+            {query && (
+              <button
+                type="button"
+                aria-label={t("clearSearch")}
+                onClick={() => setQuery("")}
+                className="flex w-11 items-center justify-center text-muted transition hover:text-ink"
+              >
+                <X size={18} />
+              </button>
+            )}
+            <button
+              type="submit"
+              className="shrink-0 bg-primary px-5 font-bold text-white transition hover:bg-primary-dark active:scale-[0.98]"
+            >
+              {t("searchBtn")}
+            </button>
+          </form>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="text-sm font-semibold text-muted">{t("popular")}</span>
+            {(lang === "en" ? POPULAR_EN : POPULAR_BN).map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => {
+                  setQuery(term);
+                  setCat("ALL");
+                  jumpToServices();
+                }}
+                className="inline-flex items-center gap-0.5 font-medium text-body underline decoration-line underline-offset-4 transition hover:text-primary hover:decoration-primary"
+              >
+                {term}
+                <ArrowUpRight size={14} className="text-faint" />
+              </button>
+            ))}
           </div>
+
+          <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6">
+            <div>
+              <dd className="font-serif text-[26px] font-bold leading-tight text-ink">
+                {num(lang, services.length)}
+                {lang === "bn" ? "টি" : ""}
+              </dd>
+              <dt className="mt-0.5 text-[13px] text-muted">{t("servicesCount")}</dt>
+            </div>
+            <div>
+              <dd className="text-[16px] font-bold leading-snug text-ink">{hours}</dd>
+              <dt className="mt-0.5 text-[13px] text-muted">{t("openEveryDay")}</dt>
+            </div>
+            <div>
+              <dd className="text-[16px] font-bold leading-snug text-ink">{address}</dd>
+              <dt className="mt-0.5 text-[13px] text-muted">{t("pickupOrDelivery")}</dt>
+            </div>
+          </dl>
         </div>
-        {/* Mobile photo strip */}
-        <div className="relative px-6 pb-6 md:hidden">
+
+        <div className="relative animate-rise pb-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/photos/hero.jpg"
             alt="Easy Store"
-            className="aspect-[16/8] w-full rounded-3xl object-cover object-[70%_center] shadow-lift"
+            className="aspect-[4/3.1] w-full border border-line object-cover object-[70%_center]"
           />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/photos/print.jpg"
+            alt=""
+            aria-hidden
+            className="absolute -left-3 top-10 hidden aspect-square w-36 border-4 border-paper object-cover sm:block lg:-left-8 lg:w-44"
+          />
+          <div className="relative z-10 -mt-16 ml-auto mr-2 w-[86%] max-w-[350px] border border-line bg-white p-5">
+            <p className="kicker">{t("allServices")}</p>
+            <ul className="mt-2">
+              {priceCard.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    href={`/order?service=${encodeURIComponent(s.id)}`}
+                    onClick={() => markRecent(s.id)}
+                    className="flex items-baseline gap-2 border-b border-line/70 py-2.5 last:border-b-0"
+                  >
+                    <span className="font-medium text-ink">{serviceDisplayName(s, lang)}</span>
+                    <span className="leader" aria-hidden />
+                    <span className="font-bold text-primary">{taka(s.price)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#services"
+              className="mt-3 inline-flex items-center gap-1 font-bold text-primary transition hover:text-primary-dark"
+            >
+              {t("seeAllServices")} <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* ---------- Categories ---------- */}
-      <section className="pt-10 md:pt-14">
-        <h2 className="text-[26px] font-bold tracking-tight text-ink md:text-4xl">{t("categoriesTitle")}</h2>
-        <p className="mt-1.5 text-muted">{t("categoriesText")}</p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
-          {CATEGORIES.map((category) => {
-            const style = categoryStyle(category);
-            const Icon = CATEGORY_ICONS[category];
-            const count = services.filter((s) => s.category === category).length;
-            return (
-              <button
-                key={category} type="button"
-                onClick={() => pickCategory(category)}
-                className={`group rounded-3xl border border-white/80 ${style.tint} p-4 text-left shadow-card backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-lift active:scale-[0.98] md:p-5`}
-              >
-                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${style.gradient} text-white shadow-card transition group-hover:scale-110`}>
-                  {Icon && <Icon size={22} />}
-                </span>
-                <span className="mt-3 block text-[16px] font-bold leading-snug text-ink">
-                  {categoryLabel(category, lang)}
-                </span>
-                <span className={`mt-0.5 block text-sm font-semibold ${style.text}`}>
-                  {num(lang, count)}{t("serviceCountSuffix")}
-                </span>
-              </button>
-            );
-          })}
+      {/* ---------- Popular strip ---------- */}
+      <section className="pt-16 md:pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-[28px] font-bold text-ink md:text-4xl">{t("popularTitle")}</h2>
+          <a href="#services" className="inline-flex items-center gap-1 pb-1 font-bold text-primary transition hover:text-primary-dark">
+            {t("allServices")} <ArrowRight size={16} />
+          </a>
+        </div>
+        <div className="no-scrollbar -mx-5 mt-6 flex gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
+          {popularList.map((s) => (
+            <article key={s.id} className="w-[218px] shrink-0 border border-line bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={categoryPhoto(s.category)}
+                alt=""
+                aria-hidden
+                className="h-[126px] w-full object-cover"
+                loading="lazy"
+              />
+              <div className="p-4">
+                <p className="kicker !text-[11px]">{categoryLabel(s.category, lang)}</p>
+                <h3 className="mt-1.5 font-serif text-[17px] font-bold leading-snug text-ink">
+                  {serviceDisplayName(s, lang)}
+                </h3>
+                <p className="mt-3 flex items-baseline justify-between">
+                  <span className="text-[17px] font-bold text-primary">{taka(s.price)}</span>
+                  <Link
+                    href={`/order?service=${encodeURIComponent(s.id)}`}
+                    onClick={() => markRecent(s.id)}
+                    className="inline-flex items-center gap-1 text-sm font-bold text-primary transition hover:text-primary-dark"
+                  >
+                    {t("orderShort")} <ArrowRight size={15} />
+                  </Link>
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* ---------- Favourites + Recent ---------- */}
+      {/* ---------- Favourites + recent ---------- */}
       {ready && favServices.length > 0 && (
-        <section className="pt-10">
-          <h2 className="flex items-center gap-2 text-[22px] font-bold tracking-tight text-ink">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-red-500 text-white shadow-card">
-              <Heart size={18} fill="currentColor" />
-            </span>
+        <section className="pt-14">
+          <h2 className="flex items-center gap-2.5 text-[24px] font-bold text-ink">
+            <Heart size={20} className="text-primary" fill="currentColor" />
             {t("favTitle")}
           </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {favServices.map((s) => <ServiceCard key={s.id} service={s} />)}
+          <div className="mt-3 border-t border-line">
+            {favServices.map((s) => (
+              <ServiceCard key={s.id} service={s} />
+            ))}
           </div>
         </section>
       )}
       {ready && recentServices.length > 0 && (
-        <section className="pt-10">
-          <h2 className="flex items-center gap-2 text-[22px] font-bold tracking-tight text-ink">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-card">
-              <History size={18} />
-            </span>
+        <section className="pt-14">
+          <h2 className="flex items-center gap-2.5 text-[24px] font-bold text-ink">
+            <History size={20} className="text-primary" />
             {t("recentTitle")}
           </h2>
           <p className="mt-1 text-sm text-muted">{t("recentText")}</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {recentServices.map((s) => <ServiceCard key={s.id} service={s} />)}
+          <div className="mt-3 border-t border-line">
+            {recentServices.map((s) => (
+              <ServiceCard key={s.id} service={s} />
+            ))}
           </div>
         </section>
       )}
 
-      {/* ---------- Calculator ---------- */}
-      <section className="pt-10 md:pt-12">
-        <PrintCalculator services={services} />
-      </section>
-
-      {/* ---------- Services ---------- */}
-      <section id="services" className="scroll-mt-24 pt-12 md:pt-16">
+      {/* ---------- Full price list ---------- */}
+      <section id="services" className="scroll-mt-24 pt-16 md:pt-20 lg:scroll-mt-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-[26px] font-bold tracking-tight text-ink md:text-4xl">{t("allServices")}</h2>
+          <h2 className="text-[28px] font-bold text-ink md:text-4xl">{t("allServices")}</h2>
           <p className="pb-1 text-[15px] font-semibold text-primary">
             {searching
               ? `${num(lang, filtered.length)}${t("foundCount")}`
@@ -223,49 +281,66 @@ export default function ServiceCatalog({
           </p>
         </div>
 
-        <div className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1.5 md:mx-0 md:flex-wrap md:px-0">
-          <button type="button" onClick={() => setCat("ALL")} aria-pressed={cat === "ALL"}
-            className={`chip ${cat === "ALL" ? "chip-active" : ""}`}>
-            {t("all")}
-          </button>
-          {ready && favServices.length > 0 && (
-            <button type="button" onClick={() => setCat("FAV")} aria-pressed={cat === "FAV"}
-              className={`chip inline-flex items-center gap-1.5 ${cat === "FAV" ? "chip-active" : ""}`}>
-              <Heart size={15} fill="currentColor" /> {t("favourites")}
-            </button>
-          )}
-          {CATEGORIES.map((c) => (
-            <button key={c} type="button" onClick={() => setCat(c)} aria-pressed={cat === c}
-              className={`chip ${cat === c ? "chip-active" : ""}`}>
-              {categoryLabel(c, lang)}
+        <div className="no-scrollbar -mx-5 mt-5 flex overflow-x-auto border-b border-line px-5 md:mx-0 md:px-0">
+          {[
+            { key: "ALL", label: t("all") },
+            ...(ready && favServices.length > 0
+              ? [{ key: "FAV", label: t("favourites") }]
+              : []),
+            ...CATEGORIES.map((c) => ({ key: c, label: categoryLabel(c, lang) })),
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setCat(tab.key)}
+              aria-pressed={cat === tab.key}
+              className={`-mb-px mr-6 shrink-0 whitespace-nowrap border-b-2 py-3 text-[15px] transition ${
+                cat === tab.key
+                  ? "border-primary font-bold text-primary"
+                  : "border-transparent font-medium text-muted hover:text-ink"
+              }`}
+            >
+              {tab.label}
             </button>
           ))}
         </div>
 
         {filtered.length === 0 ? (
-          <div className="mt-8 rounded-[28px] border border-white/80 bg-white/70 px-5 py-14 text-center shadow-card backdrop-blur">
-            <p className="text-lg font-bold text-ink">{t("notFoundTitle")}</p>
+          <div className="mt-8 border border-line bg-white px-5 py-14 text-center">
+            <p className="font-serif text-xl font-bold text-ink">{t("notFoundTitle")}</p>
             <p className="mt-1 text-muted">{t("notFoundText")}</p>
-            <button type="button" className="btn-primary mt-5" onClick={() => { setQuery(""); setCat("ALL"); }}>
+            <button
+              type="button"
+              className="btn-primary mt-5"
+              onClick={() => {
+                setQuery("");
+                setCat("ALL");
+              }}
+            >
               {t("seeAllServices")}
             </button>
           </div>
         ) : (
-          CATEGORIES.map((category) => {
+          CATEGORIES.map((category, ci) => {
             const list = filtered.filter((s) => s.category === category);
             if (list.length === 0) return null;
-            const style = categoryStyle(category);
-            const Icon = CATEGORY_ICONS[category];
             return (
-              <section key={category} id={`cat-${category}`} className="mt-9 scroll-mt-24">
-                <h3 className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-ink">
-                  <span className={`flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br ${style.gradient} text-white shadow-soft`}>
-                    {Icon && <Icon size={16} />}
+              <section key={category} id={`cat-${category}`} className="mt-12 scroll-mt-24">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-serif text-[20px] font-bold text-faint">{pad2(ci + 1)}</span>
+                  <h3 className="font-serif text-[22px] font-bold text-ink sm:text-[24px]">
+                    {categoryLabel(category, lang)}
+                  </h3>
+                  <span className="whitespace-nowrap text-sm text-muted">
+                    {num(lang, list.length)}
+                    {t("serviceCountSuffix")}
                   </span>
-                  {categoryLabel(category, lang)}
-                </h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {list.map((s) => <ServiceCard key={s.id} service={s} />)}
+                  <span className="h-px flex-1 self-center bg-line" aria-hidden />
+                </div>
+                <div className="mt-2 border-t border-line">
+                  {list.map((s) => (
+                    <ServiceCard key={s.id} service={s} />
+                  ))}
                 </div>
               </section>
             );

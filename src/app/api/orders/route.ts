@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     try {
       service = await prisma.service.findUnique({ where: { id: serviceId } });
       if (!service) {
-        // Database connect hoyeche kintu seed hoyni — default catalogue theke
+        // Database connect hoyeche kintu seed hoyni, default catalogue theke
         // service ta baniye niye order chaliye dao (self-heal).
         const idx = parseDefaultServiceId(serviceId);
         if (idx !== null) {

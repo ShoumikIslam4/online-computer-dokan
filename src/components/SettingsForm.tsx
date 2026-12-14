@@ -55,7 +55,7 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
     { key: "phone", label: "Call নম্বর", placeholder: "01XXXXXXXXX", type: "tel" },
     { key: "whatsapp", label: "WhatsApp নম্বর", placeholder: "01XXXXXXXXX", type: "tel" },
     { key: "address", label: "ঠিকানা", placeholder: "এলাকা, রোড" },
-    { key: "openingHours", label: "খোলার সময়", placeholder: "সকাল ৯টা – রাত ১০টা" },
+    { key: "openingHours", label: "খোলার সময়", placeholder: "সকাল ৯টা থেকে রাত ১০টা" },
     { key: "bkashNumber", label: "bKash নম্বর (payment নেওয়ার)", placeholder: "01XXXXXXXXX", type: "tel" },
     { key: "nagadNumber", label: "Nagad নম্বর (payment নেওয়ার)", placeholder: "01XXXXXXXXX", type: "tel" },
     { key: "rocketNumber", label: "Rocket নম্বর (payment নেওয়ার)", placeholder: "01XXXXXXXXX", type: "tel" },
@@ -69,9 +69,9 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 rounded-3xl border border-line bg-white p-5 md:p-7"
+      className="space-y-5 rounded-md border border-line bg-white p-5 md:p-7"
     >
-      <p className="rounded-2xl bg-surface px-4 py-3.5 leading-relaxed text-body">
+      <p className="rounded-md bg-surface px-4 py-3.5 leading-relaxed text-body">
         Payment নম্বর বসালে customer order-এর সময় সেই নম্বরে টাকা পাঠিয়ে
         Transaction ID দিতে পারবে। নম্বর না বসালে শুধু Cash order হবে।
       </p>
@@ -90,7 +90,7 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
       ))}
       {msg && (
         <p
-          className={`rounded-2xl px-4 py-3.5 font-semibold ${
+          className={`rounded-md px-4 py-3.5 font-semibold ${
             msg.includes("হয়েছে") ? "bg-primary-soft text-primary-dark" : "bg-red-50 text-red-600"
           }`}
         >

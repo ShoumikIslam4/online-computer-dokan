@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS: ShopSettings = {
   phone: null,
   whatsapp: null,
   address: "Rangpur",
-  openingHours: "সকাল ৯টা – রাত ১০টা",
+  openingHours: "সকাল ৯টা থেকে রাত ১০টা",
   bkashNumber: null,
   nagadNumber: null,
   rocketNumber: null,
@@ -34,7 +34,7 @@ export type CatalogService = {
   active: boolean;
   sortOrder: number;
   isDefault: boolean;
-  /** Search keywords (Bangla/English/Banglish) — database-e thake na. */
+  /** Search keywords (Bangla/English/Banglish), database-e thake na. */
   keywords: string;
 };
 
@@ -94,7 +94,7 @@ export async function getSettings(): Promise<ShopSettings> {
 
 /**
  * Service catalogue. Database connect na holeo ba seed na holeo
- * dokan khali dekhabe na — default 25 service dam shoho dekhabe.
+ * dokan khali dekhabe na, default 25 service dam shoho dekhabe.
  * Database-e service thakle admin-er dam/active-i asol.
  */
 export async function getCatalog(): Promise<Catalog> {

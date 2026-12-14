@@ -4,53 +4,54 @@
 
 html { scroll-behavior: smooth; }
 body {
-  background:
-    radial-gradient(900px 480px at 110% -80px, rgba(124, 58, 237, 0.16), transparent 60%),
-    radial-gradient(800px 460px at -10% 320px, rgba(245, 158, 11, 0.14), transparent 60%),
-    radial-gradient(760px 520px at 105% 900px, rgba(16, 185, 129, 0.12), transparent 60%),
-    linear-gradient(180deg, #efecff 0%, #f6f3ff 340px, #fdf7ec 760px, #eefaf4 1250px, #f3f1ff 100%);
-  color: #1e1b4b;
+  background: #faf8f5;
+  color: #26221d;
   font-family: var(--font-hind), "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
 }
-::selection { background: #c7d2fe; }
+::selection { background: #d8e6dc; }
+
+/* Headings in serif Bangla, everywhere in the shop UI. */
+h1, h2 {
+  font-family: var(--font-serif), "Noto Serif Bengali", Georgia, serif;
+  letter-spacing: 0;
+}
 
 .input {
-  @apply w-full rounded-2xl border border-line bg-white/90 px-4 py-3.5 text-base text-ink shadow-soft outline-none transition placeholder:text-faint focus:border-primary focus:ring-4 focus:ring-primary-soft;
+  @apply w-full rounded-md border border-line bg-white px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-faint focus:border-primary focus:ring-2 focus:ring-primary-soft;
 }
 .label { @apply mb-1.5 block text-[15px] font-semibold text-ink; }
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary via-violet2 to-[#9333EA] px-6 py-3.5 text-base font-bold text-white shadow-card transition hover:shadow-lift hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none;
-}
-.btn-amber {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber2 to-[#F97316] px-6 py-3.5 text-base font-bold text-white shadow-glow transition hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-base font-bold text-white transition hover:bg-primary-dark active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }
 .btn-dark {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-base font-bold text-white transition hover:bg-black active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-ink px-6 py-3.5 text-base font-bold text-white transition hover:bg-black active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white/80 px-6 py-3.5 text-base font-semibold text-ink backdrop-blur transition hover:border-primary/40 hover:text-primary active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40;
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-white px-6 py-3.5 text-base font-semibold text-ink transition hover:border-primary hover:text-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
 }
-.card { @apply rounded-3xl border border-white/70 bg-white/85 p-5 shadow-card backdrop-blur; }
-.glass {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-.glass-light {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-}
+.card { @apply rounded-md border border-line bg-white p-5; }
 .chip {
-  @apply shrink-0 rounded-full border border-white/80 bg-white/75 px-4 py-2.5 text-sm font-semibold text-body shadow-soft backdrop-blur transition hover:-translate-y-0.5 hover:text-primary active:scale-[0.97];
+  @apply shrink-0 rounded-md border border-line bg-white px-4 py-2.5 text-sm font-semibold text-body transition hover:border-primary hover:text-primary active:scale-[0.98];
 }
 .chip-active {
-  @apply border-transparent bg-gradient-to-r from-primary to-violet2 text-white shadow-card hover:text-white;
+  @apply border-primary bg-primary text-white hover:text-white;
 }
+
+/* Dotted leader between a service name and its price, like a printed list. */
+.leader {
+  flex: 1 1 auto;
+  min-width: 24px;
+  border-bottom: 2px dotted #c9c0b2;
+  transform: translateY(-4px);
+}
+
+/* Small caps section label with a short rule. */
+.kicker {
+  @apply text-[13px] font-bold uppercase tracking-[0.14em] text-muted;
+}
+
 /* Splash fail-safe: JS na cholleo 2.4s-e nijei sore jabe, content atkabe na. */
 @keyframes splash-failsafe {
   0%, 72% { opacity: 1; visibility: visible; }
@@ -62,15 +63,15 @@ body {
 .no-scrollbar { scrollbar-width: none; }
 
 .skeleton {
-  background: linear-gradient(90deg, rgba(79,70,229,.08) 25%, rgba(124,58,237,.16) 50%, rgba(79,70,229,.08) 75%);
+  background: linear-gradient(90deg, rgba(38,34,29,.06) 25%, rgba(38,34,29,.12) 50%, rgba(38,34,29,.06) 75%);
   background-size: 800px 100%;
-  @apply animate-shimmer rounded-2xl;
+  @apply animate-shimmer rounded-md;
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s cubic-bezier(.22,.9,.3,1), transform 0.65s cubic-bezier(.22,.9,.3,1);
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 
@@ -87,7 +88,7 @@ body {
 @media print {
   @page { size: A4; margin: 12mm; }
   body { background: #ffffff; }
-  header, footer, nav, .no-print { display: none !important; }
+  header, footer, nav, aside, .no-print { display: none !important; }
   main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .cv-sheet {
     border: none !important;
@@ -98,3 +99,16 @@ body {
     aspect-ratio: auto !important;
   }
 }
+
+/* Splash opening animation: logo settles in, name and tagline fade up. */
+@keyframes splash-logo {
+  from { opacity: 0; transform: scale(0.88) translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.splash-logo { animation: splash-logo 0.7s cubic-bezier(.22,.9,.3,1) both; }
+.splash-name { animation: splash-fade-up 0.55s ease 0.28s both; }
+.splash-tag { animation: splash-fade-up 0.55s ease 0.45s both; }

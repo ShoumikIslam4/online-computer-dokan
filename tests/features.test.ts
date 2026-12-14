@@ -54,7 +54,7 @@ test("print calculator maths + price lookup from catalogue", () => {
 });
 
 test("images-to-PDF builder produces a structurally valid PDF", () => {
-  // Minimal JPEG SOI/EOI bytes — builder embeds them verbatim (DCTDecode).
+  // Minimal JPEG SOI/EOI bytes, builder embeds them verbatim (DCTDecode).
   const fakeJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 0xff, 0xd9]);
   const pdf = buildImagesPdf([
     { jpeg: fakeJpeg, width: 800, height: 600 },

@@ -32,7 +32,7 @@ type AppState = {
   markRecent: (id: string) => void;
   canInstall: boolean;
   installApp: () => void;
-  /** localStorage pora hoyeche kina — skeleton dekhanor jonno. */
+  /** localStorage pora hoyeche kina, skeleton dekhanor jonno. */
   ready: boolean;
 };
 
@@ -58,7 +58,7 @@ function save(key: string, value: string) {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    /* private mode — chupchap */
+    /* private mode, chupchap */
   }
 }
 

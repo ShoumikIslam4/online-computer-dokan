@@ -125,7 +125,7 @@ export default function ResizeTool() {
         <img
           src={previewUrl}
           alt={t("yourPhoto")}
-          className="max-h-[320px] w-full rounded-2xl border border-line object-contain bg-surface"
+          className="max-h-[320px] w-full rounded-md border border-line object-contain bg-surface"
         />
         <p className="mt-2.5 truncate text-center text-sm text-muted">{fileName}</p>
         <button
@@ -143,14 +143,14 @@ export default function ResizeTool() {
 
       <div>
         <dl className="grid grid-cols-2 gap-4">
-          <div className="rounded-2xl bg-indigo-50 p-4">
+          <div className="rounded-md bg-surface p-4">
             <dt className="text-sm font-medium text-muted">{t("beforeSize")}</dt>
             <dd className="mt-0.5 text-lg font-bold text-ink">{formatBytes(origSize)}</dd>
             <dd className="text-sm text-muted">
               {origW} × {origH} px
             </dd>
           </div>
-          <div className="rounded-2xl bg-emerald-50 p-4">
+          <div className="rounded-md bg-primary-soft p-4">
             <dt className="text-sm font-medium text-muted">{t("newSize")}</dt>
             <dd className="mt-0.5 text-lg font-bold text-ink">
               {outBlob ? formatBytes(outBlob.size) : "…"}
@@ -173,7 +173,7 @@ export default function ResizeTool() {
           step={10}
           value={width}
           onChange={(e) => setWidth(parseInt(e.target.value, 10))}
-          className="w-full accent-[#4F46E5]"
+          className="w-full accent-[#1E5B3F]"
         />
         <div className="mt-2.5 flex flex-wrap gap-2">
           {WIDTH_PRESETS.filter((w) => w < origW).map((w) => (
@@ -183,7 +183,7 @@ export default function ResizeTool() {
               onClick={() => setWidth(w)}
               aria-pressed={width === w}
               className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition active:scale-95 ${
-                width === w ? "border-transparent bg-gradient-to-r from-primary to-violet2 text-white shadow-card" : "border-line bg-white/80 text-body hover:border-primary/40"
+                width === w ? "border-transparent bg-primary text-white" : "border-line bg-white text-body hover:border-primary/40"
               }`}
             >
               {w} px
@@ -194,7 +194,7 @@ export default function ResizeTool() {
             onClick={() => setWidth(origW)}
             aria-pressed={width === origW}
             className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition active:scale-95 ${
-              width === origW ? "border-transparent bg-gradient-to-r from-primary to-violet2 text-white shadow-card" : "border-line bg-white/80 text-body hover:border-primary/40"
+              width === origW ? "border-transparent bg-primary text-white" : "border-line bg-white text-body hover:border-primary/40"
             }`}
           >
             {t("original")} ({origW} px)
@@ -212,7 +212,7 @@ export default function ResizeTool() {
           step={1}
           value={quality}
           onChange={(e) => setQuality(parseInt(e.target.value, 10))}
-          className="w-full accent-[#4F46E5]"
+          className="w-full accent-[#1E5B3F]"
           disabled={format === "image/png"}
         />
         {format === "image/png" && (
@@ -229,8 +229,8 @@ export default function ResizeTool() {
               aria-pressed={format === f.value}
               className={`min-h-[46px] rounded-full border px-5 font-semibold transition active:scale-95 ${
                 format === f.value
-                  ? "border-transparent bg-gradient-to-r from-primary to-violet2 text-white shadow-card"
-                  : "border-line bg-white/80 text-body hover:border-primary/40"
+                  ? "border-transparent bg-primary text-white"
+                  : "border-line bg-white text-body hover:border-primary/40"
               }`}
             >
               {f.label}

@@ -1,4 +1,4 @@
-// Favourite + recently-viewed service — localStorage-e thake, database lage na.
+// Favourite + recently-viewed service, localStorage-e thake, database lage na.
 // Pure helper ekhane (test hoy), React hook AppProvider-e.
 
 export const FAV_KEY = "easy-store-favourites";
@@ -28,7 +28,7 @@ export function pushRecent(list: string[], id: string, max = RECENT_MAX): string
 /* ---------- Print cost calculator ---------- */
 export type PrintKind = "bw" | "color" | "copy";
 
-/** Catalogue theke print service khuje dam neya — nam diye match. */
+/** Catalogue theke print service khuje dam neya, nam diye match. */
 export function printPriceFor(
   services: { id: string; name: string; price: number }[],
   kind: PrintKind,

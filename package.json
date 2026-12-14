@@ -8,7 +8,7 @@
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
-  "description": "Online Computer Dokan \u2014 print, design, typing, online form service order website",
+  "description": "Online Computer Dokan, print, design, typing, online form service order website",
   "devDependencies": {
     "@types/node": "^24.9.0",
     "@types/qrcode": "^1.5.6",

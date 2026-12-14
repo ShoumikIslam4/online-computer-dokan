@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useApp } from "./AppProvider";
+import LogoMark from "./Logo";
 
 const SPLASH_KEY = "easy-store-splash-seen";
 
 /**
- * Website-e dhokar somoy branded loading page — session-e ekbar.
- * Fail-safe: jekono obosthay 1.6s-e sore jabe, content atkabe na.
+ * Website-e dhokar somoy simple loading page, session-e ekbar.
+ * Paper background, serif wordmark, thin progress line.
+ * Fail-safe: jekono obosthay 2.2s-e sore jabe, content atkabe na.
  */
 export default function Splash() {
   const { t } = useApp();
@@ -42,22 +44,21 @@ export default function Splash() {
   return (
     <div
       aria-hidden
-      className={`splash-failsafe fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-[#1E1B4B] via-[#4338CA] to-[#7C3AED] transition-opacity duration-500 ${
+      className={`splash-failsafe fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper transition-opacity duration-500 ${
         phase === "fade" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-amber-400/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl" />
-      <div className="animate-splashlogo relative flex h-24 w-24 items-center justify-center rounded-[28px] bg-gradient-to-br from-amber-400 to-orange-500 text-5xl font-bold text-white shadow-glow">
-        E
-        <span className="absolute -bottom-1.5 left-1/2 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/90" />
+      <div className="splash-logo">
+        <LogoMark className="h-28 w-28" />
       </div>
-      <p className="mt-6 text-3xl font-bold tracking-tight text-white">Easy Store</p>
-      <p className="mt-1.5 px-6 text-center text-[15px] font-medium text-indigo-200">
+      <p className="splash-name mt-6 font-serif text-[42px] font-bold leading-none text-ink">
+        Easy Store
+      </p>
+      <p className="splash-tag mt-3 px-6 text-center text-[15px] font-medium text-muted">
         {t("splashTagline")}
       </p>
-      <div className="mt-8 h-1.5 w-44 overflow-hidden rounded-full bg-white/20">
-        <div className="animate-splashbar h-full rounded-full bg-gradient-to-r from-amber-300 to-orange-400" />
+      <div className="splash-tag mt-9 h-[3px] w-44 overflow-hidden bg-line">
+        <div className="animate-splashbar h-full bg-primary" style={{ animationDelay: "0.3s" }} />
       </div>
     </div>
   );

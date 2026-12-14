@@ -24,7 +24,7 @@ export default function QrTool() {
         width: 720,
         margin: 2,
         errorCorrectionLevel: "M",
-        color: { dark: "#1E1B4B", light: "#FFFFFF" },
+        color: { dark: "#26221D", light: "#FFFFFF" },
       })
         .then((url) => {
           if (!cancelled) {
@@ -76,10 +76,10 @@ export default function QrTool() {
           <img
             src={dataUrl}
             alt="QR code"
-            className="animate-pop w-full rounded-3xl border border-line bg-white p-3 shadow-card"
+            className="animate-pop w-full rounded-md border border-line bg-white p-3"
           />
         ) : (
-          <div className="skeleton aspect-square w-full !rounded-3xl" aria-hidden />
+          <div className="skeleton aspect-square w-full !rounded-md" aria-hidden />
         )}
       </div>
     </div>

@@ -144,7 +144,7 @@ export default function PassportTool() {
     ctx.fillRect(0, 0, SHEET_W, SHEET_H);
     for (const slot of passportSheetLayout()) {
       ctx.drawImage(source, slot.x, slot.y, slot.w, slot.h);
-      // Cut guide — halka rekha, kete neyar subidhar jonno
+      // Cut guide, halka rekha, kete neyar subidhar jonno
       ctx.save();
       ctx.strokeStyle = "#c9ced6";
       ctx.lineWidth = 2;
@@ -176,7 +176,7 @@ export default function PassportTool() {
       ) : (
         <div className="grid gap-6 md:grid-cols-[auto_1fr] md:gap-10">
           <div className="mx-auto w-full max-w-[280px]">
-            <div className="relative overflow-hidden rounded-2xl border border-line">
+            <div className="relative overflow-hidden rounded-md border border-line">
               <canvas
                 ref={canvasRef}
                 width={PASSPORT_COPY_W}
@@ -200,7 +200,7 @@ export default function PassportTool() {
                   rx="118"
                   ry="148"
                   fill="none"
-                  stroke="#4F46E5"
+                  stroke="#1E5B3F"
                   strokeOpacity="0.45"
                   strokeWidth="3"
                   strokeDasharray="12 10"
@@ -210,7 +210,7 @@ export default function PassportTool() {
                   y1="500"
                   x2="420"
                   y2="500"
-                  stroke="#4F46E5"
+                  stroke="#1E5B3F"
                   strokeOpacity="0.35"
                   strokeWidth="3"
                   strokeDasharray="12 10"
@@ -245,7 +245,7 @@ export default function PassportTool() {
                   );
                 }
               }}
-              className="w-full accent-[#4F46E5]"
+              className="w-full accent-[#1E5B3F]"
             />
 
             <span className="label mt-5">{t("bgColor")}</span>
@@ -258,8 +258,8 @@ export default function PassportTool() {
                   aria-pressed={bg === opt.value}
                   className={`flex min-h-[48px] items-center gap-2.5 rounded-full border px-5 font-semibold transition active:scale-95 ${
                     bg === opt.value
-                      ? "border-transparent bg-gradient-to-r from-primary to-violet2 text-white shadow-card"
-                      : "border-line bg-white/80 text-body hover:border-primary/40"
+                      ? "border-transparent bg-primary text-white"
+                      : "border-line bg-white text-body hover:border-primary/40"
                   }`}
                 >
                   <span

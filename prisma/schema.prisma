@@ -29,7 +29,7 @@ model Setting {
   phone          String?
   whatsapp       String?
   address        String? @default("Rangpur")
-  openingHours   String  @default("সকাল ৯টা – রাত ১০টা")
+  openingHours   String  @default("সকাল ৯টা থেকে রাত ১০টা")
   bkashNumber    String?
   nagadNumber    String?
   rocketNumber   String?
@@ -47,7 +47,7 @@ model Order {
   mobile           String
   serviceId        String
   service          Service    @relation(fields: [serviceId], references: [id])
-  // Order er somoy er nam/dam copy — pore dam bodlale purono order bodlabe na
+  // Order er somoy er nam/dam copy, pore dam bodlale purono order bodlabe na
   serviceName      String
   unitPrice        Int
   quantity         Int        @default(1)
@@ -69,7 +69,7 @@ model Order {
   @@index([createdAt])
 }
 
-// Customer er upload kora file. Public na — sudhu admin login kore download korte parbe.
+// Customer er upload kora file. Public na, sudhu admin login kore download korte parbe.
 // Phase 2 te Cloudinary/S3 te neya uchit.
 model OrderFile {
   id        String   @id @default(cuid())

@@ -5,7 +5,7 @@ import { getCatalog } from "@/lib/shop";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Settings — Easy Store, Rangpur",
+  title: "Settings, Easy Store, Rangpur",
   description: "ভাষা বদলান, পছন্দের service দেখুন, app install করুন।",
 };
 

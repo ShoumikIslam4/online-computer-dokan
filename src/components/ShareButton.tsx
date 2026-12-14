@@ -44,7 +44,7 @@ export default function ShareButton({
 
   return (
     <button type="button" onClick={share} className={className || "btn-ghost min-h-[50px] px-6"}>
-      {copied ? <Check size={18} className="text-mint" /> : <Share2 size={18} />}
+      {copied ? <Check size={18} className="text-primary" /> : <Share2 size={18} />}
       {copied ? t("shareCopied") : label || t("share")}
     </button>
   );

@@ -1,4 +1,4 @@
-// Chhobi (JPEG) theke PDF — haate banano, kono library lage na.
+// Chhobi (JPEG) theke PDF, haate banano, kono library lage na.
 // Prottek chhobi ekta A4 page-e, majhkhane boshe. Browser-e canvas diye
 // JPEG baniye ekhane pathano hoy; ei builder pure (test hoy).
 
@@ -19,7 +19,7 @@ export function buildImagesPdf(images: PdfImage[]): Uint8Array {
   };
 
   // Object numbering: 1=Catalog, 2=Pages, tarpor prottek chhobir jonno
-  // Page, Content, Image — 3 kore.
+  // Page, Content, Image, 3 kore.
   const pageObj = (i: number) => 3 + i * 3;
   const contentObj = (i: number) => 4 + i * 3;
   const imageObj = (i: number) => 5 + i * 3;

@@ -1,5 +1,5 @@
 // Pure helpers for the client-side tools (passport photo, image resize).
-// Ekhaner math unit test diye check kora hoy — canvas code component-e.
+// Ekhaner math unit test diye check kora hoy, canvas code component-e.
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
@@ -84,7 +84,7 @@ export function coverDrawRect(
   };
 }
 
-/** Drag offset clamp — coverDrawRect-er sathe miliye rakha. */
+/** Drag offset clamp, coverDrawRect-er sathe miliye rakha. */
 export function clampOffset(
   imgW: number,
   imgH: number,

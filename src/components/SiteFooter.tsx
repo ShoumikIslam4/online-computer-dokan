@@ -2,44 +2,64 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "./AppProvider";
-import { LogoMark } from "./SiteHeader";
 import ShareButton from "./ShareButton";
+import LogoMark from "./Logo";
 
+/** Large charcoal footer with a big serif wordmark. */
 export default function SiteFooter() {
   const pathname = usePathname();
   const { t } = useApp();
   if (pathname.startsWith("/admin")) return null;
-  const linkCls = "font-medium text-indigo-200 transition hover:text-amber-300";
+  const linkCls = "text-[#CFC8BC] transition hover:text-white";
+  const headCls = "text-[13px] font-bold uppercase tracking-[0.16em] text-[#8F887C]";
+
   return (
-    <footer className="no-print relative mt-20 overflow-hidden bg-gradient-to-br from-[#1E1B4B] via-[#3730A3] to-[#6D28D9] pb-28 md:pb-0">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
-      <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 md:grid-cols-3 md:px-8">
-        <div>
-          <p className="flex items-center gap-2.5">
-            <LogoMark />
-            <span className="text-[17px] font-bold tracking-tight text-white">Easy Store</span>
-          </p>
-          <p className="mt-3 max-w-xs leading-relaxed text-indigo-200">{t("footerText")}</p>
-          <ShareButton className="glass mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 font-semibold text-white transition hover:bg-white/25 active:scale-95" />
+    <footer className="no-print mt-24 bg-[#211E1A] text-[#EDE8DF]">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-32 pt-14 md:px-10 lg:pb-12">
+        <p className="flex items-center gap-4 md:gap-6">
+          <LogoMark className="h-16 w-16 md:h-24 md:w-24" />
+          <span className="font-serif text-[46px] font-bold leading-none md:text-[84px]">
+            Easy Store
+          </span>
+        </p>
+        <p className="mt-4 max-w-md leading-relaxed text-[#CFC8BC]">{t("footerText")}</p>
+
+        <div className="mt-12 grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-3">
+          <div>
+            <p className={headCls}>{t("links")}</p>
+            <ul className="mt-4 space-y-2.5">
+              <li><Link className={linkCls} href="/#services">{t("allServices")}</Link></li>
+              <li><Link className={linkCls} href="/order">{t("orderNow")}</Link></li>
+              <li><Link className={linkCls} href="/tools">{t("freeTools")}</Link></li>
+              <li><Link className={linkCls} href="/track">{t("tracking")}</Link></li>
+              <li><Link className={linkCls} href="/settings">{t("settings")}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className={headCls}>{t("shop")}</p>
+            <ul className="mt-4 space-y-2.5 text-[#CFC8BC]">
+              <li>Rangpur</li>
+              <li>{t("hours")}</li>
+              <li>{t("openEveryDay")}</li>
+              <li>{t("pickupOrDelivery")}</li>
+            </ul>
+          </div>
+          <div>
+            <p className={headCls}>{t("paymentMethods")}</p>
+            <ul className="mt-4 space-y-2.5 text-[#CFC8BC]">
+              <li>bKash</li>
+              <li>Nagad</li>
+              <li>Rocket</li>
+              <li>Bank</li>
+              <li>Cash</li>
+            </ul>
+          </div>
         </div>
-        <div className="space-y-2 text-indigo-100">
-          <p className="font-semibold text-white">{t("shop")}</p>
-          <p>Rangpur</p>
-          <p>{t("hours")}</p>
-          <p className="text-indigo-300">{t("paymentMethods")}: bKash · Nagad · Rocket · Bank · Cash</p>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+          <p className="text-sm text-[#8F887C]">Easy Store, Rangpur</p>
+          <ShareButton className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/25 px-5 font-semibold text-white transition hover:border-white/60 active:scale-95" />
         </div>
-        <div className="space-y-2">
-          <p className="font-semibold text-white">{t("links")}</p>
-          <p><Link className={linkCls} href="/#services">{t("allServices")}</Link></p>
-          <p><Link className={linkCls} href="/order">{t("orderNow")}</Link></p>
-          <p><Link className={linkCls} href="/tools">{t("freeTools")}</Link></p>
-          <p><Link className={linkCls} href="/track">{t("tracking")}</Link></p>
-          <p><Link className={linkCls} href="/settings">{t("settings")}</Link></p>
-        </div>
-      </div>
-      <div className="relative border-t border-white/15 px-5 py-5 text-center text-sm text-indigo-300">
-        Easy Store, Rangpur
       </div>
     </footer>
   );

@@ -30,7 +30,7 @@ export async function PUT(req: NextRequest) {
     phone: cleanMobile(body.phone),
     whatsapp: cleanMobile(body.whatsapp),
     address: clean(body.address, 200),
-    openingHours: clean(body.openingHours, 80) || "সকাল ৯টা – রাত ১০টা",
+    openingHours: clean(body.openingHours, 80) || "সকাল ৯টা থেকে রাত ১০টা",
     bkashNumber: cleanMobile(body.bkashNumber),
     nagadNumber: cleanMobile(body.nagadNumber),
     rocketNumber: cleanMobile(body.rocketNumber),

@@ -108,11 +108,11 @@ export default function PdfTool() {
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={(e) => { e.preventDefault(); setDragOver(false); addFiles(e.dataTransfer.files); }}
-        className={`flex cursor-pointer flex-col items-center justify-center rounded-3xl border border-dashed px-5 py-9 text-center transition ${
-          dragOver ? "border-primary bg-primary-soft" : "border-primary/30 bg-indigo-50/50 hover:border-primary/60"
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed px-5 py-9 text-center transition ${
+          dragOver ? "border-primary bg-primary-soft" : "border-primary/30 bg-surface hover:border-primary/60"
         }`}
       >
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-red-500 text-white shadow-card">
+        <span className="flex h-12 w-12 items-center justify-center rounded-md bg-primary text-white">
           <FileImage size={22} />
         </span>
         <span className="mt-3 text-[16px] font-bold text-ink">{t("pdfChoose")}</span>
@@ -134,7 +134,7 @@ export default function PdfTool() {
         <>
           <div className="mt-5 grid grid-cols-4 gap-2.5 sm:grid-cols-6">
             {picked.map((p, i) => (
-              <div key={p.url} className="group relative overflow-hidden rounded-2xl shadow-soft">
+              <div key={p.url} className="group relative overflow-hidden rounded-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.url} alt="" className="aspect-square w-full object-cover" />
                 <span className="absolute left-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-ink/70 text-xs font-bold text-white">
@@ -144,7 +144,7 @@ export default function PdfTool() {
                   type="button"
                   aria-label={t("removeFile")}
                   onClick={() => removeAt(i)}
-                  className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-ink shadow transition active:scale-90"
+                  className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-ink shadow transition active:scale-90"
                 >
                   <X size={14} />
                 </button>
