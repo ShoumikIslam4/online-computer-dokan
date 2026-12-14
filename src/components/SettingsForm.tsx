@@ -39,7 +39,8 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error("Save হয়নি");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Save হয়নি, আবার চেষ্টা করুন");
       setMsg("Settings save হয়েছে ✓");
       router.refresh();
     } catch (err) {
@@ -66,7 +67,11 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
   ];
 
   return (
-    <form onSubmit={onSubmit} className="card space-y-4">
+    <form onSubmit={onSubmit} className="card space-y-4 !p-5 md:!p-6">
+      <p className="rounded-2xl bg-cream px-4 py-3.5 leading-relaxed text-deep">
+        💡 Payment নম্বর বসালে customer order-এর সময় সেই নম্বরে টাকা পাঠিয়ে
+        Transaction ID দিতে পারবে। নম্বর না বসালে শুধু Cash order হবে।
+      </p>
       {fields.map((f) => (
         <div key={f.key}>
           <label className="label">{f.label}</label>
@@ -74,7 +79,7 @@ export default function SettingsForm({ initial }: { initial: ShopSettings }) {
             value={form[f.key]} onChange={set(f.key)} />
         </div>
       ))}
-      {msg && <p className="rounded-xl bg-green-50 px-4 py-3 font-semibold text-green-700">{msg}</p>}
+      {msg && <p className={`rounded-2xl px-4 py-3.5 font-bold ${msg.includes("✓") ? "bg-emerald2/10 text-emerald2" : "bg-red-50 text-red-600"}`}>{msg}</p>}
       <button type="submit" disabled={loading} className="btn-primary">
         {loading ? "Save হচ্ছে..." : "Save করুন"}
       </button>

@@ -1,5 +1,6 @@
 import { prisma } from "./prisma";
 import type { ShopSettings } from "./format";
+import { DEFAULT_SERVICES, defaultServiceId } from "./default-services";
 
 export type { ShopSettings };
 export { CATEGORIES, STATUS_LABELS, quantityLabel, taka, unitLabel } from "./format";
@@ -19,6 +20,44 @@ export const DEFAULT_SETTINGS: ShopSettings = {
   bankBranch: null,
   deliveryCharge: 50,
 };
+
+export type CatalogService = {
+  id: string;
+  name: string;
+  category: string;
+  description: string | null;
+  price: number;
+  unit: string;
+  active: boolean;
+  sortOrder: number;
+  isDefault: boolean;
+};
+
+export type Catalog = {
+  services: CatalogService[];
+  /** Database-e pouchano geche kina. Na gele order neya jabe na. */
+  dbReady: boolean;
+  /** Database khali/na thakay default catalogue dekhano hocche kina. */
+  usingDefaults: boolean;
+};
+
+function defaultCatalog(dbReady: boolean): Catalog {
+  return {
+    dbReady,
+    usingDefaults: true,
+    services: DEFAULT_SERVICES.map((s, i) => ({
+      id: defaultServiceId(i),
+      name: s.name,
+      category: s.category,
+      description: s.description ?? null,
+      price: s.price,
+      unit: s.unit,
+      active: true,
+      sortOrder: i,
+      isDefault: true,
+    })),
+  };
+}
 
 export async function getSettings(): Promise<ShopSettings> {
   try {
@@ -44,13 +83,28 @@ export async function getSettings(): Promise<ShopSettings> {
   }
 }
 
-export async function getActiveServices() {
+/**
+ * Service catalogue. Database connect na holeo ba seed na holeo
+ * dokan khali dekhabe na — default 25 service dam shoho dekhabe.
+ * Database-e service thakle admin-er dam/active-i asol.
+ */
+export async function getCatalog(): Promise<Catalog> {
   try {
-    return await prisma.service.findMany({
+    const rows = await prisma.service.findMany({
       where: { active: true },
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     });
+    if (rows.length === 0) return defaultCatalog(true);
+    return {
+      dbReady: true,
+      usingDefaults: false,
+      services: rows.map((s) => ({ ...s, isDefault: false })),
+    };
   } catch {
-    return [];
+    return defaultCatalog(false);
   }
+}
+
+export async function getActiveServices(): Promise<CatalogService[]> {
+  return (await getCatalog()).services;
 }

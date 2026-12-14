@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { normalizeMobile } from "@/lib/validate";
 
 export async function GET(req: NextRequest) {
   const code = (req.nextUrl.searchParams.get("code") || "").trim().toUpperCase();
-  const mobile = (req.nextUrl.searchParams.get("mobile") || "").replace(/[\s-]/g, "");
+  const mobile = normalizeMobile(req.nextUrl.searchParams.get("mobile") || "");
   if (!code || !mobile)
     return NextResponse.json({ error: "Order code আর মোবাইল নম্বর দিন" }, { status: 400 });
 
@@ -24,7 +25,7 @@ export async function GET(req: NextRequest) {
     },
     });
   } catch {
-    return NextResponse.json({ error: "Server-e somossa, pore abar chesta korun" }, { status: 500 });
+    return NextResponse.json({ error: "Tracking এখনো চালু হয়নি। Order code টা রেখে দিন, শীঘ্রই এখানে status দেখতে পারবেন।" }, { status: 503 });
   }
   if (!order)
     return NextResponse.json({ error: "এই code আর নম্বরে কোনো order পাওয়া যায়নি" }, { status: 404 });

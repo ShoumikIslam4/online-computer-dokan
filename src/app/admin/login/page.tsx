@@ -1,7 +1,7 @@
 "use client";
-
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { LockKeyhole } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -19,28 +19,36 @@ export default function AdminLoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Login হয়নি");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Login হয়নি, আবার চেষ্টা করুন");
       router.push("/admin");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login হয়নি");
+      setError(err instanceof Error ? err.message : "Login হয়নি, আবার চেষ্টা করুন");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="pt-16">
-      <form onSubmit={onSubmit} className="card space-y-4">
-        <h1 className="text-xl font-extrabold text-navy">Admin Login</h1>
-        <div>
-          <label className="label">Password</label>
-          <input type="password" required className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
+    <div className="animate-pop px-1 pt-10">
+      <form onSubmit={onSubmit} className="card mx-auto max-w-md space-y-4 !p-7">
+        <div className="text-center">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-goldsoft shadow-lift">
+            <LockKeyhole size={29} />
+          </span>
+          <h1 className="mt-3 text-2xl font-extrabold text-deep">Easy Store Admin</h1>
+          <p className="mt-1 text-gray-600">আসসালামু আলাইকুম! Password দিয়ে ঢুকুন।</p>
         </div>
-        {error && <p className="rounded-xl bg-red-50 px-4 py-3 font-semibold text-red-600">{error}</p>}
-        <button type="submit" disabled={loading} className="btn-primary">
-          {loading ? "Login হচ্ছে..." : "Login"}
+        <div>
+          <label className="label" htmlFor="password">Admin password</label>
+          <input id="password" type="password" required autoComplete="current-password"
+            className="input text-center text-lg" value={password}
+            onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+        </div>
+        {error && <p className="rounded-2xl bg-red-50 px-4 py-3.5 font-bold text-red-600">{error}</p>}
+        <button type="submit" disabled={loading} className="btn-primary !py-4 text-lg">
+          {loading ? "Login হচ্ছে…" : "Login করুন"}
         </button>
       </form>
     </div>

@@ -43,23 +43,23 @@ export default function OrderActions({
   }
 
   return (
-    <div className="card space-y-4">
+    <div className="card space-y-5 !p-5">
       <div>
         <label className="label">Order status</label>
         <div className="flex flex-wrap gap-2">
           {STATUSES.map((s) => (
             <button key={s} type="button" disabled={busy} onClick={() => update({ status: s })}
-              className={`rounded-full px-3.5 py-2 text-sm font-bold disabled:opacity-50 ${status === s ? "bg-brand text-white" : "bg-gray-100 text-gray-600"}`}>
+              className={`min-h-[48px] rounded-full px-4 py-2.5 font-extrabold transition active:scale-95 disabled:opacity-50 ${status === s ? "bg-deep text-goldsoft shadow-soft" : "bg-cream text-gray-600 ring-1 ring-[#E4D8BE]"}`}>
               {STATUS_LABELS[s]}
             </button>
           ))}
         </div>
       </div>
       <button type="button" disabled={busy} onClick={() => update({ paymentConfirmed: !paid })}
-        className={`w-full rounded-xl px-4 py-3 font-bold disabled:opacity-50 ${paid ? "bg-green-600 text-white" : "bg-gray-100 text-gray-700"}`}>
+        className={`min-h-[56px] w-full rounded-2xl px-4 py-3.5 text-lg font-extrabold transition active:scale-[0.99] disabled:opacity-50 ${paid ? "bg-emerald2 text-white shadow-soft" : "bg-gold text-deep shadow-gold"}`}>
         {paid ? "Payment Confirm হয়েছে ✓ (বাতিল করতে চাপুন)" : "Payment Confirm করুন"}
       </button>
-      {error && <p className="font-semibold text-red-600">{error}</p>}
+      {error && <p className="rounded-2xl bg-red-50 px-4 py-3 font-bold text-red-600">{error}</p>}
     </div>
   );
 }

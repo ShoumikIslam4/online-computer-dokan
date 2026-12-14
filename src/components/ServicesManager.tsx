@@ -20,7 +20,7 @@ const UNITS = [
   { value: "starting", label: "থেকে শুরু" },
 ];
 
-export default function ServicesManager({ initial }: { initial: AdminService[] }) {
+export default function ServicesManager({ initial, readOnly = false }: { initial: AdminService[]; readOnly?: boolean }) {
   const router = useRouter();
   const [services, setServices] = useState(initial);
   const [prices, setPrices] = useState<Record<string, string>>(
@@ -76,32 +76,32 @@ export default function ServicesManager({ initial }: { initial: AdminService[] }
 
   return (
     <div>
-      {msg && <p className="mb-3 rounded-xl bg-green-50 px-4 py-3 font-semibold text-green-700">{msg}</p>}
+      {msg && <p className={`mb-3 rounded-2xl px-4 py-3.5 font-bold ${msg.includes("✓") ? "bg-emerald2/10 text-emerald2" : "bg-red-50 text-red-600"}`}>{msg}</p>}
       {CATEGORIES.map((cat) => {
         const list = services.filter((s) => s.category === cat);
         if (list.length === 0) return null;
         return (
           <section key={cat} className="mb-5">
-            <h2 className="mb-2 font-bold text-navy">{cat}</h2>
+            <h2 className="mb-2 text-lg font-extrabold text-deep">{cat}</h2>
             <div className="space-y-2">
               {list.map((s) => (
-                <div key={s.id} className={`card flex items-center gap-2 !p-3 ${s.active ? "" : "opacity-50"}`}>
+                <div key={s.id} className={`card flex items-center gap-2 !p-3.5 ${s.active ? "" : "opacity-50"}`}>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{s.name}</p>
                     <p className="text-xs text-gray-500">{unitLabel(s.unit) || "Fixed"}</p>
                   </div>
                   <input
                     type="number" min={0} inputMode="numeric"
-                    className="w-20 rounded-lg border border-gray-300 px-2 py-2 text-right font-bold"
-                    value={prices[s.id] ?? ""}
+                    className="w-20 rounded-xl border border-[#E4D8BE] bg-cream px-2 py-2.5 text-right font-extrabold text-deep outline-none focus:border-emerald2"
+                    value={prices[s.id] ?? ""} disabled={readOnly}
                     onChange={(e) => setPrices((p) => ({ ...p, [s.id]: e.target.value }))}
                   />
-                  <button onClick={() => savePrice(s)} className="rounded-lg bg-brand px-3 py-2 text-sm font-bold text-white">
+                  <button onClick={() => savePrice(s)} className="min-h-[46px] rounded-xl bg-emerald2 px-3.5 py-2.5 font-extrabold text-white active:scale-95 disabled:opacity-50" disabled={readOnly}>
                     Save
                   </button>
                   <button
                     onClick={() => patch(s.id, { active: !s.active }).catch(() => setMsg("হয়নি"))}
-                    className={`rounded-lg px-3 py-2 text-sm font-bold ${s.active ? "bg-gray-100 text-gray-600" : "bg-green-600 text-white"}`}
+                    className={`min-h-[46px] rounded-xl px-3.5 py-2.5 font-extrabold active:scale-95 disabled:opacity-50 ${s.active ? "bg-cream text-gray-600 ring-1 ring-[#E4D8BE]" : "bg-gold text-deep"}`} disabled={readOnly}
                   >
                     {s.active ? "বন্ধ" : "চালু"}
                   </button>
@@ -113,7 +113,7 @@ export default function ServicesManager({ initial }: { initial: AdminService[] }
       })}
 
       <form onSubmit={addService} className="card space-y-3">
-        <h2 className="font-bold text-navy">নতুন service যোগ করুন</h2>
+        <h2 className="text-lg font-extrabold text-deep">নতুন service যোগ করুন</h2>
         <input className="input" placeholder="Service-এর নাম" value={newName} onChange={(e) => setNewName(e.target.value)} required />
         <div className="grid grid-cols-3 gap-2">
           <select className="input" value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
@@ -124,7 +124,7 @@ export default function ServicesManager({ initial }: { initial: AdminService[] }
             {UNITS.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
           </select>
         </div>
-        <button type="submit" className="btn-primary">যোগ করুন</button>
+        <button type="submit" disabled={readOnly} className="btn-primary">যোগ করুন</button>
       </form>
     </div>
   );

@@ -1,5 +1,5 @@
 import OrderForm from "@/components/OrderForm";
-import { getActiveServices, getSettings } from "@/lib/shop";
+import { getCatalog, getSettings } from "@/lib/shop";
 
 export const dynamic = "force-dynamic";
 
@@ -8,16 +8,20 @@ export default async function OrderPage({
 }: {
   searchParams: Promise<{ service?: string }>;
 }) {
-  const [{ service }, services, settings] = await Promise.all([
+  const [{ service }, catalog, settings] = await Promise.all([
     searchParams,
-    getActiveServices(),
+    getCatalog(),
     getSettings(),
   ]);
   return (
     <OrderForm
-      services={services.map((s) => ({ id: s.id, name: s.name, category: s.category, price: s.price, unit: s.unit }))}
+      services={catalog.services.map((s) => ({
+        id: s.id, name: s.name, category: s.category, description: s.description,
+        price: s.price, unit: s.unit,
+      }))}
       settings={settings}
       initialServiceId={service}
+      dbReady={catalog.dbReady}
     />
   );
 }

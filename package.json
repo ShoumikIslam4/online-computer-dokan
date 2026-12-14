@@ -34,7 +34,8 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "dev": "next dev",
-    "start": "next start"
+    "start": "next start",
+    "test": "tsx --test tests/core.test.ts"
   },
   "version": "1.0.0"
 }

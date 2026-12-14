@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { STATUS_LABELS, taka } from "@/lib/format";
+import StatusPill from "@/components/StatusPill";
+import DbNotice from "@/components/DbNotice";
 
 export const dynamic = "force-dynamic";
 
@@ -13,38 +15,56 @@ export default async function AdminOrdersPage({
 }) {
   const { status } = await searchParams;
   const active = FILTERS.includes(status || "") ? status! : "ALL";
-  const orders = await prisma.order.findMany({
-    where: active === "ALL" ? {} : { status: active },
-    orderBy: { createdAt: "desc" },
-    take: 200,
-  });
+  let dbReady = true;
+  let orders: Awaited<ReturnType<typeof prisma.order.findMany>> = [];
+  try {
+    orders = await prisma.order.findMany({
+      where: active === "ALL" ? {} : { status: active },
+      orderBy: { createdAt: "desc" },
+      take: 200,
+    });
+  } catch {
+    dbReady = false;
+  }
 
   return (
     <div>
-      <h1 className="mb-3 text-xl font-extrabold text-navy">Orders</h1>
-      <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
+      <h1 className="text-2xl font-extrabold text-deep">Orders</h1>
+      <p className="mb-4 mt-1 text-gray-600">Order-এ চাপ দিলে details, file আর payment দেখতে পাবেন।</p>
+      {!dbReady && <DbNotice />}
+      <div className="no-scrollbar -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {FILTERS.map((f) => (
           <Link key={f} href={f === "ALL" ? "/admin/orders" : `/admin/orders?status=${f}`}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-bold ${active === f ? "bg-brand text-white" : "bg-white text-gray-600 shadow-sm"}`}>
-            {f === "ALL" ? "সব" : STATUS_LABELS[f]}
+            className={`chip ${active === f ? "chip-active" : ""}`}>
+            {f === "ALL" ? "সব order" : STATUS_LABELS[f]}
           </Link>
         ))}
       </div>
       {orders.length === 0 ? (
-        <div className="card text-center text-gray-500">এই অবস্থায় কোনো order নেই।</div>
+        <div className="card py-8 text-center">
+          <p className="text-4xl">🛎️</p>
+          <p className="mt-2 font-extrabold text-deep">এই অবস্থায় কোনো order নেই</p>
+        </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
-          {orders.map((o, i) => (
+        <div className="space-y-2.5">
+          {orders.map((o) => (
             <Link key={o.id} href={`/admin/orders/${o.id}`}
-              className={`block px-4 py-3.5 active:bg-gray-50 ${i > 0 ? "border-t border-gray-100" : ""}`}>
-              <span className="flex items-center justify-between">
-                <span className="font-bold">{o.code} · {o.customerName}</span>
-                <span className="font-bold text-brand">{taka(o.total)}</span>
+              className="card block !p-4 transition hover:shadow-lift active:scale-[0.99]">
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block truncate font-extrabold text-deep">{o.code} · {o.customerName}</span>
+                  <span className="mt-0.5 block truncate text-sm text-gray-500">
+                    {o.serviceName} × {o.quantity} · {o.mobile}
+                  </span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-lg font-extrabold text-emerald2">{taka(o.total)}</span>
+                  <span className={`text-xs font-extrabold ${o.paymentConfirmed ? "text-emerald2" : "text-amber-600"}`}>
+                    {o.paymentConfirmed ? "Paid ✓" : "Payment বাকি"}
+                  </span>
+                </span>
               </span>
-              <span className="mt-0.5 flex items-center justify-between text-sm text-gray-500">
-                <span>{o.serviceName} × {o.quantity} · {o.mobile}</span>
-                <span>{STATUS_LABELS[o.status]}{o.paymentConfirmed ? " · Paid ✓" : ""}</span>
-              </span>
+              <span className="mt-2.5 block"><StatusPill status={o.status} /></span>
             </Link>
           ))}
         </div>

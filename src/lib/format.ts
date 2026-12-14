@@ -43,11 +43,11 @@ export function quantityLabel(unit: string): string {
 }
 
 export const STATUS_LABELS: Record<string, string> = {
-  PENDING: "Pending (অপেক্ষায়)",
+  PENDING: "অপেক্ষায় আছে",
   PROCESSING: "কাজ চলছে",
-  READY: "Ready (নিতে পারবেন)",
-  DELIVERED: "Delivery Done",
-  CANCELLED: "Cancelled",
+  READY: "Ready — নিতে পারবেন",
+  DELIVERED: "Delivery হয়ে গেছে",
+  CANCELLED: "বাতিল",
 };
 
 export function taka(n: number): string {
