@@ -6,14 +6,19 @@ import {
   Check, CheckCircle2, Copy, FileUp, Minus, Plus, ShieldCheck, Store, Truck, X,
 } from "lucide-react";
 import { quantityLabel, taka, unitLabel, type ShopSettings } from "@/lib/format";
+import { useApp } from "./AppProvider";
+import { serviceDisplayDesc, serviceDisplayName } from "./ServiceCard";
 import { formatBytes } from "@/lib/tools";
 import { calcTotal, isValidMobile, PAYMENT_LABELS } from "@/lib/validate";
 
 export type ServiceOption = {
   id: string;
   name: string;
+  nameBn?: string;
+  nameEn?: string;
   category: string;
   description?: string | null;
+  descriptionEn?: string | null;
   price: number;
   unit: string;
 };
@@ -33,9 +38,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border border-line bg-white p-5 md:p-7">
-      <h2 className="mb-5 flex items-baseline gap-3 text-lg font-bold tracking-tight text-ink">
-        <span className="text-[15px] font-bold text-primary">{step}</span>
+    <section className="rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-card backdrop-blur md:p-7">
+      <h2 className="mb-5 flex items-center gap-3 text-lg font-bold tracking-tight text-ink">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-violet2 text-[15px] font-bold text-white shadow-card">{step}</span>
         {title}
       </h2>
       {children}
@@ -47,17 +52,20 @@ export default function OrderForm({
   services,
   settings,
   initialServiceId,
+  initialQuantity,
   dbReady,
 }: {
   services: ServiceOption[];
   settings: ShopSettings;
   initialServiceId?: string;
+  initialQuantity?: number;
   dbReady: boolean;
 }) {
+  const { lang, t, markRecent } = useApp();
   const [serviceId, setServiceId] = useState(
     services.some((s) => s.id === initialServiceId) ? initialServiceId! : services[0]?.id || "",
   );
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(Math.max(1, Math.min(10000, initialQuantity || 1)));
   const [customerName, setCustomerName] = useState("");
   const [mobile, setMobile] = useState("");
   const [touched, setTouched] = useState<{ name?: boolean; mobile?: boolean }>({});
@@ -99,12 +107,12 @@ export default function OrderForm({
   const payLabel = PAYMENT_LABELS[paymentMethod];
 
   const nameError =
-    touched.name && customerName.trim().length < 2 ? "আপনার নামটা লিখুন।" : "";
+    touched.name && customerName.trim().length < 2 ? t("nameError") : "";
   const mobileError =
     touched.mobile && mobile && !isValidMobile(mobile)
-      ? "সঠিক মোবাইল নম্বর দিন — যেমন 01XXXXXXXXX"
+      ? t("mobileError")
       : touched.mobile && !mobile
-        ? "মোবাইল নম্বরটা লিখুন — tracking-এর জন্য লাগবে।"
+        ? t("mobileEmpty")
         : "";
   const infoDone = customerName.trim().length >= 2 && isValidMobile(mobile);
 
@@ -126,7 +134,7 @@ export default function OrderForm({
     }
     if (f.size > MAX_FILE) {
       setFile(null);
-      setFileError("File টা 8MB-এর বেশি। একটু ছোট file দিন।");
+      setFileError(t("fileTooBig"));
       return;
     }
     setFile(f);
@@ -148,12 +156,12 @@ export default function OrderForm({
     setError("");
     setTouched({ name: true, mobile: true });
     if (customerName.trim().length < 2) {
-      setError("আপনার নামটা লিখুন।");
+      setError(t("nameError"));
       document.getElementById("customerName")?.focus();
       return;
     }
     if (!isValidMobile(mobile)) {
-      setError("সঠিক মোবাইল নম্বর দিন — যেমন 01XXXXXXXXX");
+      setError(t("mobileError"));
       document.getElementById("mobile")?.focus();
       return;
     }
@@ -174,11 +182,12 @@ export default function OrderForm({
       else form.delete("file");
       const res = await fetch("/api/orders", { method: "POST", body: form });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Order হয়নি, আবার চেষ্টা করুন");
+      if (!res.ok) throw new Error(data.error || t("orderFailed"));
       setDone({ code: data.code, total: data.total });
+      markRecent(serviceId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Order হয়নি, আবার চেষ্টা করুন");
+      setError(err instanceof Error ? err.message : t("orderFailed"));
     } finally {
       setLoading(false);
     }
@@ -188,28 +197,27 @@ export default function OrderForm({
     return (
       <div className="animate-pop px-5 pt-14 md:px-8">
         <div className="mx-auto max-w-lg text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft">
-            <CheckCircle2 size={34} className="text-primary" />
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 shadow-card">
+            <CheckCircle2 size={34} className="text-white" />
           </span>
           <h1 className="mt-5 text-3xl font-bold tracking-tight text-ink">
-            ধন্যবাদ! Order হয়ে গেছে
+            {t("thanksTitle")}
           </h1>
-          <p className="mt-2 text-muted">আপনার order code</p>
-          <p className="mt-2 rounded-3xl border border-line bg-surface px-4 py-4 text-3xl font-bold tracking-[0.18em] text-ink">
+          <p className="mt-2 text-muted">{t("yourCode")}</p>
+          <p className="mt-2 rounded-3xl bg-gradient-to-r from-[#1E1B4B] to-[#6D28D9] px-4 py-4 text-3xl font-bold tracking-[0.18em] text-white shadow-card">
             {done.code}
           </p>
           <p className="mt-4 text-lg text-body">
-            মোট: <b className="text-ink">{taka(done.total)}</b>
+            {t("total")}: <b className="text-ink">{taka(done.total)}</b>
           </p>
           <p className="mt-2 leading-relaxed text-muted">
-            Code টা মনে রাখুন বা screenshot নিন। Tracking page-এ code আর মোবাইল নম্বর
-            দিলেই দেখতে পারবেন কাজ কতদূর এগিয়েছে।
+{t("codeHint")}
           </p>
           <Link href="/track" className="btn-primary mt-7 w-full py-4 text-[16px]">
-            Tracking দেখুন
+            {t("seeTracking")}
           </Link>
           <Link href="/" className="mt-4 inline-block font-semibold text-primary">
-            হোমে যান
+            {t("goHome")}
           </Link>
         </div>
       </div>
@@ -217,25 +225,25 @@ export default function OrderForm({
   }
 
   const steps = [
-    { label: "Service", done: infoDone },
-    { label: "তথ্য", done: infoDone },
-    { label: "Payment", done: infoDone && payReady },
+    { label: t("stepService"), done: infoDone },
+    { label: t("stepInfo"), done: infoDone },
+    { label: t("stepPayment"), done: infoDone && payReady },
   ];
 
   return (
     <div className="animate-rise px-5 pt-8 md:px-8 md:pt-12">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-[32px] font-bold tracking-tight text-ink md:text-4xl">Order করুন</h1>
-        <p className="mt-1.5 text-muted">মাত্র ১ মিনিট লাগবে। দাম আগেই দেখা যাচ্ছে।</p>
+        <h1 className="text-[32px] font-bold tracking-tight text-ink md:text-4xl">{t("orderTitle")}</h1>
+        <p className="mt-1.5 text-muted">{t("orderSubtitle")}</p>
 
         {/* Progress */}
-        <ol className="mt-7 flex items-center" aria-label="Order-এর ধাপ">
+        <ol className="mt-7 flex items-center" aria-label={t("orderTitle")}>
           {steps.map((s, i) => (
             <li key={s.label} className={`flex items-center ${i < steps.length - 1 ? "flex-1" : ""}`}>
               <span className="flex items-center gap-2">
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
-                    s.done ? "bg-primary text-white" : "border border-line text-faint"
+                    s.done ? "bg-gradient-to-br from-emerald-500 to-teal-600 text-white" : "border border-line bg-white/80 text-faint"
                   }`}
                 >
                   {s.done ? <Check size={15} strokeWidth={3} /> : i + 1}
@@ -252,21 +260,20 @@ export default function OrderForm({
         </ol>
 
         {!dbReady && (
-          <div className="mt-6 flex gap-3 rounded-3xl border border-line bg-surface p-5">
-            <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />
+          <div className="mt-6 flex gap-3 rounded-[28px] border border-amber-200/80 bg-gradient-to-br from-amber-50 to-orange-50 p-5 shadow-soft">
+            <span className="mt-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-glow" aria-hidden>
+              <ShieldCheck size={17} />
+            </span>
             <div>
-              <p className="font-semibold text-ink">Online order শীঘ্রই চালু হচ্ছে</p>
-              <p className="mt-0.5 leading-relaxed text-muted">
-                এখন service ও দাম দেখে নিন। Online order চালু হলেই এখান থেকে সরাসরি
-                order করতে পারবেন। ততক্ষণ দোকানে এসে কাজ করিয়ে নিতে পারবেন।
-              </p>
+              <p className="font-bold text-ink">{t("soonTitle")}</p>
+              <p className="mt-0.5 leading-relaxed text-body">{t("soonText")}</p>
             </div>
           </div>
         )}
 
         <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
-          <Section step="১" title="কোন service লাগবে?">
-            <label className="label" htmlFor="service">Service বেছে নিন</label>
+          <Section step={lang === "bn" ? "১" : "1"} title={t("whichService")}>
+            <label className="label" htmlFor="service">{t("chooseService")}</label>
             <select
               id="service"
               className="input text-[16px] font-medium"
@@ -275,20 +282,20 @@ export default function OrderForm({
             >
               {services.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.name} — {taka(s.price)}
-                  {unitLabel(s.unit) ? ` ${unitLabel(s.unit)}` : ""}
+                  {serviceDisplayName(s as never, lang)} — {taka(s.price)}
+                  {unitLabel(s.unit, lang) ? ` ${unitLabel(s.unit, lang)}` : ""}
                 </option>
               ))}
             </select>
-            {service?.description && (
-              <p className="mt-2 text-sm text-muted">{service.description}</p>
+            {service && serviceDisplayDesc(service as never, lang) && (
+              <p className="mt-2 text-sm text-muted">{serviceDisplayDesc(service as never, lang)}</p>
             )}
 
-            <label className="label mt-6">{service ? quantityLabel(service.unit) : "কয়টা?"}</label>
+            <label className="label mt-6">{service ? quantityLabel(service.unit, lang) : t("howMany")}</label>
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                aria-label="কমান"
+                aria-label={t("decrease")}
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 className="flex shrink-0 items-center justify-center rounded-full border border-line p-3.5 text-ink transition hover:border-faint active:scale-95"
               >
@@ -304,11 +311,11 @@ export default function OrderForm({
                 onChange={(e) =>
                   setQuantity(Math.max(1, Math.min(10000, parseInt(e.target.value, 10) || 1)))
                 }
-                aria-label="পরিমাণ"
+                aria-label={t("quantity")}
               />
               <button
                 type="button"
-                aria-label="বাড়ান"
+                aria-label={t("increase")}
                 onClick={() => setQuantity((q) => Math.min(10000, q + 1))}
                 className="flex shrink-0 items-center justify-center rounded-full border border-line p-3.5 text-ink transition hover:border-faint active:scale-95"
               >
@@ -320,21 +327,21 @@ export default function OrderForm({
                 {taka(service.price)} × {quantity} ={" "}
                 <span className="font-bold text-ink">{taka(service.price * quantity)}</span>
                 {service.unit === "starting"
-                  ? " (শুরুর দাম, final দাম দোকান থেকে জানানো হবে)"
+                  ? ` ${t("startingNote")}`
                   : ""}
               </p>
             )}
           </Section>
 
-          <Section step="২" title="আপনার তথ্য">
+          <Section step={lang === "bn" ? "২" : "2"} title={t("yourInfo")}>
             <div className="space-y-5">
               <div>
-                <label className="label" htmlFor="customerName">আপনার নাম</label>
+                <label className="label" htmlFor="customerName">{t("yourName")}</label>
                 <input
                   id="customerName"
                   name="customerName"
                   className={`input ${nameError ? "!border-red-400" : ""}`}
-                  placeholder="নাম লিখুন"
+                  placeholder={t("namePlaceholder")}
                   autoComplete="name"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
@@ -344,7 +351,7 @@ export default function OrderForm({
                 {nameError && <p className="mt-1.5 text-sm font-medium text-red-600">{nameError}</p>}
               </div>
               <div>
-                <label className="label" htmlFor="mobile">মোবাইল নম্বর</label>
+                <label className="label" htmlFor="mobile">{t("mobile")}</label>
                 <input
                   id="mobile"
                   name="mobile"
@@ -361,17 +368,17 @@ export default function OrderForm({
                   <p className="mt-1.5 text-sm font-medium text-red-600">{mobileError}</p>
                 ) : (
                   <p className="mt-1.5 text-sm text-muted">
-                    এই নম্বর দিয়েই পরে tracking দেখতে পারবেন।
+                    {t("mobileHint")}
                   </p>
                 )}
               </div>
 
               <div>
-                <span className="label">File / ছবি (যদি লাগে)</span>
+                <span className="label">{t("fileLabel")}</span>
                 <div
                   role="button"
                   tabIndex={0}
-                  aria-label="File বেছে নিন"
+                  aria-label={t("chooseFile")}
                   onClick={() => fileInputRef.current?.click()}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") fileInputRef.current?.click();
@@ -387,7 +394,7 @@ export default function OrderForm({
                     pickFile(e.dataTransfer.files?.[0] ?? null);
                   }}
                   className={`flex min-h-[72px] cursor-pointer items-center gap-3.5 rounded-2xl border border-dashed px-4 py-3.5 transition ${
-                    dragOver ? "border-primary bg-primary-soft" : "border-faint/60 hover:border-faint"
+                    dragOver ? "border-primary bg-primary-soft" : "border-primary/30 bg-indigo-50/50 hover:border-primary/60"
                   }`}
                 >
                   {filePreview ? (
@@ -398,24 +405,24 @@ export default function OrderForm({
                       className="h-12 w-12 shrink-0 rounded-xl border border-line object-cover"
                     />
                   ) : (
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-muted">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-card">
                       <FileUp size={20} />
                     </span>
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold text-ink">
-                      {file ? file.name : "PDF / ছবি / Word file বেছে নিন"}
+                      {file ? file.name : t("filePlaceholder")}
                     </span>
                     <span className="block text-sm text-muted">
                       {file
-                        ? `${formatBytes(file.size)} · বদলাতে চাপুন`
-                        : "চাপুন বা file টেনে এনে ছাড়ুন · সর্বোচ্চ 8MB"}
+                        ? `${formatBytes(file.size)} · ${t("fileChange")}`
+                        : t("fileHint")}
                     </span>
                   </span>
                   {file && (
                     <button
                       type="button"
-                      aria-label="File বাদ দিন"
+                      aria-label={t("removeFile")}
                       onClick={(e) => {
                         e.stopPropagation();
                         pickFile(null);
@@ -438,24 +445,24 @@ export default function OrderForm({
                   <p className="mt-1.5 text-sm font-medium text-red-600">{fileError}</p>
                 ) : (
                   <p className="mt-1.5 text-sm text-muted">
-                    আপনার file শুধু দোকানই দেখতে পাবে।
+                    {t("filePrivate")}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="label" htmlFor="note">কী করতে হবে, সহজ করে লিখুন</label>
+                <label className="label" htmlFor="note">{t("noteLabel")}</label>
                 <textarea
                   id="note"
                   name="note"
                   rows={3}
                   className="input"
-                  placeholder="যেমন: color print, ২ কপি, কাল সকালে লাগবে"
+                  placeholder={t("notePlaceholder")}
                 />
               </div>
 
               <div>
-                <span className="label">কীভাবে নেবেন?</span>
+                <span className="label">{t("howToReceive")}</span>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
@@ -463,12 +470,12 @@ export default function OrderForm({
                     aria-pressed={deliveryType === "pickup"}
                     className={`min-h-[72px] rounded-2xl border px-3 py-3 font-semibold transition active:scale-[0.98] ${
                       deliveryType === "pickup"
-                        ? "border-ink text-ink"
-                        : "border-line text-muted hover:border-faint"
+                        ? "border-transparent bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-card"
+                        : "border-line bg-white/80 text-muted hover:border-primary/40"
                     }`}
                   >
                     <Store className="mx-auto mb-1" size={22} />
-                    দোকান থেকে নেব
+                    {t("pickup")}
                   </button>
                   <button
                     type="button"
@@ -476,24 +483,24 @@ export default function OrderForm({
                     aria-pressed={deliveryType === "delivery"}
                     className={`min-h-[72px] rounded-2xl border px-3 py-3 font-semibold transition active:scale-[0.98] ${
                       deliveryType === "delivery"
-                        ? "border-ink text-ink"
-                        : "border-line text-muted hover:border-faint"
+                        ? "border-transparent bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-glow"
+                        : "border-line bg-white/80 text-muted hover:border-primary/40"
                     }`}
                   >
                     <Truck className="mx-auto mb-1" size={22} />
-                    Delivery ({taka(settings.deliveryCharge)})
+                    {t("delivery")} ({taka(settings.deliveryCharge)})
                   </button>
                 </div>
                 {deliveryType === "delivery" && (
                   <div className="mt-4">
-                    <label className="label" htmlFor="address">Delivery-র ঠিকানা</label>
+                    <label className="label" htmlFor="address">{t("deliveryAddress")}</label>
                     <textarea
                       id="address"
                       name="address"
                       required
                       rows={2}
                       className="input"
-                      placeholder="বাসা / রোড / এলাকা"
+                      placeholder={t("addressPlaceholder")}
                     />
                   </div>
                 )}
@@ -501,7 +508,7 @@ export default function OrderForm({
             </div>
           </Section>
 
-          <Section step="৩" title="Payment">
+          <Section step={lang === "bn" ? "৩" : "3"} title={t("stepPayment")}>
             <div className="flex flex-wrap gap-2">
               {(["bkash", "nagad", "rocket", "bank", "cash"] as PayMethod[]).map((m) => (
                 <button
@@ -511,8 +518,8 @@ export default function OrderForm({
                   aria-pressed={paymentMethod === m}
                   className={`min-h-[48px] rounded-full border px-5 py-2.5 font-semibold transition active:scale-95 ${
                     paymentMethod === m
-                      ? "border-ink bg-ink text-white"
-                      : "border-line text-body hover:border-faint hover:text-ink"
+                      ? "border-transparent bg-gradient-to-r from-primary to-violet2 text-white shadow-card"
+                      : "border-line bg-white/80 text-body hover:border-primary/40 hover:text-primary"
                   }`}
                 >
                   {PAYMENT_LABELS[m]}
@@ -521,38 +528,38 @@ export default function OrderForm({
             </div>
 
             {paymentMethod === "cash" ? (
-              <p className="mt-5 rounded-2xl bg-surface px-4 py-3.5 font-medium text-body">
-                ঠিক আছে — কাজ নেওয়ার সময় দোকানে cash দিয়ে দেবেন।
+              <p className="mt-5 rounded-2xl bg-emerald-50 px-4 py-3.5 font-medium text-emerald-800">
+                {t("cashNote")}
               </p>
             ) : (
-              <div className="mt-5 rounded-2xl bg-surface p-4 md:p-5">
+              <div className="mt-5 rounded-2xl bg-indigo-50/80 p-4 md:p-5">
                 {payReady ? (
                   <>
                     {paymentMethod === "bank" ? (
                       <>
                         <p className="text-body">
-                          এই bank account-এ <b className="text-ink">{taka(total)}</b> পাঠান:
+                          {t("sendToBank")} <b className="text-ink">{taka(total)}</b> {t("sendAmount")}
                         </p>
                         <div className="my-2 space-y-0.5 font-medium text-ink">
-                          {settings.bankName && <p>Bank: {settings.bankName}</p>}
-                          {settings.bankAccountName && <p>নাম: {settings.bankAccountName}</p>}
+                          {settings.bankName && <p>{t("bankName")}: {settings.bankName}</p>}
+                          {settings.bankAccountName && <p>{t("accountName")}: {settings.bankAccountName}</p>}
                           <p className="flex flex-wrap items-center gap-2 text-lg font-bold tracking-wide">
-                            Account: {settings.bankAccountNumber}
+                            {t("account")}: {settings.bankAccountNumber}
                             <button
                               type="button"
                               onClick={() => copyNumber(settings.bankAccountNumber!)}
                               className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold text-primary transition active:scale-95"
                             >
-                              <Copy size={15} /> {copied ? "Copy হয়েছে" : "Copy"}
+                              <Copy size={15} /> {copied ? t("copied") : t("copy")}
                             </button>
                           </p>
-                          {settings.bankBranch && <p>Branch: {settings.bankBranch}</p>}
+                          {settings.bankBranch && <p>{t("branch")}: {settings.bankBranch}</p>}
                         </div>
                       </>
                     ) : (
                       <>
                         <p className="text-body">
-                          এই {payLabel} নম্বরে <b className="text-ink">{taka(total)}</b> পাঠান:
+                          {t("sendToNumber")} ({payLabel}) <b className="text-ink">{taka(total)}</b> {t("sendAmount")}
                         </p>
                         <p className="my-2 flex flex-wrap items-center gap-2.5 text-2xl font-bold tracking-widest text-ink">
                           {payNumber}
@@ -561,31 +568,29 @@ export default function OrderForm({
                             onClick={() => copyNumber(payNumber!)}
                             className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold tracking-normal text-primary transition active:scale-95"
                           >
-                            <Copy size={15} /> {copied ? "Copy হয়েছে" : "Copy"}
+                            <Copy size={15} /> {copied ? t("copied") : t("copy")}
                           </button>
                         </p>
                       </>
                     )}
                     <label className="label mt-4" htmlFor="trxId">
-                      Payment-এর Transaction ID / Reference
+                      {t("trxLabel")}
                     </label>
                     <input
                       id="trxId"
                       name="trxId"
                       required
                       className="input uppercase"
-                      placeholder="যেমন: 9HX7K2LMNP"
+                      placeholder={t("trxPlaceholder")}
                     />
                     <p className="mt-2.5 flex items-start gap-1.5 text-sm leading-relaxed text-muted">
                       <ShieldCheck size={17} className="mt-0.5 shrink-0 text-primary" />
-                      শুধু Transaction ID টাই লাগবে। আপনার PIN বা OTP কখনোই চাওয়া হবে না —
-                      কাউকে দেবেন না।
+{t("trxHint")}
                     </p>
                   </>
                 ) : (
                   <p className="font-semibold leading-relaxed text-red-600">
-                    {payLabel} payment এখনো set করা হয়নি। Cash select করুন, অথবা দোকানে
-                    এসে payment করুন।
+{payLabel} {t("payNotSet")}
                   </p>
                 )}
               </div>
@@ -593,7 +598,7 @@ export default function OrderForm({
           </Section>
 
           {/* Sticky live total bar */}
-          <div className="sticky bottom-[92px] z-30 rounded-3xl border border-line bg-white/95 p-4 shadow-bar backdrop-blur-md md:bottom-6 md:p-5">
+          <div className="sticky bottom-[100px] z-30 rounded-[28px] border border-white/80 bg-white/92 p-4 shadow-bar backdrop-blur-xl md:bottom-6 md:p-5">
             {error && (
               <p className="mb-3 rounded-2xl bg-red-50 px-4 py-3 font-semibold text-red-600">
                 {error}
@@ -602,9 +607,9 @@ export default function OrderForm({
             <div className="flex items-center gap-4">
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-muted">
-                  সর্বমোট
+                  {t("total")}
                   {deliveryType === "delivery"
-                    ? ` · delivery ${taka(settings.deliveryCharge)} সহ`
+                    ? ` · ${taka(settings.deliveryCharge)} ${t("withDelivery")}`
                     : ""}
                 </p>
                 <p className="text-[26px] font-bold leading-tight tracking-tight text-ink">
@@ -617,14 +622,14 @@ export default function OrderForm({
                 className="btn-primary min-h-[54px] shrink-0 px-6 text-[16px] md:px-8"
               >
                 {!dbReady
-                  ? "শীঘ্রই চালু হচ্ছে"
+                  ? t("comingSoon")
                   : loading
-                    ? "Order হচ্ছে…"
-                    : "Order Confirm করুন"}
+                    ? t("ordering")
+                    : t("confirmOrder")}
               </button>
             </div>
             <p className="mt-2.5 text-sm text-muted">
-              Order করলেই code পাবেন — সেই code দিয়ে tracking দেখা যাবে।
+              {t("orderCodeHint")}
             </p>
           </div>
         </form>

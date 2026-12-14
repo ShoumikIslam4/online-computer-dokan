@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Printer } from "lucide-react";
+import { useApp } from "../AppProvider";
 
 type Cv = {
   name: string;
@@ -46,6 +47,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function CvTool() {
+  const { t } = useApp();
   const [cv, setCv] = useState<Cv>(EMPTY);
   const set = (key: keyof Cv) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -95,31 +97,31 @@ export default function CvTool() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-      <div className="no-print space-y-5">
-        {field("name", "আপনার নাম", "যেমন: মোঃ রাকিব হাসান")}
-        {field("title", "কোন পদের জন্য? (যদি থাকে)", "যেমন: Sales Executive")}
+      <div className="no-print space-y-5 rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-card backdrop-blur md:p-7">
+        {field("name", t("cvName"), t("cvNamePh"))}
+        {field("title", t("cvTitle"), "e.g. Sales Executive")}
         <div className="grid gap-5 sm:grid-cols-2">
-          {field("phone", "মোবাইল নম্বর", "01XXXXXXXXX", "tel")}
+          {field("phone", t("mobile"), "01XXXXXXXXX", "tel")}
           {field("email", "Email", "you@example.com", "email")}
         </div>
-        {field("address", "ঠিকানা", "এলাকা, জেলা")}
+        {field("address", t("cvAddress"), t("cvAddressPh"))}
         {area(
           "objective",
-          "নিজের সম্পর্কে দুই লাইন",
-          "যেমন: পরিশ্রমী ও দায়িত্বশীল। দোকানের কাজে ২ বছরের অভিজ্ঞতা আছে।",
+          t("cvObjective"),
+          t("cvObjectivePh"),
           2,
         )}
         {area(
           "education",
-          "শিক্ষা (প্রতি লাইনে একটা)",
+          t("cvEducation"),
           "SSC — Rangpur Zilla School (2020)\nHSC — Carmichael College (2022)",
         )}
         {area(
           "experience",
-          "কাজের অভিজ্ঞতা (প্রতি লাইনে একটা)",
-          "Salesman — ABC Store, Rangpur (2022–এখন)\nComputer operator — XYZ Dokan (2021–2022)",
+          t("cvExperience"),
+          t("cvExperiencePh"),
         )}
-        {area("skills", "দক্ষতা (কমা দিয়ে আলাদা করুন)", "MS Word, Excel, Typing, হিসাব রাখা", 2)}
+        {area("skills", t("cvSkills"), t("cvSkillsPh"), 2)}
 
         <button
           type="button"
@@ -131,8 +133,8 @@ export default function CvTool() {
         </button>
         <p className="text-sm leading-relaxed text-muted">
           {hasName
-            ? "Print চাপলে শুধু CV টাই আসবে। PDF চাইলে print-এর জায়গায় “Save as PDF” বেছে নিন।"
-            : "আগে আপনার নামটা লিখুন, তারপর print করা যাবে।"}
+            ? t("cvPrintNote")
+            : t("cvNameFirst")}
         </p>
       </div>
 
@@ -144,7 +146,7 @@ export default function CvTool() {
               cv.name.trim() ? "text-ink" : "text-faint"
             }`}
           >
-            {cv.name.trim() || "আপনার নাম"}
+            {cv.name.trim() || t("cvName")}
           </h3>
           {cv.title.trim() && (
             <p className="mt-1 text-[15px] font-semibold text-primary">{cv.title.trim()}</p>
@@ -189,12 +191,12 @@ export default function CvTool() {
             experience.length === 0 &&
             skills.length === 0 && (
               <p className="mt-8 text-[14px] leading-relaxed text-faint">
-                বাম পাশে তথ্য লিখলেই এখানে CV তৈরি হয়ে যাবে।
+                {t("cvEmpty")}
               </p>
             )}
         </div>
         <p className="no-print mt-3 text-center text-sm text-muted">
-          A4 size-এর preview — লিখতে লিখতেই বদলে যাবে
+          {t("cvPreviewNote")}
         </p>
       </div>
     </div>

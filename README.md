@@ -3,7 +3,7 @@
 Computer dokaner service online order neyar website. Customer phone theke order dibe, file upload korbe, bKash/Nagad/Rocket/Bank e payment kore Transaction ID dibe. Tumi admin panel theke order dekhe kaj kore status "Ready" kore diba.
 
 **Ja ja ache:**
-- Simple premium UI (sada background, kalo lekha, ekta royal blue accent, Hind Siliguri font) — boro Bangla headline, instant search (Bangla/English), category chip, mobile bottom nav
+- Colourful modern premium UI (deep indigo-violet gradient, amber accent, mint touch, glass card, tinted background, Hind Siliguri font) — boro headline, instant search (Bangla/English/Banglish), colourful category card, floating glass bottom nav, website-e dhokar somoy branded loading/splash page (session-e ekbar)
 - Home page — dokaner nam, kholar somoy, sob service dam shoho, Call/WhatsApp button (number Settings e bosale)
 - Database connect na thakleo home/order page e default 25 service dam shoho dekha jay; order tokhon friendly message diye bondho thake, database connect kore redeploy dilei order chalu
 - 6 category service: Print, Photo & Design, Typing & Office, Online Form, Ticket & Bill, Computer Service
@@ -11,7 +11,9 @@ Computer dokaner service online order neyar website. Customer phone theke order 
 - Order tracking — order code + mobile number diye status (Pending → Kaj Cholche → Ready → Delivery Done)
 - Admin panel — dashboard (ajker/masher income, pending order), orders, payment confirm, status change, file download, service er dam bodlano, settings, customer list
 - Customer er OTP/PIN kokhonoi neya hoy na
-- Free tools (`/tools`) — passport chobi maker (4 copy print sheet), chobi resize/compress, CV builder (print/PDF). Sob phone-ei hoy, file upload hoy na
+- Bangla ⇄ English language — header ar Settings (`/settings`) theke bodlano jay, choice phone-e mone thake; service-er nam/description-o dui bhashay
+- Print cost calculator — page × copy × (sada-kalo/rongin/photocopy) hisab kore sei hisabei order; favourite service (♥) ar recently-viewed shortcut phone-e joma thake; share button
+- Free tools (`/tools`) — passport chobi maker (4 copy print sheet), chobi resize/compress, CV builder (print/PDF), QR code maker, chobi theke PDF, print calculator. Sob phone-ei hoy, file upload hoy na
 - PWA manifest — phone-er home screen e app hishebe bosano jay
 - Test: `npm test` (default catalogue, mobile validation, total hisab, tools/search helper)
 

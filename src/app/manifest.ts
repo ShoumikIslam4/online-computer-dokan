@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Print, ছবি, ফর্ম — সব কাজ এক জায়গায়। বাসা থেকেই order করুন, দাম আগেই জানুন।",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#1D4ED8",
+    background_color: "#4338CA",
+    theme_color: "#4338CA",
     lang: "bn",
     icons: [
       {

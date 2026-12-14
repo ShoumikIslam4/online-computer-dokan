@@ -6,6 +6,8 @@ import { Check } from "lucide-react";
 import { taka } from "@/lib/format";
 import { PAYMENT_LABELS } from "@/lib/validate";
 import StatusPill from "@/components/StatusPill";
+import { useApp } from "@/components/AppProvider";
+import { num } from "@/lib/i18n";
 
 type Tracked = {
   code: string;
@@ -19,14 +21,14 @@ type Tracked = {
   createdAt: string;
 };
 
-const STEPS = [
-  { key: "PENDING", label: "Order পেয়েছি" },
-  { key: "PROCESSING", label: "কাজ চলছে" },
-  { key: "READY", label: "Ready" },
-  { key: "DELIVERED", label: "Delivery হয়ে গেছে" },
-];
-
 export default function TrackPage() {
+  const { lang, t } = useApp();
+  const STEPS = [
+    { key: "PENDING", label: t("stepReceived") },
+    { key: "PROCESSING", label: t("stepProcessing") },
+    { key: "READY", label: t("stepReady") },
+    { key: "DELIVERED", label: t("stepDelivered") },
+  ];
   const [code, setCode] = useState("");
   const [mobile, setMobile] = useState("");
   const [order, setOrder] = useState<Tracked | null>(null);
@@ -43,10 +45,10 @@ export default function TrackPage() {
         `/api/track?code=${encodeURIComponent(code.trim())}&mobile=${encodeURIComponent(mobile.trim())}`,
       );
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "পাওয়া যায়নি, আবার চেষ্টা করুন");
+      if (!res.ok) throw new Error(data.error || t("trackNotFound"));
       setOrder(data.order);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "পাওয়া যায়নি, আবার চেষ্টা করুন");
+      setError(err instanceof Error ? err.message : t("trackNotFound"));
     } finally {
       setLoading(false);
     }
@@ -55,19 +57,19 @@ export default function TrackPage() {
   const stepIndex = order ? STEPS.findIndex((s) => s.key === order.status) : -1;
 
   return (
-    <div className="animate-rise px-5 pt-8 md:px-8 md:pt-12">
+    <div className="animate-rise px-4 pt-8 sm:px-5 md:px-8 md:pt-12">
       <div className="mx-auto max-w-2xl">
         <h1 className="text-[32px] font-bold tracking-tight text-ink md:text-4xl">
-          Order Tracking
+          {t("trackTitle")}
         </h1>
-        <p className="mt-1.5 text-muted">আপনার কাজ কতদূর এগিয়েছে, এখানেই দেখুন।</p>
+        <p className="mt-1.5 text-muted">{t("trackSubtitle")}</p>
 
         <form
           onSubmit={onSubmit}
-          className="mt-7 space-y-5 rounded-3xl border border-line bg-white p-5 md:p-7"
+          className="mt-7 space-y-5 rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-card backdrop-blur md:p-7"
         >
           <div>
-            <label className="label" htmlFor="code">Order code</label>
+            <label className="label" htmlFor="code">{t("orderCode")}</label>
             <input
               id="code"
               className="input text-center text-lg font-bold uppercase tracking-[0.18em]"
@@ -78,7 +80,7 @@ export default function TrackPage() {
             />
           </div>
           <div>
-            <label className="label" htmlFor="mobile">মোবাইল নম্বর</label>
+            <label className="label" htmlFor="mobile">{t("mobile")}</label>
             <input
               id="mobile"
               className="input text-center text-lg font-semibold"
@@ -93,44 +95,44 @@ export default function TrackPage() {
             <p className="rounded-2xl bg-red-50 px-4 py-3.5 font-semibold text-red-600">{error}</p>
           )}
           <button type="submit" disabled={loading} className="btn-primary w-full py-4 text-[16px]">
-            {loading ? "খুঁজছি, একটু অপেক্ষা করুন…" : "Status দেখুন"}
+            {loading ? t("searching") : t("seeStatus")}
           </button>
           <p className="text-center text-sm text-muted">
-            Order করার পর যে code টা পেয়েছিলেন, সেটাই এখানে দিন।
+            {t("trackHint")}
           </p>
         </form>
 
         {order && (
-          <div className="animate-pop mt-4 rounded-3xl border border-line bg-white p-5 md:p-7">
+          <div className="animate-pop mt-4 rounded-[28px] border border-white/80 bg-white/85 p-5 shadow-card backdrop-blur md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xl font-bold tracking-wide text-ink">{order.code}</span>
               <StatusPill status={order.status} />
             </div>
 
             {order.status === "READY" && (
-              <p className="mt-5 rounded-2xl bg-primary-soft px-4 py-3.5 text-center text-[16px] font-bold text-primary-dark">
-                আপনার কাজ Ready — দোকান থেকে নিতে পারবেন।
+              <p className="mt-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 py-3.5 text-center text-[16px] font-bold text-white shadow-card">
+                {t("readyMsg")}
               </p>
             )}
             {order.status === "CANCELLED" && (
               <p className="mt-5 rounded-2xl bg-red-50 px-4 py-3.5 text-center font-semibold text-red-600">
-                এই order টা বাতিল করা হয়েছে। দরকার হলে দোকানে যোগাযোগ করুন।
+                {t("cancelledMsg")}
               </p>
             )}
 
             <dl className="mt-5">
               {[
-                ["Service", `${order.serviceName} × ${order.quantity}`],
-                ["মোট", taka(order.total)],
+                [t("serviceWord"), `${order.serviceName} × ${order.quantity}`],
+                [t("total"), taka(order.total)],
                 [
-                  "Payment",
+                  t("paymentWord"),
                   `${PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod} — ${
-                    order.paymentConfirmed ? "Confirm হয়েছে" : "Confirm বাকি"
+                    order.paymentConfirmed ? t("confirmed") : t("confirmPending")
                   }`,
                 ],
                 [
-                  "নেওয়ার ধরন",
-                  order.deliveryType === "delivery" ? "Delivery হবে" : "দোকান থেকে নিতে হবে",
+                  t("receiveType"),
+                  order.deliveryType === "delivery" ? t("willDeliver") : t("pickupFromShop"),
                 ],
               ].map(([k, v], i) => (
                 <div
@@ -153,7 +155,7 @@ export default function TrackPage() {
                       {i < STEPS.length - 1 && (
                         <span
                           className={`absolute left-[13px] top-8 h-[calc(100%-28px)] w-px ${
-                            doneStep ? "bg-primary" : "bg-line"
+                            doneStep ? "bg-gradient-to-b from-emerald-500 to-teal-500" : "bg-line"
                           }`}
                           aria-hidden
                         />
@@ -161,13 +163,13 @@ export default function TrackPage() {
                       <span
                         className={`relative flex h-[27px] w-[27px] shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
                           doneStep
-                            ? "bg-primary text-white"
+                            ? "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-card"
                             : current
                               ? "border-2 border-primary bg-white text-primary"
                               : "border border-line bg-white text-faint"
                         }`}
                       >
-                        {doneStep ? <Check size={15} strokeWidth={3} /> : i + 1}
+                        {doneStep ? <Check size={15} strokeWidth={3} /> : num(lang, i + 1)}
                       </span>
                       <span
                         className={`pt-0.5 text-[16px] ${
@@ -181,7 +183,7 @@ export default function TrackPage() {
                         {s.label}
                         {current && (
                           <span className="ml-2 text-sm font-semibold text-primary">
-                            এখন এখানে
+                            {t("nowHere")}
                           </span>
                         )}
                       </span>
@@ -194,9 +196,9 @@ export default function TrackPage() {
         )}
 
         <p className="mt-8 text-center text-muted">
-          নতুন order করতে চান?{" "}
-          <Link href="/order" className="font-semibold text-primary hover:text-primary-dark">
-            এখানে চাপুন
+          {t("newOrderQ")}{" "}
+          <Link href="/order" className="font-bold text-primary hover:text-violet2">
+            {t("tapHere")}
           </Link>
         </p>
       </div>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, RotateCcw } from "lucide-react";
 import FileDrop from "./FileDrop";
+import { useApp } from "../AppProvider";
 import {
   clampOffset,
   coverDrawRect,
@@ -14,8 +15,8 @@ import {
 } from "@/lib/tools";
 
 const BG_OPTIONS = [
-  { label: "সাদা", value: "#ffffff" },
-  { label: "নীল", value: "#2f6fd0" },
+  { labelKey: "bgWhite", value: "#ffffff" },
+  { labelKey: "bgBlue", value: "#2f6fd0" },
 ] as const;
 
 function downloadBlob(blob: Blob, filename: string) {
@@ -30,6 +31,7 @@ function downloadBlob(blob: Blob, filename: string) {
 }
 
 export default function PassportTool() {
+  const { t } = useApp();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const dragRef = useRef<{ pointerId: number; startX: number; startY: number; ox: number; oy: number } | null>(null);
@@ -71,7 +73,7 @@ export default function PassportTool() {
   function loadFile(file: File) {
     setError("");
     if (!file.type.startsWith("image/")) {
-      setError("ছবির file দিন — JPG বা PNG।");
+      setError(t("imageFileError"));
       return;
     }
     const url = URL.createObjectURL(file);
@@ -85,7 +87,7 @@ export default function PassportTool() {
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      setError("এই ছবিটা খোলা যায়নি। অন্য ছবি দিয়ে চেষ্টা করুন।");
+      setError(t("imageOpenError"));
     };
     img.src = url;
   }
@@ -170,7 +172,7 @@ export default function PassportTool() {
   return (
     <div>
       {!hasImage ? (
-        <FileDrop onFile={loadFile} label="আপনার ছবি বেছে নিন" hint="সামনে থেকে তোলা, মুখ পরিষ্কার দেখা যায় এমন ছবি" />
+        <FileDrop onFile={loadFile} label={t("chooseYourPhoto")} hint={t("photoHint")} />
       ) : (
         <div className="grid gap-6 md:grid-cols-[auto_1fr] md:gap-10">
           <div className="mx-auto w-full max-w-[280px]">
@@ -184,7 +186,7 @@ export default function PassportTool() {
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
                 onPointerCancel={onPointerUp}
-                aria-label="Passport ছবির preview — টেনে মুখ ঠিক জায়গায় বসান"
+                aria-label={t("dragFace")}
               />
               {/* Face guide */}
               <svg
@@ -198,7 +200,7 @@ export default function PassportTool() {
                   rx="118"
                   ry="148"
                   fill="none"
-                  stroke="#1D4ED8"
+                  stroke="#4F46E5"
                   strokeOpacity="0.45"
                   strokeWidth="3"
                   strokeDasharray="12 10"
@@ -208,7 +210,7 @@ export default function PassportTool() {
                   y1="500"
                   x2="420"
                   y2="500"
-                  stroke="#1D4ED8"
+                  stroke="#4F46E5"
                   strokeOpacity="0.35"
                   strokeWidth="3"
                   strokeDasharray="12 10"
@@ -216,7 +218,7 @@ export default function PassportTool() {
               </svg>
             </div>
             <p className="mt-2.5 text-center text-sm text-muted">
-              ছবিটা টেনে মুখ গোল দাগের ভেতরে বসান
+              {t("dragFace")}
             </p>
           </div>
 
@@ -224,7 +226,7 @@ export default function PassportTool() {
             <p className="truncate text-sm font-medium text-muted">{fileName}</p>
 
             <label className="label mt-4" htmlFor="passport-zoom">
-              বড় / ছোট করুন
+              {t("zoomLabel")}
             </label>
             <input
               id="passport-zoom"
@@ -243,10 +245,10 @@ export default function PassportTool() {
                   );
                 }
               }}
-              className="w-full accent-[#1D4ED8]"
+              className="w-full accent-[#4F46E5]"
             />
 
-            <span className="label mt-5">পেছনের রঙ</span>
+            <span className="label mt-5">{t("bgColor")}</span>
             <div className="flex gap-2">
               {BG_OPTIONS.map((opt) => (
                 <button
@@ -256,8 +258,8 @@ export default function PassportTool() {
                   aria-pressed={bg === opt.value}
                   className={`flex min-h-[48px] items-center gap-2.5 rounded-full border px-5 font-semibold transition active:scale-95 ${
                     bg === opt.value
-                      ? "border-ink text-ink"
-                      : "border-line text-body hover:border-faint"
+                      ? "border-transparent bg-gradient-to-r from-primary to-violet2 text-white shadow-card"
+                      : "border-line bg-white/80 text-body hover:border-primary/40"
                   }`}
                 >
                   <span
@@ -265,30 +267,27 @@ export default function PassportTool() {
                     style={{ backgroundColor: opt.value }}
                     aria-hidden
                   />
-                  {opt.label}
+                  {t(opt.labelKey)}
                 </button>
               ))}
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-muted">
-              সত্যি কথা: ছবির background নিজে থেকে বদলাবে না। বেছে নেওয়া রঙটা ছবির
-              চারপাশে বসবে — তাই সাদা বা নীল দেয়ালের সামনে তোলা ছবি হলে সবচেয়ে
-              ভালো হবে। Zoom কমালে রঙটা বেশি দেখা যাবে।
+{t("bgNote")}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={downloadSheet} className="btn-primary min-h-[52px] px-6">
-                <Download size={19} /> ৪ copy-র sheet download
+                <Download size={19} /> {t("downloadSheet")}
               </button>
               <button type="button" onClick={downloadSingle} className="btn-ghost min-h-[52px] px-6">
-                একটা ছবি
+                {t("downloadSingle")}
               </button>
               <button type="button" onClick={reset} className="btn-ghost min-h-[52px] px-5">
-                <RotateCcw size={18} /> আবার সাজান
+                <RotateCcw size={18} /> {t("resetArrange")}
               </button>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Sheet টা 4×6 inch (4R) print size-এ তৈরি — যেকোনো studio বা আমাদের
-              দোকানে print করলেই ৪টা passport size ছবি পাবেন, কাটার দাগসহ।
+{t("sheetNote")}
             </p>
             <button
               type="button"
@@ -299,7 +298,7 @@ export default function PassportTool() {
               }}
               className="mt-4 font-semibold text-primary transition hover:text-primary-dark"
             >
-              অন্য ছবি নিন
+              {t("otherPhoto")}
             </button>
           </div>
         </div>

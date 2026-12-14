@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri } from "next/font/google";
 import "./globals.css";
+import AppProvider from "@/components/AppProvider";
 import BottomNav from "@/components/BottomNav";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Splash from "@/components/Splash";
 
 const hind = Hind_Siliguri({
   subsets: ["bengali", "latin"],
@@ -39,17 +41,20 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#4338CA",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="bn" className={hind.variable}>
       <body>
-        <SiteHeader />
-        <main className="mx-auto min-h-screen w-full max-w-6xl pb-24 md:pb-10">{children}</main>
-        <SiteFooter />
-        <BottomNav />
+        <AppProvider>
+          <Splash />
+          <SiteHeader />
+          <main className="mx-auto min-h-screen w-full max-w-6xl pb-32 md:pb-12">{children}</main>
+          <SiteFooter />
+          <BottomNav />
+        </AppProvider>
       </body>
     </html>
   );

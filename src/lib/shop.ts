@@ -1,6 +1,6 @@
 import { prisma } from "./prisma";
 import type { ShopSettings } from "./format";
-import { DEFAULT_SERVICES, defaultServiceId, keywordsForServiceName } from "./default-services";
+import { DEFAULT_SERVICES, defaultServiceId, keywordsForServiceName, localizedForServiceName } from "./default-services";
 
 export type { ShopSettings };
 export { CATEGORIES, STATUS_LABELS, quantityLabel, taka, unitLabel } from "./format";
@@ -24,6 +24,9 @@ export const DEFAULT_SETTINGS: ShopSettings = {
 export type CatalogService = {
   id: string;
   name: string;
+  nameBn: string;
+  nameEn: string;
+  descriptionEn: string | null;
   category: string;
   description: string | null;
   price: number;
@@ -50,6 +53,9 @@ function defaultCatalog(dbReady: boolean): Catalog {
     services: DEFAULT_SERVICES.map((s, i) => ({
       id: defaultServiceId(i),
       name: s.name,
+      nameBn: s.nameBn,
+      nameEn: s.nameEn,
+      descriptionEn: s.descriptionEn,
       category: s.category,
       description: s.description ?? null,
       price: s.price,
@@ -103,6 +109,7 @@ export async function getCatalog(): Promise<Catalog> {
       usingDefaults: false,
       services: rows.map((s) => ({
         ...s,
+        ...localizedForServiceName(s.name),
         isDefault: false,
         keywords: keywordsForServiceName(s.name),
       })),

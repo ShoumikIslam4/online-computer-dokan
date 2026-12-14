@@ -1,4 +1,5 @@
 // Browser-safe helper — ekhane database er kichu nei.
+import type { Lang } from "./i18n";
 
 export type ShopSettings = {
   shopName: string;
@@ -25,20 +26,21 @@ export const CATEGORIES = [
   "Computer Service",
 ];
 
-export function unitLabel(unit: string): string {
+export function unitLabel(unit: string, lang: Lang = "bn"): string {
   switch (unit) {
     case "per_page":
-      return "প্রতি পেজ";
+      return lang === "en" ? "per page" : "প্রতি পেজ";
     case "per_piece":
-      return "প্রতি পিস";
+      return lang === "en" ? "per piece" : "প্রতি পিস";
     case "starting":
-      return "থেকে শুরু";
+      return lang === "en" ? "starting from" : "থেকে শুরু";
     default:
       return "";
   }
 }
 
-export function quantityLabel(unit: string): string {
+export function quantityLabel(unit: string, lang: Lang = "bn"): string {
+  if (lang === "en") return unit === "per_page" ? "How many pages / copies?" : "How many?";
   return unit === "per_page" ? "কয় পেজ / কপি?" : "কয়টা?";
 }
 
@@ -49,6 +51,18 @@ export const STATUS_LABELS: Record<string, string> = {
   DELIVERED: "Delivery হয়ে গেছে",
   CANCELLED: "বাতিল",
 };
+
+export const STATUS_LABELS_EN: Record<string, string> = {
+  PENDING: "Waiting",
+  PROCESSING: "Work in progress",
+  READY: "Ready — come and collect",
+  DELIVERED: "Delivered",
+  CANCELLED: "Cancelled",
+};
+
+export function statusLabel(status: string, lang: Lang = "bn"): string {
+  return (lang === "en" ? STATUS_LABELS_EN : STATUS_LABELS)[status] || status;
+}
 
 export function taka(n: number): string {
   return `৳${n.toLocaleString("en-IN")}`;
