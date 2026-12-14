@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  description String?
+  // Dam taka te (purno songkhya)
+  price       Int
+  // per_page | per_piece | fixed | starting
+  unit        String   @default("fixed")
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  orders      Order[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Setting {
+  id             Int     @id @default(1)
+  shopName       String  @default("Easy Store")
+  phone          String?
+  whatsapp       String?
+  address        String? @default("Rangpur")
+  openingHours   String  @default("সকাল ৯টা – রাত ১০টা")
+  bkashNumber    String?
+  nagadNumber    String?
+  rocketNumber   String?
+  bankName       String?
+  bankAccountName String?
+  bankAccountNumber String?
+  bankBranch     String?
+  deliveryCharge Int     @default(50)
+}
+
+model Order {
+  id               String     @id @default(cuid())
+  code             String     @unique
+  customerName     String
+  mobile           String
+  serviceId        String
+  service          Service    @relation(fields: [serviceId], references: [id])
+  // Order er somoy er nam/dam copy — pore dam bodlale purono order bodlabe na
+  serviceName      String
+  unitPrice        Int
+  quantity         Int        @default(1)
+  total            Int
+  deliveryType     String     @default("pickup") // pickup | delivery
+  address          String?
+  note             String?
+  paymentMethod    String     @default("cash") // bkash | nagad | cash
+  trxId            String?
+  paymentConfirmed Boolean    @default(false)
+  // PENDING | PROCESSING | READY | DELIVERED | CANCELLED
+  status           String     @default("PENDING")
+  file             OrderFile?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([mobile])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Customer er upload kora file. Public na — sudhu admin login kore download korte parbe.
+// Phase 2 te Cloudinary/S3 te neya uchit.
+model OrderFile {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  fileName  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}

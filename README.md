@@ -1,0 +1,69 @@
+# Easy Store — Online Computer Dokan, Rangpur (Phase 1)
+
+Computer dokaner service online order neyar website. Customer phone theke order dibe, file upload korbe, bKash/Nagad/Rocket/Bank e payment kore Transaction ID dibe. Tumi admin panel theke order dekhe kaj kore status "Ready" kore diba.
+
+**Ja ja ache:**
+- Home page — dokaner nam, kholar somoy, sob service dam shoho, Call/WhatsApp button
+- 6 category service: Print, Photo & Design, Typing & Office, Online Form, Ticket & Bill, Computer Service
+- Order form — nam, mobile, service, poriman, file upload (PDF/chobi/Word/Excel/PowerPoint, sorbochcho 8MB), pickup/delivery, bKash/Nagad/Rocket/Bank/Cash payment, Transaction ID
+- Order tracking — order code + mobile number diye status (Pending → Kaj Cholche → Ready → Delivery Done)
+- Admin panel — dashboard (ajker/masher income, pending order), orders, payment confirm, status change, file download, service er dam bodlano, settings, customer list
+- Customer er OTP/PIN kokhonoi neya hoy na
+
+**Mone rekho:** Seed e deya dam gula sadharon default dam. Admin panel → Services theke nijer elakar dam onujayi bodle nio. bKash/Nagad/Rocket number ar bank details (bank er nam, account nam, account number, branch) Admin → Settings e bosate hobe, na hole customer ke "payment set kora hoyni" dekhabe. Dokaner nam default "Easy Store", thikana "Rangpur" — Settings theke bodlano jay.
+
+Customer er upload kora file database e thake, public na — sudhu admin login kore download kora jay. Phase 2 te file Cloudinary/S3 te neya uchit, ar auto tool (passport chobi, CV builder, PDF tool) jog hobe.
+
+## Local e chalano
+
+```bash
+npm install
+cp .env.example .env   # .env te DATABASE_URL, ADMIN_PASSWORD, SESSION_SECRET bosao
+npx prisma db push
+npm run db:seed
+npm run dev
+```
+
+Browser e `http://localhost:3000` kholo. Admin panel: `http://localhost:3000/admin` (password = `.env` er `ADMIN_PASSWORD`).
+
+Database lagbe PostgreSQL — free te Neon (neon.tech) ba Supabase theke ekta baniye connection string ta `DATABASE_URL` e bosao.
+
+## GitHub e tola
+
+Muse er GitHub integration diye notun repo banano jay na (403 error ashe), tai repo ta tomakei banate hobe:
+
+1. github.com e giye notun **private** repo banao, nam dao `online-computer-dokan` (README/gitignore kichu add koro na, ekdom khali repo)
+2. Tarpor terminal e:
+
+```bash
+cd online-computer-dokan
+git init
+git add .
+git commit -m "Online Computer Dokan Phase 1"
+git branch -M main
+git remote add origin https://github.com/ShoumikIslam4/online-computer-dokan.git
+git push -u origin main
+```
+
+## Vercel e deploy
+
+1. vercel.com e giye **Add New → Project**, GitHub repo `online-computer-dokan` import koro
+2. **Environment Variables** e 3 ta bosao:
+   - `DATABASE_URL` — Neon/Supabase er PostgreSQL connection string
+   - `ADMIN_PASSWORD` — admin panel er password (shokto password dao)
+   - `SESSION_SECRET` — lomba random lekha
+3. **Deploy** chap dao
+4. Deploy hole ekbar database table + service banate hobe. Nijer computer theke (`.env` te live `DATABASE_URL` bosiye):
+
+```bash
+npx prisma db push
+npm run db:seed
+```
+
+5. Website khule `/admin` e login kore **Settings** e dokaner nam, phone/WhatsApp, thikana, bKash/Nagad/Rocket number ar bank details bosao, ar **Services** e dam gula thik kore nao.
+
+Bas, customer der link ta diye dao. Order ashle admin panel e dekhte parba.
+
+## Tech
+
+Next.js + TypeScript + Tailwind CSS, Prisma + PostgreSQL. Vercel e deploy korar jonno banano.

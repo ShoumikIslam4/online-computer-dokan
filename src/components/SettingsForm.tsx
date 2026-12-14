@@ -1,0 +1,83 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { ShopSettings } from "@/lib/format";
+
+export default function SettingsForm({ initial }: { initial: ShopSettings }) {
+  const router = useRouter();
+  const [form, setForm] = useState({
+    shopName: initial.shopName,
+    phone: initial.phone || "",
+    whatsapp: initial.whatsapp || "",
+    address: initial.address || "",
+    openingHours: initial.openingHours,
+    bkashNumber: initial.bkashNumber || "",
+    nagadNumber: initial.nagadNumber || "",
+    rocketNumber: initial.rocketNumber || "",
+    bankName: initial.bankName || "",
+    bankAccountName: initial.bankAccountName || "",
+    bankAccountNumber: initial.bankAccountNumber || "",
+    bankBranch: initial.bankBranch || "",
+    deliveryCharge: String(initial.deliveryCharge),
+  });
+  const [msg, setMsg] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  function set(key: keyof typeof form) {
+    return (e: React.ChangeEvent<HTMLInputElement>) =>
+      setForm((f) => ({ ...f, [key]: e.target.value }));
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error("Save হয়নি");
+      setMsg("Settings save হয়েছে ✓");
+      router.refresh();
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : "Save হয়নি");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const fields: { key: keyof typeof form; label: string; placeholder?: string; type?: string }[] = [
+    { key: "shopName", label: "দোকানের নাম" },
+    { key: "phone", label: "Call নম্বর", placeholder: "01XXXXXXXXX", type: "tel" },
+    { key: "whatsapp", label: "WhatsApp নম্বর", placeholder: "01XXXXXXXXX", type: "tel" },
+    { key: "address", label: "ঠিকানা", placeholder: "এলাকা, রোড" },
+    { key: "openingHours", label: "খোলার সময়", placeholder: "সকাল ৯টা – রাত ১০টা" },
+    { key: "bkashNumber", label: "bKash নম্বর (payment নেওয়ার)", placeholder: "01XXXXXXXXX", type: "tel" },
+    { key: "nagadNumber", label: "Nagad নম্বর (payment নেওয়ার)", placeholder: "01XXXXXXXXX", type: "tel" },
+    { key: "rocketNumber", label: "Rocket নম্বর (payment নেওয়ার)", placeholder: "01XXXXXXXXX", type: "tel" },
+    { key: "bankName", label: "Bank-এর নাম", placeholder: "যেমন: Dutch-Bangla Bank" },
+    { key: "bankAccountName", label: "Bank account-এর নাম" },
+    { key: "bankAccountNumber", label: "Bank account নম্বর" },
+    { key: "bankBranch", label: "Bank branch", placeholder: "যেমন: Rangpur Branch" },
+    { key: "deliveryCharge", label: "Delivery charge (৳)", type: "number" },
+  ];
+
+  return (
+    <form onSubmit={onSubmit} className="card space-y-4">
+      {fields.map((f) => (
+        <div key={f.key}>
+          <label className="label">{f.label}</label>
+          <input className="input" type={f.type || "text"} placeholder={f.placeholder}
+            value={form[f.key]} onChange={set(f.key)} />
+        </div>
+      ))}
+      {msg && <p className="rounded-xl bg-green-50 px-4 py-3 font-semibold text-green-700">{msg}</p>}
+      <button type="submit" disabled={loading} className="btn-primary">
+        {loading ? "Save হচ্ছে..." : "Save করুন"}
+      </button>
+    </form>
+  );
+}
